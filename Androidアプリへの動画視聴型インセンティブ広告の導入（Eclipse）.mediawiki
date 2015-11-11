@@ -1,0 +1,210 @@
+== 対応OS ==
+Android4.1以上
+
+== 利用準備 ==
+=== SDKの入手 ===
+弊社担当者にご連絡、または[[https://ja.ad-stir.com/contact/ 問い合わせフォーム]]よりお問い合わせください。
+
+=== SDKパラメータ ===
+管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
+
+=== ライブラリ追加 ===
+SDKの中にあるadstirwebview.jarとAdstirWebViewMediationadapter*.jar、同梱されている動画アドネットワークのSDKを、プロジェクトのlibsフォルダへ設置します。
+
+=== Google Play Servicesのセットアップ ===
+本SDKでは、[https://developer.android.com/google/play-services/index.html Google Play services]の機能を使用しているため、セットアップが必要です。<br/>
+セットアップ手順は、[[Google Play servicesについて]]をご覧ください。
+
+=== Android Manifest 記述 ===
+
+'''ここの記述は、バージョンアップすることに内容が変化しますので、バージョンアップするたびに確認してください。'''
+
+AndroidManifest.xmlへ以下の設定を追加します。
+* <uses-permission android:name="android.permission.INTERNET" />
+* <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+* <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+
+また、以下のActivityを定義します。
+<html>
+<pre>
+&lt;activity android:name="com.jirbo.adcolony.AdColonyOverlay"
+	android:configChanges="keyboardHidden|orientation|screenSize"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" /&gt;
+&lt;activity android:name="com.jirbo.adcolony.AdColonyFullscreen"
+	android:configChanges="keyboardHidden|orientation|screenSize"
+	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" /&gt;
+&lt;activity android:name="com.jirbo.adcolony.AdColonyBrowser"
+	android:configChanges="keyboardHidden|orientation|screenSize"
+	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" /&gt;
+
+&lt;activity android:name="com.inmobi.androidsdk.IMBrowserActivity"
+        android:configChanges="keyboardHidden|orientation|keyboard|smallestScreenSize|screenSize"
+        android:theme="@android:style/Theme.Translucent.NoTitleBar"
+        android:hardwareAccelerated="true" /&gt;
+
+&lt;activity android:name="com.applovin.adview.AppLovinInterstitialActivity" /&gt;
+&lt;activity android:name="com.applovin.adview.AppLovinConfirmationActivity" /&gt;
+		
+&lt;activity android:name="com.unity3d.ads.android.view.UnityAdsFullscreenActivity" 
+        android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen" 
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:hardwareAccelerated="true" /&gt;
+
+&lt;activity android:name="com.ad_stir.videoincentive.AdstirFullscreenActivity"
+	android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
+	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" /&gt;
+ 
+</pre>
+</html>
+
+=== 広告の設定 ===
+
+<html>
+<pre>
+
+<span style="color:green">// 下記のインポートが必要です</span>
+import com.ad_stir.videoreward.AdstirVideoReward;
+import com.ad_stir.videoreward.AdstirVideoRewardListener;
+
+private boolean isRewarded = false;
+
+<span style="color:green">// リスナーの定義</span>
+private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
+	public void onLoad(int spot_no) {};
+	public void onFailed(int spot_no) {};
+	public void onStart(int spot_no) {};
+	public void onStartFailed(int spot_no) {};
+	public void onFinished(int spot_no) {};
+	public void onReward(int spot_no) {
+		isRewarded = true;
+	};
+	public void onRewardCanceled(int spot_no) {};
+	public void onClose(int spot_no) {};
+};
+
+
+@Override
+<span style="color:green">// 広告の読み込み</span>
+protected void onCreate(Bundle savedInstanceState) {
+	super.onCreate(savedInstanceState);
+	setContentView(R.layout.xxxx);
+
+	<span style="color:green">// サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。</span>
+	<span style="color:green">// メディアユーザーIDは、AdstirVideoReward.init()の実行前にしか機能しません。</span>
+	<span style="color:green">// ここでは例として、メールアドレスを指定していますが、任意のIDが利用可能です。</span>
+	AdstirVideoReward.setMediaUserID("xxx@xxx.xx"); 
+	<span style="color:green">// このアクティビティで使用するスポットIDについて、初期化処理を行います。</span>
+	int[] spotIds = { 1, 2 };
+	AdstirVideoReward.init(this, "MEDIA-xxxxxx", spotIds);
+	<span style="color:green">// スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。</span>
+	adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx", 1);
+	<span style="color:green">// 上で定義したリスナーを登録します。</span>
+	adstirVideoReward.setAdstirVideoRewardListener(listener);
+	<span style="color:green">// 広告を読み込みます。</span>
+	adstirVideoReward.load();	
+}
+
+<span style="color:green">// 広告の一時停止等</span>
+@Override
+protected void onResume() {
+	if(adstirVideoReward != null) adstirVideoReward.resume();
+	if(isRewarded) {
+		isRewarded = false;
+		Log.d(TAG, "Reward success.");
+	}
+	super.onResume();
+}
+
+@Override
+protected void onPause() {
+	if(adstirVideoReward != null) adstirVideoReward.pause();
+	super.onPause();
+}
+
+@Override
+protected void onDestroy() {
+	if(adstirVideoReward != null) adstirVideoReward.destroy();
+	super.onDestroy();
+}
+</pre>
+</html>
+
+== ライブラリ詳細 ==
+
+=== public class AdstirVideoReward ===
+ビデオリワード広告を呼び出すオブジェクトです。
+
+==== public static void init(Activity activity, String mediaId, int[] spotNoArray) ====
+ビデオリワード広告を初期化するスタティックメソッドです。一番最初に呼び出してください。Activityインスタンスと、メディアID、使用するスポットNOの配列を指定します。<br>
+activity  Activityを指定してください。<br>
+mediaId  管理画面から取得したメディアIDを指定してください。<br>
+spotNoArray  管理画面から取得した枠Noの配列を指定してください。<br>
+
+==== public static void setMediaUserID(String userId)  ====
+インセンティブを付与するユーザーのIDを指定します。initより先に呼び出してください。<br>
+サーバーサイドで成果通知を受け取る場合は指定が必須となります。<br>
+userId ユーザーを一意に識別できるID(文字列)を指定してください。<br>
+
+==== public AdstirVideoReward(Activity activity, String mediaId, int spotNo) ====
+コンストラクターです。Activityインスタンスと、メディアID、広告を表示するスポットNOひとつを指定します。<br>
+activity  Activityを指定してください。<br>
+mediaId  管理画面から取得したメディアIDを指定してください。<br>
+spotNo  管理画面から取得した枠Noを指定してください。<br>
+
+==== public void setAdstirVideoRewardListener(AdstirVideoRewardListener listener) ====
+リスナーを設定します。広告の読み込み時、リワードの取得時に実行する処理などを指定することが出来ます。<br>
+AdstirVideoRewardListener listener  リスナーを設定してください。<br>
+
+==== public void setAppVersion(String appVersion) ====
+御社のアプリのバージョンを指定することができます。任意の文字列を指定してください。
+
+==== public void setLocation(Location location) ====
+ユーザーの位置情報を指定することが出来ます。<br>
+Location location  Locationインスタンスを指定してください。<br>
+
+==== public void load() ====
+設定された情報にもとづいて、広告の読み込みを行います。
+
+==== public void showRewardVideo() ====
+ビデオの再生を開始します。<br>
+
+==== public void pause() ====
+動作を一時停止します。<br>
+ActivityのonPauseでご使用ください。<br>
+
+==== public void resume() ====
+動作の一時停止を解除します。<br>
+ActivityのonResumeでご使用ください。<br>
+
+==== public void destroy() ====
+ActivityのonDestoryでご使用ください。<br>
+
+
+=== public interface AdstirVideoRewardListener ===
+ビデオリワードの各イベントを通知するインターフェイスです。
+
+==== public void onLoad(int spot_no) ====
+広告読み込み完了時に呼び出されます。
+
+==== public void onFailed(int spot_no) ====
+広告読み込み失敗時に呼び出されます。
+
+==== public void onStart(int spot_no) ====
+動画再生開始時に呼び出されます。
+
+==== public void onFinished(int spot_no) ====
+動画再生終了時に呼び出されます。
+
+==== public void onReward(int spot_no) ====
+リワード処理完了時に呼び出されます。
+
+==== public void onRewardCanceled(int spot_no) ====
+リワード処理が出来なかった際に呼び出されます。（広告によっては呼び出されない場合があります。）
+
+==== public void onClose(int spot_no) ====
+動画Viewが閉じられるときに呼び出されます。
+
+{{動画視聴型インセンティブ広告/成果のコールバックURLへの通知}}
+
+== お問い合わせ ==
+ご不明な点がございましたら、[http://ad-stir.com/contact/ AdStirサポート]までお問い合わせください。
