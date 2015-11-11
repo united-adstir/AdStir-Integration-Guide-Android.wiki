@@ -26,7 +26,6 @@ AndroidManifest.xmlへ以下の設定を追加します。
 
 
 また、以下のActivityを定義します。
-<html>
 <pre>
 &lt;activity android:name="com.jirbo.adcolony.AdColonyOverlay"
 	android:configChanges="keyboardHidden|orientation|screenSize"
@@ -55,7 +54,6 @@ AndroidManifest.xmlへ以下の設定を追加します。
 	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" /&gt;
  
 </pre>
-</html>
 
 === 広告の設定 ===
 
