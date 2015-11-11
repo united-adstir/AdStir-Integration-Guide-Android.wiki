@@ -5,7 +5,8 @@ Android4.1以上
 
 ## 利用準備
 ### SDKの入手
-弊社担当者にご連絡、またはフォームより[お問い合わせ](https://ja.ad-stir.com/contact/)ください。
+弊社担当者、またはフォームより[ご連絡](https://ja.ad-stir.com/contact/)いただき、Eclipse用の
+SDKを入手してください。
 
 ### SDKパラメータ
 管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
