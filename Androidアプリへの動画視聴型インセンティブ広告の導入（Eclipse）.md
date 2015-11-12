@@ -12,7 +12,7 @@ SDKを入手してください。
 管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
 
 ### ライブラリ追加
-SDKの中にあるadstirwebview.jarとandroidwebviewmediation-videoreward-*.jar、同梱されている動画アドネットワークのSDKを、プロジェクトのlibsフォルダへ設置します。
+SDKの中にあるadstirwebview.jarとandroidwebviewmediation-videoreward-*.jar、同梱されている動画アドネットワークのSDKを、プロジェクトのlibsフォルダへ設置します。library projectはインポートして、プロジェクトのProperty->Android->LibraryにAddしてください。
 
 ### Google Play servicesのセットアップ
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
