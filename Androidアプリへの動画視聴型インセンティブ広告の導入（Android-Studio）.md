@@ -25,6 +25,7 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 
 ```
 # adstir
+-dontwarn com.ad_stir.**
 -keep class com.ad_stir.** { *; }
 -keep interface com.ad_stir.** { *; }
 
@@ -41,7 +42,6 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 
 # applovin
 -dontwarn com.applovin.**
--libraryjars libs/applovin-sdk-6.0.1.jar
 -keep class com.applovin.**.*
 
 # unity-ads
