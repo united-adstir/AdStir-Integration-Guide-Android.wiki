@@ -5,7 +5,7 @@ Android4.1以上
 
 ## 利用準備
 ### SDKの入手
-弊社担当者に直接、または[お問い合わせフォーム](https://ja.ad-stir.com/contact/)よりご連絡いただき、Eclipse用の
+弊社担当者に直接、または[お問い合わせフォーム](https://ja.ad-stir.com/contact/)よりご連絡いただき、Android Studio用の
 SDKを入手してください。
 
 ### SDKパラメータ
