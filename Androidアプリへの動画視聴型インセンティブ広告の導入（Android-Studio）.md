@@ -11,6 +11,9 @@ SDKを入手してください。
 ### SDKパラメータ
 管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
 
+### プロジェクトの設定
+Compile SDK Version は API18以上に設定してください。
+
 ### ライブラリ追加
 SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
 
