@@ -52,10 +52,6 @@ AndroidManifest.xmlへ以下の設定を追加します。
 
 <activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
-		
-<activity android:name="com.unity3d.ads.android.view.UnityAdsFullscreenActivity" 
-        android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen" 
-        android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:hardwareAccelerated="true" />
 
 <activity android:name="com.ad_stir.videoincentive.AdstirFullscreenActivity"
 	android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
