@@ -13,8 +13,216 @@ SDKを入手してください。
 
 ### ライブラリ追加
 SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
+
 armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
 
 ### Google Play servicesのセットアップ
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
 File -> Project Structure -> app -> Dependenciesより、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。
+
+### 広告の設定
+
+```
+// 下記のインポートが必要です
+import com.ad_stir.videoreward.AdstirVideoReward;
+import com.ad_stir.videoreward.AdstirVideoRewardListener;
+
+private boolean isRewarded = false;
+
+// リスナーの定義
+private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
+	public void onLoad(int spot_no) {};
+	public void onFailed(int spot_no) {};
+	public void onStart(int spot_no) {};
+	public void onStartFailed(int spot_no) {};
+	public void onFinished(int spot_no) {};
+	public void onReward(int spot_no) {
+		isRewarded = true;
+	};
+	public void onRewardCanceled(int spot_no) {};
+	public void onClose(int spot_no) {};
+};
+
+
+@Override
+// 広告の読み込み
+protected void onCreate(Bundle savedInstanceState) {
+	super.onCreate(savedInstanceState);
+	setContentView(R.layout.xxxx);
+
+	// サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。
+	// メディアユーザーIDは、AdstirVideoReward.init()の実行前にしか機能しません。
+	// ここでは例として、メールアドレスを指定していますが、任意のIDが利用可能です。
+	AdstirVideoReward.setMediaUserID("xxx@xxx.xx"); 
+	// このアクティビティで使用するスポットIDについて、初期化処理を行います。
+	int[] spotIds = { 1, 2 };
+	AdstirVideoReward.init(this, "MEDIA-xxxxxx", spotIds);
+	// スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
+	adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx", 1);
+	// 上で定義したリスナーを登録します。
+	adstirVideoReward.setAdstirVideoRewardListener(listener);
+	// 広告を読み込みます。
+	adstirVideoReward.load();	
+}
+
+// 広告の一時停止等
+@Override
+protected void onResume() {
+	if(adstirVideoReward != null) adstirVideoReward.resume();
+	if(isRewarded) {
+		isRewarded = false;
+		Log.d(TAG, "Reward success.");
+	}
+	super.onResume();
+}
+
+@Override
+protected void onPause() {
+	if(adstirVideoReward != null) adstirVideoReward.pause();
+	super.onPause();
+}
+
+@Override
+protected void onDestroy() {
+	if(adstirVideoReward != null) adstirVideoReward.destroy();
+	super.onDestroy();
+}
+```
+## ライブラリ詳細
+
+### public class AdstirVideoReward
+ビデオリワード広告を呼び出すオブジェクトです。
+
+#### public static void init(Activity activity, String mediaId, int[] spotNoArray)
+ビデオリワード広告を初期化するスタティックメソッドです。一番最初に呼び出してください。Activityインスタンスと、メディアID、使用するスポットNOの配列を指定します。
+
+* activity  Activityを指定してください。
+* mediaId  管理画面から取得したメディアIDを指定してください。
+* spotNoArray  管理画面から取得した枠Noの配列を指定してください。
+
+#### public static void setMediaUserID(String userId)
+
+インセンティブを付与するユーザーのIDを指定します。initより先に呼び出してください。
+サーバーサイドで成果通知を受け取る場合は指定が必須となります。
+
+* userId ユーザーを一意に識別できるID(文字列)を指定してください。
+
+#### public AdstirVideoReward(Activity activity, String mediaId, int spotNo) 
+コンストラクターです。Activityインスタンスと、メディアID、広告を表示するスポットNOひとつを指定します。
+
+* activity  Activityを指定してください。
+* mediaId  管理画面から取得したメディアIDを指定してください。
+* spotNo  管理画面から取得した枠Noを指定してください。
+
+#### public void setAdstirVideoRewardListener(AdstirVideoRewardListener listener)
+
+リスナーを設定します。広告の読み込み時、リワードの取得時に実行する処理などを指定することが出来ます。
+
+* AdstirVideoRewardListener listener  リスナーを設定してください。
+
+#### public void setAppVersion(String appVersion)
+
+御社のアプリのバージョンを指定することができます。任意の文字列を指定してください。
+
+* String appVersion 御社のアプリのバージョンを指定してください。
+
+#### public void setLocation(Location location)
+
+ユーザーの位置情報を指定することが出来ます。
+
+* Location location  Locationインスタンスを指定してください。
+
+#### public void load()
+
+設定された情報にもとづいて、広告の読み込みを行います。
+
+#### public void showRewardVideo()
+
+ビデオの再生を開始します。
+
+#### public void pause()
+
+動作を一時停止します。
+ActivityのonPauseでご使用ください。
+
+#### public void resume()
+
+動作の一時停止を解除します。
+ActivityのonResumeでご使用ください。
+
+#### public void destroy()
+
+ActivityのonDestoryでご使用ください。
+
+### public interface AdstirVideoRewardListener
+
+ビデオリワードの各イベントを通知するインターフェイスです。
+
+#### public void onLoad(int spot_no)
+
+広告読み込み完了時に呼び出されます。
+
+#### public void onFailed(int spot_no)
+
+広告読み込み失敗時に呼び出されます。
+
+#### public void onStart(int spot_no)
+
+動画再生開始時に呼び出されます。
+
+#### public void onFinished(int spot_no)
+
+動画再生終了時に呼び出されます。
+
+#### public void onReward(int spot_no)
+
+リワード処理完了時に呼び出されます。
+
+#### public void onRewardCanceled(int spot_no)
+
+リワード処理が出来なかった際に呼び出されます。（広告によっては呼び出されない場合があります。）
+
+#### public void onClose(int spot_no)
+
+動画Viewが閉じられるときに呼び出されます。
+
+### 成果のコールバックURLへの通知
+
+AdStirでは、インセンティブ付与の通知を、任意のコールバックURLに行うことが可能です。
+付与するインセンティブの単位と額は、任意の値に変更可能ですので、営業担当者までご連絡ください。
+
+#### コールバックURLの設定
+
+コールバックURLの設定は、営業担当者までご連絡ください。
+弊社のコールバック仕様は、置換文字列方式となっております。
+
+※ 必須項目です。
+
+| 置換文字列 	| 内容 |
+|---|---|
+| ${TRANSACTION_ID} ※ 	| AdStir成果ID |
+| ${USER_ID} ※ 	| メディアユーザーID |
+| ${CURRENCY} 	| インセンティブの単位 |
+| ${AMOUNT} 	| インセンティブの額 |
+| ${IFA} 	| Apple IDFA/Google Play Advertising ID (正常に取れない場合もあります) |
+
+
+> 例： http(s)://aaa.com/bbb?ccc=${TRANSACTION_ID}&ddd=${USER_ID}&eee=${CURRENCY}&fff=${AMOUNT}
+
+```
+コールバックURLは大変長くなりますので、コールバックサーバーは長いURLを受け付けられるようにしておいてください。
+成果を正常に受け取れた場合は、200 OKを返すように実装してください。
+```
+
+#### 注意事項
+
+```
+コールバックは重複して発行されることがありますので、必ずAdStir成果IDに対してユニーク処理を実装するようにしてください。
+IFAは正常に取れない場合がありますので、必ずUSER_IDで成果の付与は行ってください。
+コールバックサーバの呼び出しは、60秒でタイムアウトするよう設定しています。
+タイムアウトや、サーバー接続で200 OK以外のレスポンスが返された場合、1分おきに最大10回リトライをします。 
+```
+
+## お問い合わせ
+
+ご不明な点がございましたら、[AdStirサポート](http://ad-stir.com/contact/)までお問い合わせください。
