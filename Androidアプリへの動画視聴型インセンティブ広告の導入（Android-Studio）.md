@@ -20,6 +20,50 @@ armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
 File -> Project Structure -> app -> Dependenciesより、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。
 
+### ProGuardの設定
+ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
+
+```
+# adstir
+-keep class com.ad_stir.** { *; }
+-keep interface com.ad_stir.** { *; }
+
+# google
+-keep class com.google.android.gms.ads.** {*;}
+
+# adcolony
+-dontwarn com.jirbo.adcolony.**
+-keep class com.jirbo.adcolony.**{*;}
+
+# inmobi
+-keep class com.inmobi.** { *; }
+-dontwarn com.inmobi.**
+
+# applovin
+-dontwarn com.applovin.**
+-libraryjars libs/applovin-sdk-6.0.1.jar
+-keep class com.applovin.**.*
+
+# unity-ads
+-keep class com.unity3d.ads.android.**
+-keepclassmembers class com.unity3d.ads.android.** { *; }
+-keep class com.unity3d.ads.android.**$*
+-keepclassmembers class com.unity3d.ads.android.**$* { *; }
+-keep class com.applifier.impact.android.ApplifierImpact
+-keepclassmembers class com.applifier.impact.android.ApplifierImpact { *; }
+-keep interface com.applifier.impact.android.IApplifierImpactListener
+-keepclassmembers interface com.applifier.impact.android.IApplifierImpactListener { *; }
+-keep enum com.unity3d.ads.android.view.UnityAdsMainView$UnityAdsMainViewAction {
+   **[] $VALUES;
+   *;
+}
+-keep public enum com.unity3d.ads.android.campaign.UnityAdsCampaign$UnityAdsCampaignStatus {
+   **[] $VALUES;
+   *;
+}
+```
+
+
 ### 広告の設定
 
 ```
