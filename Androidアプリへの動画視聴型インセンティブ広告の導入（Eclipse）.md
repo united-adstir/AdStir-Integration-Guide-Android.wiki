@@ -7,11 +7,11 @@ Android4.1以上
 ### SDKのダウンロード
 管理画面にログインして、対象の枠の「タグ/SDK」よりSDKをダウンロードしてください。
 
-### プロジェクトの設定
-Project Build Target の API Level は 18以上に設定してください。
-
 ### SDKパラメータ
 管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
+
+### プロジェクトの設定
+Project Build Target の API Level は 18以上に設定してください。
 
 ### ライブラリ追加
 SDKの中にあるadstirwebview.jarとandroidwebviewmediation-videoreward-*.jar、同梱されている動画アドネットワークのSDKを、プロジェクトのlibsフォルダへ設置します。library projectはインポートして、プロジェクトのProperty->Android->LibraryにAddしてください。
