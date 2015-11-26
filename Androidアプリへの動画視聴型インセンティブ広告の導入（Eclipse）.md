@@ -4,9 +4,8 @@
 Android4.1以上
 
 ## 利用準備
-### SDKの入手
-弊社担当者に直接、または[お問い合わせフォーム](https://ja.ad-stir.com/contact/)よりご連絡いただき、Eclipse用の
-SDKを入手してください。
+### SDKのダウンロード
+管理画面にログインして、対象の枠の「タグ/SDK」よりSDKをダウンロードしてください。
 
 ### プロジェクトの設定
 Project Build Target の API Level は 18以上に設定してください。
