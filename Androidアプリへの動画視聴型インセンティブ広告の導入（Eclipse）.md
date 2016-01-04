@@ -1,7 +1,7 @@
 # Androidアプリへの動画視聴型インセンティブ広告の導入（Eclipse）
 
 ## 対応OS
-Android4.1以上
+Android4.0以上
 
 ## 利用準備
 ### SDKのダウンロード
