@@ -234,35 +234,32 @@ Notify video was closed.
 AdStirでは、インセンティブ付与の通知を、任意のコールバックURLに行うことが可能です。
 付与するインセンティブの単位と額は、任意の値に変更可能ですので、営業担当者までご連絡ください。
 
-#### コールバックURLの設定
+#### Callback API URL
 
-コールバックURLの設定は、営業担当者までご連絡ください。
-弊社のコールバック仕様は、置換文字列方式となっております。
+##### Parameters
 
-* required
+(*) required
 
 | Placeholder 	| Value |
 |---|---|
-| ${TRANSACTION_ID} * 	| AdStir Reward Transaction Identifier |
-| ${USER_ID} * 	| Media User ID that set before initialization |
+| ${TRANSACTION_ID} (*) 	| AdStir Reward Transaction Identifier |
+| ${USER_ID} (*) 	| Media User ID that set before initialization |
 | ${CURRENCY} 	| Incentive Currency |
 | ${AMOUNT} 	| Incentive Amount |
 | ${IFA} 	| Apple IDFA/Google Play Advertising ID |
 
 
-> 例： http(s)://aaa.com/bbb?ccc=${TRANSACTION_ID}&ddd=${USER_ID}&eee=${CURRENCY}&fff=${AMOUNT}
+> e.g.) http(s)://aaa.com/bbb?ccc=${TRANSACTION_ID}&ddd=${USER_ID}&eee=${CURRENCY}&fff=${AMOUNT}
 
 ```
-コールバックURLは大変長くなりますので、コールバックサーバーは長いURLを受け付けられるようにしておいてください。
-成果を正常に受け取れた場合は、200 OKを返すように実装してください。
+Return 200 OK, when API received callback successfully.
 ```
 
 #### IMPORTANT
 
-コールバックは重複して発行されることがありますので、必ずAdStir成果IDに対してユニーク処理を実装するようにしてください。  
-IFAは正常に取れない場合がありますので、必ずUSER_IDで成果の付与は行ってください。  
-コールバックサーバの呼び出しは、60秒でタイムアウトするよう設定しています。  
-タイムアウトや、サーバー接続で200 OK以外のレスポンスが返された場合、1分おきに最大10回リトライをします。   
+- Callback call maybe duplicate, so you have to uniformize by ${TRANSACTION_ID}.
+- ${IFA} maybe empty, so you have to identify user by ${USER_ID}.
+- Callback timeout is set to 60sec.
 
 ## Support
 
