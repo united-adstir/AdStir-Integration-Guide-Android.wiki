@@ -95,11 +95,11 @@ protected void onCreate(Bundle savedInstanceState) {
 	super.onCreate(savedInstanceState);
 	setContentView(R.layout.xxxx);
 
-	// サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。
-	// メディアユーザーIDは、AdstirVideoReward.init()の実行前にしか機能しません。
-	// ここでは例として、メールアドレスを指定していますが、任意のIDが利用可能です。
-	AdstirVideoReward.setMediaUserID("xxx@xxx.xx"); 
-	// このアクティビティで使用するスポットIDについて、初期化処理を行います。
+	// Set user identifier for Server-Side Callback
+	// You have to specify user identifier that your API identify the user.
+	// AdstirVideoReward.setMediaUserID("XXXXXXXXXXX"); 
+
+	// Initialize spots using this activity.
 	int[] spotIds = { 1, 2 };
 	AdstirVideoReward.init(this, "MEDIA-xxxxxx", spotIds);
 	// Create instance per spot ID.
@@ -171,35 +171,36 @@ Set application version.
 
 #### public void setLocation(Location location)
 
-ユーザーの位置情報を指定することが出来ます。
+Set user location for location-based targeting.
 
-* Location location  Locationインスタンスを指定してください。
+* location : Instance of Location.
 
 #### public void load()
 
-設定された情報にもとづいて、広告の読み込みを行います。
+Start loading Ad.
 
 #### public void showRewardVideo()
 
-ビデオの再生を開始します。
+Show Ad.
 
 #### public void pause()
 
-動作を一時停止します。
-ActivityのonPauseでご使用ください。
+Pause the process.
+Call in onPause of activity.
 
 #### public void resume()
 
-動作の一時停止を解除します。
-ActivityのonResumeでご使用ください。
+Resume the process.
+Call in onResume of activity.
 
 #### public void destroy()
 
-ActivityのonDestoryでご使用ください。
+Destroy instance.
+Call in onDestroy of activity.
 
 ### public interface AdstirVideoRewardListener
 
-ビデオリワードの各イベントを通知するインターフェイスです。
+Listener interface.
 
 #### public void onLoad(int spot_no)
 
@@ -231,8 +232,7 @@ Notify video was closed.
 
 ### Server-Side Callback
 
-AdStirでは、インセンティブ付与の通知を、任意のコールバックURLに行うことが可能です。
-付与するインセンティブの単位と額は、任意の値に変更可能ですので、営業担当者までご連絡ください。
+AdStir supports Server-Side Callback of incentive.
 
 #### Callback API URL
 
