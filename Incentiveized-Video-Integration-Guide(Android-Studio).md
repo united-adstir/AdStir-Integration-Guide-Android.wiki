@@ -1,5 +1,3 @@
-# Incentiveized Video Integration Guide(Android Studio)
-
 ## Supported OS version
 Android 4.0 or later
 
