@@ -147,7 +147,7 @@ You have to specify all spot numbers you use in app.
 
 #### public static void setMediaUserID(String userId)
 
-Set user identifier for Server-Side-Callback
+Set user identifier for Server-Side Callback
 
 * userId : Unique user identifier.
 
@@ -229,7 +229,7 @@ Notify reward was cancelled.
 
 Notify video was closed.
 
-### 成果のコールバックURLへの通知
+### Server-Side Callback
 
 AdStirでは、インセンティブ付与の通知を、任意のコールバックURLに行うことが可能です。
 付与するインセンティブの単位と額は、任意の値に変更可能ですので、営業担当者までご連絡ください。
@@ -239,15 +239,15 @@ AdStirでは、インセンティブ付与の通知を、任意のコールバ�
 コールバックURLの設定は、営業担当者までご連絡ください。
 弊社のコールバック仕様は、置換文字列方式となっております。
 
-※ 必須項目です。
+* required
 
-| 置換文字列 	| 内容 |
+| Placeholder 	| Value |
 |---|---|
-| ${TRANSACTION_ID} ※ 	| AdStir成果ID |
-| ${USER_ID} ※ 	| メディアユーザーID |
-| ${CURRENCY} 	| インセンティブの単位 |
-| ${AMOUNT} 	| インセンティブの額 |
-| ${IFA} 	| Apple IDFA/Google Play Advertising ID (正常に取れない場合もあります) |
+| ${TRANSACTION_ID} * 	| AdStir Reward Transaction Identifier |
+| ${USER_ID} * 	| Media User ID that set before initialization |
+| ${CURRENCY} 	| Incentive Currency |
+| ${AMOUNT} 	| Incentive Amount |
+| ${IFA} 	| Apple IDFA/Google Play Advertising ID |
 
 
 > 例： http(s)://aaa.com/bbb?ccc=${TRANSACTION_ID}&ddd=${USER_ID}&eee=${CURRENCY}&fff=${AMOUNT}
@@ -257,15 +257,13 @@ AdStirでは、インセンティブ付与の通知を、任意のコールバ�
 成果を正常に受け取れた場合は、200 OKを返すように実装してください。
 ```
 
-#### 注意事項
+#### !!IMPORTANT!!
 
-```
-コールバックは重複して発行されることがありますので、必ずAdStir成果IDに対してユニーク処理を実装するようにしてください。
-IFAは正常に取れない場合がありますので、必ずUSER_IDで成果の付与は行ってください。
-コールバックサーバの呼び出しは、60秒でタイムアウトするよう設定しています。
-タイムアウトや、サーバー接続で200 OK以外のレスポンスが返された場合、1分おきに最大10回リトライをします。 
-```
+コールバックは重複して発行されることがありますので、必ずAdStir成果IDに対してユニーク処理を実装するようにしてください。  
+IFAは正常に取れない場合がありますので、必ずUSER_IDで成果の付与は行ってください。  
+コールバックサーバの呼び出しは、60秒でタイムアウトするよう設定しています。  
+タイムアウトや、サーバー接続で200 OK以外のレスポンスが返された場合、1分おきに最大10回リトライをします。   
 
-## Contact
+## Support
 
-[AdStir Support Form](http://ad-stir.com/contact/)
+[AdStir Contact Form](http://ad-stir.com/contact/)
