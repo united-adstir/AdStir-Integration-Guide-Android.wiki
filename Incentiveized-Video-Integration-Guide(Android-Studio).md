@@ -138,37 +138,37 @@ protected void onDestroy() {
 ### public class AdstirVideoReward
 
 #### public static void init(Activity activity, String mediaId, int[] spotNoArray)
-ビデオリワード広告を初期化するスタティックメソッドです。一番最初に呼び出してください。Activityインスタンスと、メディアID、使用するスポットNOの配列を指定します。
+Global initialize method. Please call this before creating AdstirVideoReward instance.  
+You have to specify all spot numbers you use in app.
 
-* activity  Activityを指定してください。
-* mediaId  管理画面から取得したメディアIDを指定してください。
-* spotNoArray  管理画面から取得した枠Noの配列を指定してください。
+* activity : Activity
+* mediaId : Medium ID
+* spotNoArray : Spot numbers
 
 #### public static void setMediaUserID(String userId)
 
-インセンティブを付与するユーザーのIDを指定します。initより先に呼び出してください。
-サーバーサイドで成果通知を受け取る場合は指定が必須となります。
+Set user identifier for Server-Side-Callback
 
-* userId ユーザーを一意に識別できるID(文字列)を指定してください。
+* userId : Unique user identifier.
 
 #### public AdstirVideoReward(Activity activity, String mediaId, int spotNo) 
 コンストラクターです。Activityインスタンスと、メディアID、広告を表示するスポットNOひとつを指定します。
 
-* activity  Activityを指定してください。
-* mediaId  管理画面から取得したメディアIDを指定してください。
-* spotNo  管理画面から取得した枠Noを指定してください。
+* activity : Activity
+* mediaId : Medium ID
+* spotNo : Spot number
 
 #### public void setAdstirVideoRewardListener(AdstirVideoRewardListener listener)
 
-リスナーを設定します。広告の読み込み時、リワードの取得時に実行する処理などを指定することが出来ます。
+Set listener.
 
-* AdstirVideoRewardListener listener  リスナーを設定してください。
+* listener : Instance that implementing AdstirVideoRewardListner interface
 
 #### public void setAppVersion(String appVersion)
 
-御社のアプリのバージョンを指定することができます。任意の文字列を指定してください。
+Set application version.
 
-* String appVersion 御社のアプリのバージョンを指定してください。
+* appVersion : Application version string
 
 #### public void setLocation(Location location)
 
