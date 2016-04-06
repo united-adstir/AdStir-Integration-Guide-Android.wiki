@@ -152,14 +152,13 @@ Set user identifier for Server-Side-Callback
 * userId : Unique user identifier.
 
 #### public AdstirVideoReward(Activity activity, String mediaId, int spotNo) 
-コンストラクターです。Activityインスタンスと、メディアID、広告を表示するスポットNOひとつを指定します。
+Constructor.
 
 * activity : Activity
 * mediaId : Medium ID
 * spotNo : Spot number
 
 #### public void setAdstirVideoRewardListener(AdstirVideoRewardListener listener)
-
 Set listener.
 
 * listener : Instance that implementing AdstirVideoRewardListner interface
@@ -204,31 +203,31 @@ ActivityのonDestoryでご使用ください。
 
 #### public void onLoad(int spot_no)
 
-広告読み込み完了時に呼び出されます。
+Notify an Ad was loded.
 
 #### public void onFailed(int spot_no)
 
-広告読み込み失敗時に呼び出されます。
+Notify failed loading Ad.
 
 #### public void onStart(int spot_no)
 
-動画再生開始時に呼び出されます。
+Notify video was started.
 
 #### public void onFinished(int spot_no)
 
-動画再生終了時に呼び出されます。
+Notify video was finished.
 
 #### public void onReward(int spot_no)
 
-リワード処理完了時に呼び出されます。
+Notify reward was verified.
 
 #### public void onRewardCanceled(int spot_no)
 
-リワード処理が出来なかった際に呼び出されます。（広告によっては呼び出されない場合があります。）
+Notify reward was cancelled.
 
 #### public void onClose(int spot_no)
 
-動画Viewが閉じられるときに呼び出されます。
+Notify video was closed.
 
 ### 成果のコールバックURLへの通知
 
