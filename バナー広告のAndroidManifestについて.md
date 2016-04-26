@@ -4,6 +4,7 @@
 AdStirのバナー広告では、以下の2つのパーミッションを必要としています。  
 
 ```xml
+<!-- <manifest>〜</manifest>の中に記述します -->
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
@@ -18,9 +19,11 @@ SDKに含まれる全てのファイルをプロジェクトに組み込んで�
 特別に案内の無い限り、この記述は必要ありません。
 
 ```xml
+<!-- <manifest>〜</manifest>の中に記述します -->
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 ```
 
 ```xml
+<!-- <application>〜</application>の中に記述します -->
 <activity android:name="com.amazon.device.ads.AdActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
 ```
