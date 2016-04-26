@@ -3,7 +3,7 @@
 
 AdStirのバナー広告では、以下の2つのパーミッションを必要としています。  
 
-```
+```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
@@ -12,18 +12,15 @@ AdStirのバナー広告では、以下の2つのパーミッションを必要�
 
 ***
 
-## AmazonのSDKをバンドルする場合
+## Amazonモバイル広告API(SDK)がバンドルされたSDKをご利用の場合
 
-**弊社よりAmazonのSDKをバンドルするようにご案内させていただいたメディア様のみに関わる内容です。  
-その他のメディア様は、この記述の対応は絶対に行わないでください。**
+SDKに含まれる全てのファイルをプロジェクトに組み込んでいただいた上で、下記のAndroidManifestに対してパーミッションとActivityを追加する必要があります。    
+特別に案内の無い限り、この記述は必要ありません。
 
-AmazonのSDKをバンドルするようにご案内させていただいたメディア様には、専用にカスタマイズされたSDKを配布させていただいております。  
-SDKに含まれる全てのファイルを設置していただいた上で、下記のAndroidManifestに対してパーミッションとActivityを追加する必要があります。  
-
-```
+```xml
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 ```
 
-```
+```xml
 <activity android:name="com.amazon.device.ads.AdActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
 ```
