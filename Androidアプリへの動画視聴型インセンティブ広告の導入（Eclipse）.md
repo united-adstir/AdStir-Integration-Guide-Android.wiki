@@ -14,7 +14,8 @@ Android4.0以上
 Project Build Target の API Level は 18以上に設定してください。
 
 ### ライブラリ追加
-SDKの中にあるadstirwebview.jarとandroidwebviewmediation-videoreward-*.jar、同梱されている動画アドネットワークのSDKを、プロジェクトのlibsフォルダへ設置します。library projectはインポートして、プロジェクトのProperty->Android->LibraryにAddしてください。
+SDKの中にあるadstirwebview.jarとandroidwebviewmediation-videoreward-*.jar、同梱されている動画アドネットワークのSDK全てのファイルを、プロジェクトのlibsフォルダへ設置します。
+library projectはインポートして、プロジェクトのProperty->Android->LibraryにAddしてください。
 
 ### Google Play servicesのセットアップ
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
