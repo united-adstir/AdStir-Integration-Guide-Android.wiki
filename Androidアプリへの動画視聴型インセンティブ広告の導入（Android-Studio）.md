@@ -63,6 +63,10 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
    **[] $VALUES;
    *;
 }
+# maio
+-dontwarn jp.maio.**
+-keep class jp.maio.** { *; }
+-keep interface jp.maio.** { *; }
 ```
 
 
