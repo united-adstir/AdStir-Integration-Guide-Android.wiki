@@ -61,6 +61,11 @@ If you user ProGuard, please configure following settings.
    **[] $VALUES;
    *;
 }
+
+# maio
+-dontwarn jp.maio.**
+-keep class jp.maio.** { *; }
+-keep interface jp.maio.** { *; }
 ```
 
 ### Integration
