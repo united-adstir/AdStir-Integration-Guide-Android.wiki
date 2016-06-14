@@ -1,5 +1,5 @@
 ## Supported OS version
-Android 4.0 or later
+Android 4.1 or later
 
 ## SDK download
 Get SDK from "Get SDK/Code" page on AdStir site.
