@@ -7,7 +7,8 @@
 Google Play servcesにチェックを入れ、[Install XX Packages...]をクリックします。
 すでにInstalledと表記されている場合はインストール済みですので、次に進んでください。
 #### Google Play serviceの追加
-File -> Project Structure -> app -> Dependenciesより、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。
+メニューより「File -> Project Structure」を開き、「app -> Dependencies」より、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。
+
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/google_intro.png" width="640">
 ## SDKの準備
 1. 管理画面にログインして、対象の枠の「タグ/SDK」を選択してください。
