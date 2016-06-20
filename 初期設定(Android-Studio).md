@@ -6,8 +6,7 @@
 Installedと表記されている場合はインストール済みですので、次に進んでください。　　
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/google_intro1.png" width="640">
 
-2. Google Play serviceの追加
-「File -> Project Structure -> app -> Dependencies」より、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。  
+2. 「File -> Project Structure -> app -> Dependencies」より、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/google_intro2.png" width="640">
 
 ## SDKの準備
