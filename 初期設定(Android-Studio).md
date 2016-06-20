@@ -59,3 +59,11 @@ AndroidManifest.xmlへ以下の設定を追加してください。
     </application>
 </manifest>
 ```
+
+## ProGuardの設定
+ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
+この記述が無い場合、AdStirの機能を正常に利用することができません。
+```
+-keep class com.google.android.gms.ads.** {*;}
+-keep class com.ad_stir.** {*;}
+```
