@@ -1,1 +1,1 @@
-test
+![画像の説明](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro1.png)
