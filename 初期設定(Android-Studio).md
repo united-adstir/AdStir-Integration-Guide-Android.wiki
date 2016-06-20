@@ -20,3 +20,4 @@ Google Play servcesにチェックを入れ、[Install XX Packages...]をクリ�
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro2.png" width="920">
 
 ## SDKの追加
+SDKの中にある .aarファイルを File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
