@@ -28,7 +28,9 @@ Installedと表記されている場合はインストール済みですので�
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro3.png" width="960">
 
 ## SDKの追加
+1. [SDKの準備](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A%EF%BC%88Eclipse%EF%BC%89#sdk%E3%81%AE%E6%BA%96%E5%82%99)でダウンロードした圧縮ファイルを展開してください。
 
+2. 展開したフォルダの中にある .jarファイルをプロジェクトのlibsフォルダへ設置してください。 
 
 
 ## パーミッションの追加
