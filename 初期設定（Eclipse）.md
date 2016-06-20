@@ -3,11 +3,12 @@
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
 
 1. 「Window -> Android SDK Manager」の**Google Play services**にチェックを入れ、[Install XX Packages...]をクリックしてください。  
-Installedと表記されている場合はインストール済みですので、次に進んでください。　　
-<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/google_intro3.png" width="640">
-
-2. 「File -> Project Structure -> app -> Dependencies」より、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。  
-<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/google_intro2.png" width="640">
+Installedと表記されている場合はインストール済みですので、次に進んでください。　　  
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_01.png" width="640">
+2. Package Explorerを右クリックし、Importをクリックします。Existing Android Code Into Workspace を選択して、[Next]をクリックします。    
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_02.png" width="640">
+3. [Browse...]をクリックして、前述のディレクトリにあるライブラリプロジェクトを選択した後、google-play-services_libのところにチェックが入っていることを確認し、[Finish]をクリックします。  
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_03.png" width="640">
 
 ## SDKの準備
 1. 管理画面にログインして、対象の枠の「タグ/SDK」を選択してください。
@@ -19,13 +20,15 @@ Installedと表記されている場合はインストール済みですので�
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro2.png" width="960">
 
 ## SDKの追加
-1. [SDKの準備](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio)#sdk%E3%81%AE%E6%BA%96%E5%82%99)でダウンロードした圧縮ファイルを展開してください。
+1. 組み込むアプリケーションのプロパティを開きます。  
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_04.png" width="320">
+2. Libraryセクションの[Add]をクリックします。  
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_05.png" width="640">
+3. google-play-services_libを選択肢、[OK]をクリックします。  
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_06.png" width="640">
+4. Libraryセクションに、google-play-services_libが追加されていることを確認し、[OK]をクリックします。  
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_07.png" width="640">
 
-2. 展開したフォルダの中にある .aarファイルを「File -> New -> New Module -> Import JAR / AAR Package」よりインポートしてください。  
-<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_install1.png" width="640">　　
-
-3. 「File -> Project Structure -> app -> Dependencies」に、2.でインポートしたモジュールを追加してください。  
-<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_install2.png" width="640">　　
 
 ## パーミッションの追加
 AndroidManifest.xmlへ以下の設定を追加してください。
