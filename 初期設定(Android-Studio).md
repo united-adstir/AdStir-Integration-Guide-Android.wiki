@@ -11,12 +11,12 @@
 
 ## SDKの準備
 1. 管理画面にログインして、対象の枠の「タグ/SDK」を選択してください。
-<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro1.png" width="920">
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro1.png" width="960">
 
 2. 「SDKダウンロード」より「Adstir SDK(Android/AAR形式)」をダウンロードしてください。
 
 3. 「SDKパラメータ」より「メディアID」および「枠No」を取得してください。
-<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro2.png" width="920">
+<img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro2.png" width="960">
 
 ## SDKの追加
 1. [SDKの準備](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio)#sdk%E3%81%AE%E6%BA%96%E5%82%99)でダウンロードした圧縮ファイルを展開してください。
