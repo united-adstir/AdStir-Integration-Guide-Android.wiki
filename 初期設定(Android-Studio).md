@@ -23,7 +23,8 @@
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_intro2.png" width="920">
 
 ## SDKの追加
-1. [SDKの準備](https://github.com/united-adstir/)でダウンロードした圧縮ファイルを展開してください。
-SDKの中にある .aarファイルを File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
+1. [SDKの準備](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio)#sdk%E3%81%AE%E6%BA%96%E5%82%99)でダウンロードした圧縮ファイルを展開してください。
+2. 展開したフォルダの中にある .aarファイルをFile -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_install1.png" width="640">
+3. File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/sdk_install2.png" width="640">
