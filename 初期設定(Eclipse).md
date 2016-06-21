@@ -3,7 +3,7 @@
 ## Google Play serviceのセットアップ
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
 
-1. 「Window -> Android SDK Manager」の**Google Play services**にチェックを入れ、[Install XX Packages...]をクリックしてください。  
+1. 「Window -> Android SDK Manager」の**Google Play services**にチェックを入れ、[Install XX Packages...]をクリックしてください。
 Installedと表記されている場合はインストール済みですので、次に進んでください。　　  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_01.png" width="640">
 2. 「File -> Import -> Existing Android Code Into Workspace」を選択して、[Next]をクリックします。    
