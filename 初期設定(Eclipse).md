@@ -8,15 +8,15 @@ Installedと表記されている場合はインストール済みですので�
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_01.png" width="640">
 2. 「File -> Import -> Existing Android Code Into Workspace」を選択して、[Next]をクリックしてください。    
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_02.png" width="640">
-3. [Browse...]をクリックして、` <android-sdk-home>/extras/google/google_play_services/libproject/google-play-services_lib `を選択してください。**google-play-services_lib**にチェックが入っていることが確認できたら、[Finish]をクリックしてください。**google-play-services_lib**がインストールされていない場合は、[Android Studio](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))を使用してください。  
+3. [Browse...]をクリックして、` <android-sdk-home>/extras/google/google_play_services/libproject/google-play-services_lib `を選択してください。**google-play-services_lib**にチェックが入っていることが確認し、[Finish]をクリックしてください。**google-play-services_lib**がインストールされていない場合は、[Android Studio](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))を使用してください。  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_03.png" width="640">  
-4. 組み込むアプリケーションのプロパティを開きます。  
+4. 組み込むアプリケーションのプロパティを開いてください。  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_04.png" width="320">  
-5. Libraryセクションの[Add]をクリックします。
+5. Libraryセクションの[Add]をクリックしてください。
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_05.png" width="640">　　  
-6. google-play-services_libを選択肢、[OK]をクリックします。  
+6. google-play-services_libを選択肢、[OK]をクリックしてください。  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_06.png" width="640">  
-7. Libraryセクションに、google-play-services_libが追加されていることを確認し、[OK]をクリックします。  
+7. Libraryセクションに、google-play-services_libが追加されていることを確認し、[OK]をクリックしてください。  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_07.png" width="640">　　
 
 ## SDKの準備
