@@ -45,11 +45,6 @@ AndroidManifest.xmlへ以下の設定を追加します。
 	android:configChanges="keyboardHidden|orientation|screenSize"
 	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
-<activity android:name="com.inmobi.androidsdk.IMBrowserActivity"
-        android:configChanges="keyboardHidden|orientation|keyboard|smallestScreenSize|screenSize"
-        android:theme="@android:style/Theme.Translucent.NoTitleBar"
-        android:hardwareAccelerated="true" />
-
 <activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
 
@@ -70,6 +65,11 @@ AndroidManifest.xmlへ以下の設定を追加します。
         <category android:name="android.intent.category.BROWSABLE" />
     </intent-filter>
 </activity>
+
+<activity
+    android:name="com.vungle.publisher.FullScreenAdActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
 ```
 
 ### ProGuardの設定
@@ -87,10 +87,6 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 # adcolony
 -dontwarn com.jirbo.adcolony.**
 -keep class com.jirbo.adcolony.**{*;}
-
-# inmobi
--keep class com.inmobi.** { *; }
--dontwarn com.inmobi.**
 
 # applovin
 -dontwarn com.applovin.**
@@ -118,6 +114,13 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -dontwarn jp.maio.**
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
+
+# vungle
+-keep class com.vungle.** { public *; }
+-keep class javax.inject.*
+-keepattributes *Annotation*
+-keepattributes Signature
+-keep class dagger.*
 ```
 
 ### 広告の設定
