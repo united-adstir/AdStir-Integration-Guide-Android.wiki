@@ -11,10 +11,8 @@ Get SDK parameter from "Get SDK/Code" page on AdStir site.
 Set Compile SDK Version API18 or later.
 
 ## Add library
-Import *.aar, *.jar using File -> New -> New Module -> Import JAR / AAR Package.  
-Add theese to File -> Project Structure -> app -> Dependencies.
-
-Copy armeabi folder to Project Root -> app -> src -> main -> jniLibs
+Put adstirwebview.jar, androidwebviewmediation-*.jar, and bundled all sdks to your project's libs folder.
+But the bundled Library project must be imported, and add to your project's Property->Android->Library.  
 
 ## Setup Google Play services
 AdStir SDK requires [Google Play services](https://developer.android.com/google/play-services/index.html).  
@@ -77,7 +75,7 @@ In <application> element, please add following lines.
 ```
 
 ## ProGuard Configuration
-If you user ProGuard, please configure following settings.
+If you use ProGuard, please configure following settings.
 
 ```
 # adstir
@@ -323,8 +321,8 @@ Return 200 OK, when API received callback successfully.
 
 #### IMPORTANT
 
-- Callback call maybe duplicate, so you have to uniformize by ${TRANSACTION_ID}.
-- ${IFA} maybe empty, so you have to identify user by ${USER_ID}.
+- Callback request may duplicate. So you have to process it uniquely by ${TRANSACTION_ID}.
+- ${IFA} might be empty. You have to identify user by ${USER_ID}.
 - Callback timeout is set to 60sec.
 
 ## Support
