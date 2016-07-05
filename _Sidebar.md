@@ -10,6 +10,9 @@
 * [[Androidアプリへの動画視聴型インセンティブ広告の導入（Android Studio）]]
 * [[Androidアプリへの動画視聴型インセンティブ広告の導入（Eclipse）]]
 
+全画面インタースティシャル広告
+* [[Androidアプリへの全画面インタースティシャル広告の導入（Android-Studio）]]
+
 ### English
 
 Incentiveized Video
