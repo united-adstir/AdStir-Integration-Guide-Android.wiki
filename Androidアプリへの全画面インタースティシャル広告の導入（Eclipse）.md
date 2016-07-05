@@ -14,9 +14,8 @@ Android4.1以上
 Compile SDK Version は API18以上に設定してください。
 
 ### ライブラリ追加
-SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
-
-armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
+SDKの中にあるadstirwebview.jarとandroidwebviewmediation-videoreward-*.jar、同梱されている動画アドネットワークのSDK全てのファイルを、プロジェクトのlibsフォルダへ設置します。
+library projectはインポートして、プロジェクトのProperty->Android->LibraryにAddしてください。
 
 ### Google Play servicesのセットアップ
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
