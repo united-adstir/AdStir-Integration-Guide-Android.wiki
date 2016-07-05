@@ -321,7 +321,7 @@ Return 200 OK, when API received callback successfully.
 
 #### IMPORTANT
 
-- Callback request may duplicate. So you have to process it uniquely by ${TRANSACTION_ID}.
+- Callback requests might duplicate. So you have to process it uniquely by ${TRANSACTION_ID}.
 - ${IFA} might be empty. You have to identify user by ${USER_ID}.
 - Callback timeout is set to 60sec.
 
