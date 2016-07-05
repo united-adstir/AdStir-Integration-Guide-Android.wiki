@@ -12,6 +12,7 @@
 
 全画面インタースティシャル広告
 * [[Androidアプリへの全画面インタースティシャル広告の導入（Android-Studio）]]
+* [[Androidアプリへの全画面インタースティシャル広告の導入（Eclipse）]]
 
 ### English
 
