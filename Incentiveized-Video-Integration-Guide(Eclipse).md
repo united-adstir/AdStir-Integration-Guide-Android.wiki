@@ -55,6 +55,25 @@ In <application> element, please add following lines.
 <activity android:name="com.ad_stir.videoincentive.AdstirFullscreenActivity"
 	android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
 	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
+<activity
+    android:name="jp.maio.sdk.android.AdFullscreenActivity"
+    android:label="maiosdk"
+    android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
+    android:hardwareAccelerated="true"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
+    <intent-filter>
+        <data android:scheme="jp.maio.sdk.android"/>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+    </intent-filter>
+</activity>
+
+<activity
+    android:name="com.vungle.publisher.FullScreenAdActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
 ```
 
 ## ProGuard Configuration
@@ -103,6 +122,13 @@ If you user ProGuard, please configure following settings.
 -dontwarn jp.maio.**
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
+
+# vungle
+-keep class com.vungle.** { public *; }
+-keep class javax.inject.*
+-keepattributes *Annotation*
+-keepattributes Signature
+-keep class dagger.*
 ```
 
 ### Integration
