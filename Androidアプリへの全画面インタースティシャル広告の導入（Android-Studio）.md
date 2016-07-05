@@ -176,7 +176,7 @@ protected void onDestroy() {
 #### public AdstirInterstitial(Activity activity, String mediaId, int spotNo) 
 コンストラクターです。Activityインスタンスと、メディアID、広告を表示するスポットNOひとつを指定します。
 
-* activity  Activityを指定してください。
+* activity  Activityインスタンスを指定してください。
 * mediaId  管理画面から取得したメディアIDを指定してください。
 * spotNo  管理画面から取得した枠Noを指定してください。
 
