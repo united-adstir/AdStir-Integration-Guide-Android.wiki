@@ -89,7 +89,6 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 import com.ad_stir.interstitial.AdstirInterstitial;
 import com.ad_stir.interstitial.AdstirInterstitialListener;
 
-// 全画面インタースティシャルのインスタンスを格納する変数です
 private AdstirInterstitial interstitial;
 
 // 全画面インタースティシャルのリスナーです
