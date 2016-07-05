@@ -38,10 +38,6 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -dontwarn com.jirbo.adcolony.**
 -keep class com.jirbo.adcolony.**{*;}
 
-# inmobi
--keep class com.inmobi.** { *; }
--dontwarn com.inmobi.**
-
 # applovin
 -dontwarn com.applovin.**
 -keep class com.applovin.**.*
