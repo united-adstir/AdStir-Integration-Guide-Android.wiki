@@ -68,6 +68,13 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -dontwarn jp.maio.**
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
+
+# vungle
+-keep class com.vungle.** { public *; }
+-keep class javax.inject.*
+-keepattributes *Annotation*
+-keepattributes Signature
+-keep class dagger.*
 ```
 
 
