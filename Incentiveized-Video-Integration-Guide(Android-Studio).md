@@ -36,10 +36,6 @@ If you user ProGuard, please configure following settings.
 -dontwarn com.jirbo.adcolony.**
 -keep class com.jirbo.adcolony.**{*;}
 
-# inmobi
--keep class com.inmobi.** { *; }
--dontwarn com.inmobi.**
-
 # applovin
 -dontwarn com.applovin.**
 -keep class com.applovin.**.*
@@ -66,6 +62,13 @@ If you user ProGuard, please configure following settings.
 -dontwarn jp.maio.**
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
+
+# vungle
+-keep class com.vungle.** { public *; }
+-keep class javax.inject.*
+-keepattributes *Annotation*
+-keepattributes Signature
+-keep class dagger.*
 ```
 
 ### Integration
