@@ -1,4 +1,4 @@
-# Androidアプリへの動画視聴型インセンティブ広告の導入（Android Studio）
+# Androidアプリへの全画面インタースティシャル広告の導入（Android Studio）
 
 ## 対応OS
 Android4.1以上
