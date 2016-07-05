@@ -263,8 +263,8 @@ Return 200 OK, when API received callback successfully.
 
 #### IMPORTANT
 
-- Callback call maybe duplicate, so you have to uniformize by ${TRANSACTION_ID}.
-- ${IFA} maybe empty, so you have to identify user by ${USER_ID}.
+- Callback requests might duplicate. So you have to process it uniquely by ${TRANSACTION_ID}.
+- ${IFA} might be empty. You have to identify user by ${USER_ID}.
 - Callback timeout is set to 60sec.
 
 ## Support
