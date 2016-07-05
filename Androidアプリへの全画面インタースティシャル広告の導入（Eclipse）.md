@@ -14,7 +14,7 @@ Android4.1以上
 Compile SDK Version は API18以上に設定してください。
 
 ### ライブラリ追加
-SDKの中にあるadstirwebview.jarとandroidwebviewmediation-videoreward-*.jar、同梱されている動画アドネットワークのSDK全てのファイルを、プロジェクトのlibsフォルダへ設置します。
+SDKの中にあるadstirwebview.jarとandroidwebviewmediation-*.jar、同梱されているアドネットワークのSDK全てのファイルを、プロジェクトのlibsフォルダへ設置します。
 library projectはインポートして、プロジェクトのProperty->Android->LibraryにAddしてください。
 
 ### Google Play servicesのセットアップ
