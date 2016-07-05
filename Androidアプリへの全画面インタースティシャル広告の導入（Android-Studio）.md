@@ -71,6 +71,15 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keepattributes *Annotation*
 -keepattributes Signature
 -keep class dagger.*
+
+# nend
+-keep class net.nend.android.** { *; }
+-dontwarn net.nend.android.**
+
+# imobile
+-keep class jp.co.imobile.** {*;}
+-dontwarn jp.co.imobile.**
+
 ```
 
 ### 広告の設定
