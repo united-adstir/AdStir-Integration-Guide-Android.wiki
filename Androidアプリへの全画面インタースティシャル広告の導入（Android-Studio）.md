@@ -95,40 +95,17 @@ private AdstirInterstitial interstitial;
 // 全画面インタースティシャルのリスナーです
 private AdstirInterstitialListener listener = new AdstirInterstitialListener() {
     @Override
-    public void onLoad(int spot_no) {
-        // onLoadは全画面インタースティシャル読み込みに成功した時に呼ばれます
-        Log.d("onload");
-    }
-
+    public void onLoad(int spot_no) {}
     @Override
-    public void onFailed(int spot_no) {
-        // onFailedは全画面インタースティシャル読み込みに失敗した時に呼ばれます（実装ミス、もしくは広告切れの可能性があります）
-        Log.d("onFailed");
-    }
-
+    public void onFailed(int spot_no) {}
     @Override
-    public void onStart(int spot_no) {
-        // onStartは全画面インタースティシャルが表示された時に呼ばれます
-        Log.d("onStart");
-    }
-
+    public void onStart(int spot_no) {}
     @Override
-    public void onStartFailed(int spot_no) {
-        // onStartFailedは全画面インタースティシャル表示に失敗した時に呼ばれます
-        Log.d("onStartFailed");
-    }
-
+    public void onStartFailed(int spot_no) {}
     @Override
-    public void onFinished(int spot_no) {
-        // onFinishedは全画面インタースティシャル表示が終了した際に呼ばれます。
-        Log.d("onFinished");
-    }
-
+    public void onFinished(int spot_no) {}
     @Override
-    public void onClose(int spot_no) {
-        // onCloseは全画面インタースティシャルが閉じられた時に呼ばれます。
-        Log.d("onClose");
-    }
+    public void onClose(int spot_no) {}
 };
 
 @Override
