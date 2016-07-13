@@ -6,12 +6,12 @@ Android 2.3.3 以降必須
 
 以前のバージョンのSDKを利用されている場合は、必ず関連するファイルを全て削除してください。
 
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`adstirwebview.aar`を追加します
-1. File -> Project Structure -> app -> Dependencies より`adstirwebview`,`com.google.android.gms:play-services-ads:[ver.]`を追加します
+1. File -> New -> New Module -> Import .JAR/.AAR Package より`adstirwebview.aar`を追加します。
+1. File -> Project Structure -> app -> Dependencies より`adstirwebview`,`com.google.android.gms:play-services-ads:[ver.]`を追加します。
 
 ### Amazonモバイル広告を利用される場合
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します
-1. File -> Project Structure -> app -> Dependencies より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します
+1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します。
+1. File -> Project Structure -> app -> Dependencies より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します。
 
 ## パーミッションの追加
 AndroidManifest.xmlへ以下の設定を追加してください。
