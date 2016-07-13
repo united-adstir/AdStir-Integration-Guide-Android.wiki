@@ -26,6 +26,8 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 ```
 -keep class com.ad_stir.** {*;}
 -keep class com.google.android.gms.ads.** {*;}
+
+# Amazonモバイル広告を利用される場合はこちらも記述してください
 -dontwarn com.amazon.**
 -keep class com.amazon.** {*;}
 ```
