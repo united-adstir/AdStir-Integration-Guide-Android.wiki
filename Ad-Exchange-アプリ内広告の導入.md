@@ -11,28 +11,11 @@ Android 2.3.3 以降必須
 
 ### Amazonモバイル広告を利用される場合
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します。
-1. File -> Project Structure -> app -> Dependencies より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します。
+1. File -> Project Structure -> app -> Dependencies より`amazon-ads-5.7.1.1`,`androidwebviewmediation-webview-amazon`を追加します。
 
-## パーミッションの追加
-AndroidManifest.xmlへ以下の設定を追加してください。
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-```
 
-## ProGuardの設定
-ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
-この記述が無い場合、AdStirの機能を正常に利用することができません。
-```
--keep class com.ad_stir.** {*;}
--keep class com.google.android.gms.ads.** {*;}
-
-# Amazonモバイル広告を利用される場合はこちらも記述してください
--dontwarn com.amazon.**
--keep class com.amazon.** {*;}
-```
 ## 広告の設置
-
+実装方法の詳細については[こちら](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start)を参照してください。
 ### SDKの実装
 
 - activity_main.xml
@@ -107,7 +90,28 @@ public class MainActivity extends AppCompatActivity {
         mPublisherAdView.loadAd(adRequest);
     }
 }
+
 ```
+
+## パーミッションの追加
+AndroidManifest.xmlへ以下の設定を追加してください。
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+```
+
+## ProGuardの設定
+ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
+この記述が無い場合、AdStirの機能を正常に利用することができません。
+```
+-keep class com.ad_stir.** {*;}
+-keep class com.google.android.gms.ads.** {*;}
+
+# Amazonモバイル広告を利用される場合はこちらも記述してください
+-dontwarn com.amazon.**
+-keep class com.amazon.** {*;}
+```
+
 ### 対応している広告サイズ
 
 - バナー広告
