@@ -88,16 +88,16 @@ private AdstirVideoReward adstirVideoReward;
 
 // リスナーの定義
 private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
-	public void onLoad(int spot_no) {};
-	public void onFailed(int spot_no) {};
-	public void onStart(int spot_no) {};
-	public void onStartFailed(int spot_no) {};
-	public void onFinished(int spot_no) {};
+	public void onLoad(int spot_no) {}
+	public void onFailed(int spot_no) {}
+	public void onStart(int spot_no) {}
+	public void onStartFailed(int spot_no) {}
+	public void onFinished(int spot_no) {}
 	public void onReward(int spot_no) {
 		isRewarded = true;
-	};
-	public void onRewardCanceled(int spot_no) {};
-	public void onClose(int spot_no) {};
+	}
+	public void onRewardCanceled(int spot_no) {}
+	public void onClose(int spot_no) {}
 };
 
 
