@@ -98,7 +98,7 @@ private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
 	};
 	public void onRewardCanceled(int spot_no) {};
 	public void onClose(int spot_no) {};
-}
+};
 
 
 @Override
