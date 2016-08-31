@@ -126,9 +126,9 @@ protected void onCreate(Bundle savedInstanceState) {
 @Override
 protected void onResume() {
 	if(adstirVideoReward != null) {
-                adstirVideoReward.resume();
-                adstirVideoReward.load();
-        }
+		adstirVideoReward.resume();
+		adstirVideoReward.load();
+	}
 	if(isRewarded) {
 		isRewarded = false;
 		Log.d(TAG, "Reward success.");
