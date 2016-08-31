@@ -81,7 +81,10 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 import com.ad_stir.videoreward.AdstirVideoReward;
 import com.ad_stir.videoreward.AdstirVideoRewardListener;
 
+private static final String TAG = "Adstir";
+
 private boolean isRewarded = false;
+private AdstirVideoReward adstirVideoReward;
 
 // リスナーの定義
 private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
@@ -95,7 +98,7 @@ private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
 	};
 	public void onRewardCanceled(int spot_no) {};
 	public void onClose(int spot_no) {};
-};
+}
 
 
 @Override
