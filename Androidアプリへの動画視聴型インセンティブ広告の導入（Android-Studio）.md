@@ -125,7 +125,10 @@ protected void onCreate(Bundle savedInstanceState) {
 // 広告の一時停止等
 @Override
 protected void onResume() {
-	if(adstirVideoReward != null) adstirVideoReward.resume();
+	if(adstirVideoReward != null) {
+                adstirVideoReward.resume();
+                adstirVideoReward.load();
+        }
 	if(isRewarded) {
 		isRewarded = false;
 		Log.d(TAG, "Reward success.");
