@@ -32,11 +32,11 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep interface com.ad_stir.** { *; }
 
 # google
--keep class com.google.android.gms.ads.** {*;}
+-keep class com.google.android.gms.ads.** { *; }
 
 # adcolony
 -dontwarn com.jirbo.adcolony.**
--keep class com.jirbo.adcolony.**{*;}
+-keep class com.jirbo.adcolony.**{ *; }
 
 # applovin
 -dontwarn com.applovin.**
@@ -66,11 +66,15 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep interface jp.maio.** { *; }
 
 # vungle
+-dontwarn com.vungle.**
 -keep class com.vungle.** { public *; }
 -keep class javax.inject.*
 -keepattributes *Annotation*
 -keepattributes Signature
 -keep class dagger.*
+
+# smaad
+-keep class jp.gmotech.smaad.video.ad.** { *; }
 ```
 
 
