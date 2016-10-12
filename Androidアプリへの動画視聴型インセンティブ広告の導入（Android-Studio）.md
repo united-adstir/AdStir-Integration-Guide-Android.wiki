@@ -82,6 +82,8 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 
 # smaad
 -keep class jp.gmotech.smaad.video.ad.** { *; }
+
+-keepattributes EnclosingMethod
 ```
 
 ### 広告の設定
