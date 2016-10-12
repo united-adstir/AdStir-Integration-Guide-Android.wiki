@@ -4,6 +4,15 @@
 **SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
 バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
 
+現在、諸般の事情により、提携ネットワーク「Vungle」について、SDKのバンドルを中止しています。
+ご迷惑をお掛けいたしますが、古いバージョンのSDKからアップデートされるお客様は、古いバージョンのVungleのモジュール（vungle-publisher-adaptive-id-3.3.5.jar、dagger-2.1.jar、javax.inject-1.jar)とアダプタのモジュール(androidwebviewmediation-videoreward-vungle.jar)を削除いただき、ご利用いただきますようお願い申し上げます。
+
+これに伴い、下記の例外が発生する事がありますが、動作には影響ございませんので、そのままご利用くださいませ。
+
+```
+java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vungle
+```
+
 ## 対応OS
 Android4.1以上
 
@@ -97,20 +106,12 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep class com.applovin.**.*
 
 # unity-ads
--keep class com.unity3d.ads.android.**
--keepclassmembers class com.unity3d.ads.android.** { *; }
--keep class com.unity3d.ads.android.**$*
--keepclassmembers class com.unity3d.ads.android.**$* { *; }
--keep class com.applifier.impact.android.ApplifierImpact
--keepclassmembers class com.applifier.impact.android.ApplifierImpact { *; }
--keep interface com.applifier.impact.android.IApplifierImpactListener
--keepclassmembers interface com.applifier.impact.android.IApplifierImpactListener { *; }
--keep enum com.unity3d.ads.android.view.UnityAdsMainView$UnityAdsMainViewAction {
-   **[] $VALUES;
+-keepattributes SourceFile,LineNumberTable
+-keepattributes JavascriptInterface
+-keep class android.webkit.JavascriptInterface {
    *;
 }
--keep public enum com.unity3d.ads.android.campaign.UnityAdsCampaign$UnityAdsCampaignStatus {
-   **[] $VALUES;
+-keep class com.unity3d.ads.** {
    *;
 }
 
@@ -329,6 +330,11 @@ IFAは正常に取れない場合がありますので、必ずUSER_IDで成果�
 コールバックサーバの呼び出しは、60秒でタイムアウトするよう設定しています。
 タイムアウトや、サーバー接続で200 OK以外のレスポンスが返された場合、1分おきに最大10回リトライをします。 
 ```
+## よくある質問
+
+### java.lang.ClassNotFoundExceptionが発生します
+
+アダプタが正しく配置されていない場合、java.lang.ClassNotFoundExceptionが発生することがございます。上記のマニュアルをご覧いただき、アダプタ及びSDKが正常に配置されていることをご確認くださいますようお願いいたします。
 
 ## お問い合わせ
 
