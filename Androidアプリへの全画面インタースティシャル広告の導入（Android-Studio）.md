@@ -85,6 +85,8 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep class jp.co.imobile.** {*;}
 -dontwarn jp.co.imobile.**
 
+-keepattributes EnclosingMethod
+
 ```
 
 ### 広告の設定
