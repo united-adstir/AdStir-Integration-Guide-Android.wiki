@@ -126,6 +126,8 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keepattributes *Annotation*
 -keepattributes Signature
 -keep class dagger.*
+
+-keepattributes EnclosingMethod
 ```
 
 ### 広告の設定
