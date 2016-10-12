@@ -33,6 +33,8 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 ```
 -keep class com.google.android.gms.ads.** {*;}
 -keep class com.ad_stir.** {*;}
+
+-keepattributes EnclosingMethod
 ```
 
 ## 広告の導入
