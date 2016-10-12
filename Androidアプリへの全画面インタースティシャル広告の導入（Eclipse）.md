@@ -83,6 +83,8 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 # imobile
 -keep class jp.co.imobile.** {*;}
 -dontwarn jp.co.imobile.**
+
+-keepattributes EnclosingMethod
 ```
 
 ### AndroidManifest.xmlへの記述
