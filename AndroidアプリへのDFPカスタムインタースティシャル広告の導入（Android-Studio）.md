@@ -1,0 +1,159 @@
+# AndroidアプリへのDFPカスタムインタースティシャル広告の導入（Android Studio）
+
+## SDKの更新
+**SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
+バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
+
+現在、諸般の事情により、提携ネットワーク「Vungle」について、SDKのバンドルを中止しています。
+ご迷惑をお掛けいたしますが、古いバージョンのSDKからアップデートされるお客様は、古いバージョンのVungle SDKとアダプタのを削除いただき、ご利用いただきますようお願い申し上げます。
+
+```
+vungle-publisher-adaptive-id-3.3.5.jar
+dagger-2.1.jar
+javax.inject-1.jar
+androidwebviewmediation-videoreward-vungle.aar
+```
+
+これに伴い、下記の例外が発生する事がありますが、動作には影響ございませんので、そのままご利用くださいませ。
+
+```
+java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vungle
+```
+
+***
+
+## 対応OS
+Android4.1以上
+
+## 利用準備
+### SDKのダウンロード
+管理画面にログインして、対象の枠の「タグ/SDK」よりSDKをダウンロードしてください。
+
+### SDKパラメータ
+管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
+
+### プロジェクトの設定
+Compile SDK Version は API18以上に設定してください。
+
+### ライブラリ追加
+SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
+
+armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
+
+### Google Play servicesのセットアップ
+本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
+File -> Project Structure -> app -> Dependenciesより、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。
+
+### ProGuardの設定
+ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
+
+```
+# adstir
+-dontwarn com.ad_stir.**
+-keep class com.ad_stir.** { *; }
+-keep interface com.ad_stir.** { *; }
+
+# google
+-keep class com.google.android.gms.ads.** { *; }
+
+# adcolony
+-dontwarn com.jirbo.adcolony.**
+-keep class com.jirbo.adcolony.**{ *; }
+
+# applovin
+-dontwarn com.applovin.**
+-keep class com.applovin.**.*
+
+# unity-ads
+-keepattributes SourceFile,LineNumberTable
+-keepattributes JavascriptInterface
+-keep class android.webkit.JavascriptInterface {
+   *;
+}
+-keep class com.unity3d.ads.** {
+   *;
+}
+
+# maio
+-dontwarn jp.maio.**
+-keep class jp.maio.** { *; }
+-keep interface jp.maio.** { *; }
+
+# vungle
+-dontwarn com.vungle.**
+-keep class com.vungle.** { public *; }
+-keep class javax.inject.*
+-keepattributes *Annotation*
+-keepattributes Signature
+-keep class dagger.*
+
+# smaad
+-keep class jp.gmotech.smaad.video.ad.** { *; }
+
+-keepattributes EnclosingMethod
+```
+
+### 広告の設定
+
+```
+// 下記のインポートが必要です
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.doubleclick.PublisherAdRequest;
+import com.google.android.gms.ads.doubleclick.PublisherInterstitialAd;
+
+private PublisherInterstitialAd mPublisherInterstitialAd;
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_dfp);
+
+    mPublisherInterstitialAd = new PublisherInterstitialAd(this);
+
+    // 実際に使用するAd Unit Idは営業担当者から別途お知らせ致します。
+    mPublisherInterstitialAd.setAdUnitId("xxxxxxxxxxxxxxxxxxxxxxxx");
+    mPublisherInterstitialAd.setAdListener(new AdListener() {
+        @Override
+        public void onAdClosed() {
+        }
+
+        @Override
+        public void onAdLoaded() {
+            mPublisherInterstitialAd.show();
+        }
+
+        public void onAdFailedToLoad(int errorCode) {
+        }
+
+        public void onAdLeftApplication() {
+        }
+
+        public void onAdOpened() {
+        }
+    });
+    PublisherAdRequest adRequest = new PublisherAdRequest.Builder()
+            .build();
+    mPublisherInterstitialAd.loadAd(adRequest);
+}
+```
+## ライブラリ詳細
+
+### public final class PublisherInterstitialAd
+インタースティシャル広告を呼び出すためのクラスです。
+機能の詳細はGoogleの公式ドキュメントでご確認いただけます。
+<a href="https://developers.google.com/android/reference/com/google/android/gms/ads/doubleclick/PublisherInterstitialAd">https://developers.google.com/android/reference/com/google/android/gms/ads/doubleclick/PublisherInterstitialAd</a>
+
+### public abstract class AdListener
+ロード完了などのコールバックを設定するクラスです。
+各コールバックの詳細はGoogleの公式ドキュメントでご確認いただけます。
+https://developers.google.com/android/reference/com/google/android/gms/ads/AdListener
+
+## よくある質問
+
+### java.lang.ClassNotFoundExceptionが発生します
+
+アダプタが正しく配置されていない場合、java.lang.ClassNotFoundExceptionが発生することがございます。上記のマニュアルをご覧いただき、アダプタ及びSDKが正常に配置されていることをご確認くださいますようお願いいたします。
+
+## お問い合わせ
+
+ご不明な点がございましたら、[AdStirサポート](http://ad-stir.com/contact/)までお問い合わせください。
