@@ -13,12 +13,14 @@ javax.inject-1.jar
 androidwebviewmediation-videoreward-vungle.aar
 ```
 
-Along with this, the system may got exceptions as below. 
+Along with this, the system may get exceptions as below. 
 However, it won't effect on operation, so please keep using it.
 
 ```
 java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vungle
 ```
+
+We are sorry for the inconvenience.
 
 ## Supported OS version
 Android 4.1 or later
