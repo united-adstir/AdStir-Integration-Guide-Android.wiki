@@ -92,6 +92,11 @@ AndroidManifest.xmlへ以下の設定を追加します。
     android:name="com.vungle.publisher.FullScreenAdActivity"
     android:configChanges="keyboardHidden|orientation|screenSize"
     android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+
+<meta-data android:name="com.google.android.gms.version"
+    android:value="@integer/google_play_services_version" />
+<activity android:name="com.google.android.gms.ads.AdActivity"
+    android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
 ```
 
 ### ProGuardの設定
