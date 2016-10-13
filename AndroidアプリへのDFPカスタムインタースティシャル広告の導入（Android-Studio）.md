@@ -141,7 +141,7 @@ protected void onCreate(Bundle savedInstanceState) {
 ### public final class PublisherInterstitialAd
 インタースティシャル広告を呼び出すためのクラスです。
 機能の詳細はGoogleの公式ドキュメントでご確認いただけます。
-<a href="https://developers.google.com/android/reference/com/google/android/gms/ads/doubleclick/PublisherInterstitialAd">https://developers.google.com/android/reference/com/google/android/gms/ads/doubleclick/PublisherInterstitialAd</a>
+https://developers.google.com/android/reference/com/google/android/gms/ads/doubleclick/PublisherInterstitialAd
 
 ### public abstract class AdListener
 ロード完了などのコールバックを設定するクラスです。
