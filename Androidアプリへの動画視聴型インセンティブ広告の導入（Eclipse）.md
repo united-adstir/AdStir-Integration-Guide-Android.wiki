@@ -12,7 +12,7 @@
 vungle-publisher-adaptive-id-3.3.5.jar
 dagger-2.1.jar
 javax.inject-1.jar
-androidwebviewmediation-videoreward-vungle.aar
+androidwebviewmediation-videoreward-vungle.jar
 ```
 
 これに伴い、下記の例外が発生する事がありますが、動作には影響ございませんので、そのままご利用くださいませ。
