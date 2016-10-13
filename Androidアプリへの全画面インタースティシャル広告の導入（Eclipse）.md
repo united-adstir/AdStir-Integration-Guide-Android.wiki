@@ -143,6 +143,32 @@ AndroidManifest.xmlへ以下の設定を追加します。
     android:name="com.vungle.publisher.FullScreenAdActivity"
     android:configChanges="keyboardHidden|orientation|screenSize"
     android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+
+<activity
+    android:name="com.unity3d.ads.adunit.AdUnitActivity"
+    android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
+    android:hardwareAccelerated="true"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+<activity
+    android:name="com.unity3d.ads.adunit.AdUnitSoftwareActivity"
+    android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
+    android:hardwareAccelerated="false"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+
+<activity
+    android:name="jp.gmotech.smaad.video.ad.SmaAdVideoActivity"
+    android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
+    android:hardwareAccelerated="true"
+    android:label="SmaAD Video Android"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+    <intent-filter>
+        <data android:scheme="jp.gmotech.smaad.video.ad" />
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+    </intent-filter>
+</activity>
+
 ```
 
 ### 広告の設定
