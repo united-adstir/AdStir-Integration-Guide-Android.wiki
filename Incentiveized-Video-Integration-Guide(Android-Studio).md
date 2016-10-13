@@ -1,6 +1,6 @@
 ## Caution
 
-**You'll need to replace all SDK files included in the package when you update.
+**You'll need to replace all SDKs included in the package when you update a SDK. 
 If you use different versions of SDKs, the system may not operate properly.**
 
 Currently, the affilieted network "Vungle" has suspended providing bundled SDK for some reasons.
