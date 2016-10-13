@@ -41,20 +41,12 @@ If you user ProGuard, please configure following settings.
 -keep class com.applovin.**.*
 
 # unity-ads
--keep class com.unity3d.ads.android.**
--keepclassmembers class com.unity3d.ads.android.** { *; }
--keep class com.unity3d.ads.android.**$*
--keepclassmembers class com.unity3d.ads.android.**$* { *; }
--keep class com.applifier.impact.android.ApplifierImpact
--keepclassmembers class com.applifier.impact.android.ApplifierImpact { *; }
--keep interface com.applifier.impact.android.IApplifierImpactListener
--keepclassmembers interface com.applifier.impact.android.IApplifierImpactListener { *; }
--keep enum com.unity3d.ads.android.view.UnityAdsMainView$UnityAdsMainViewAction {
-   **[] $VALUES;
+-keepattributes SourceFile,LineNumberTable
+-keepattributes JavascriptInterface
+-keep class android.webkit.JavascriptInterface {
    *;
 }
--keep public enum com.unity3d.ads.android.campaign.UnityAdsCampaign$UnityAdsCampaignStatus {
-   **[] $VALUES;
+-keep class com.unity3d.ads.** {
    *;
 }
 
@@ -69,6 +61,8 @@ If you user ProGuard, please configure following settings.
 -keepattributes *Annotation*
 -keepattributes Signature
 -keep class dagger.*
+
+-keepattributes EnclosingMethod
 ```
 
 ### Integration
