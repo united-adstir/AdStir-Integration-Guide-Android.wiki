@@ -43,6 +43,57 @@ library projectはインポートして、プロジェクトのProperty->Android
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
 File -> Project Structure -> app -> Dependenciesより、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。
 
+### AndroidManifest.xmlへの記述
+
+> ここの記述は、バージョンアップすることに内容が変化しますので、バージョンアップするたびに確認してください。
+
+AndroidManifest.xmlへ以下の設定を追加します。
+
+```
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+```
+
+また、<application>タグ内部に以下のActivityを定義します。
+```
+<activity android:name="com.jirbo.adcolony.AdColonyOverlay"
+	android:configChanges="keyboardHidden|orientation|screenSize"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+<activity android:name="com.jirbo.adcolony.AdColonyFullscreen"
+	android:configChanges="keyboardHidden|orientation|screenSize"
+	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+<activity android:name="com.jirbo.adcolony.AdColonyBrowser"
+	android:configChanges="keyboardHidden|orientation|screenSize"
+	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
+<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
+<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
+
+<activity android:name="com.ad_stir.videoincentive.AdstirFullscreenActivity"
+	android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
+	android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
+<activity
+    android:name="jp.maio.sdk.android.AdFullscreenActivity"
+    android:label="maiosdk"
+    android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
+    android:hardwareAccelerated="true"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
+    <intent-filter>
+        <data android:scheme="jp.maio.sdk.android"/>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+    </intent-filter>
+</activity>
+
+<activity
+    android:name="com.vungle.publisher.FullScreenAdActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+```
+
 ### ProGuardの設定
 ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
 
