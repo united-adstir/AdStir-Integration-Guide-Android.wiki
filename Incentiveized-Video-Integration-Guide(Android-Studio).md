@@ -1,3 +1,25 @@
+## Caution
+
+**You'll need to replace all SDK files included in the package when you update.
+If you use different versions of SDKs, the system may not operate properly.**
+
+Currently, the affilieted network "Vungle" has suspended providing bundled SDK for some reasons.
+If you update a SDK from old version to latest version, please delete Vungle SDK and its adaptor before you use it.
+
+```
+vungle-publisher-adaptive-id-3.3.5.jar
+dagger-2.1.jar
+javax.inject-1.jar
+androidwebviewmediation-videoreward-vungle.aar
+```
+
+Along with this, the system may got exceptions as below. 
+However, it won't effect on operation, so please keep using it.
+
+```
+java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vungle
+```
+
 ## Supported OS version
 Android 4.1 or later
 
