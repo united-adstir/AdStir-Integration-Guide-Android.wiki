@@ -1,4 +1,4 @@
-# AndroidアプリへのDFPカスタムインタースティシャル広告の導入（Android Studio）
+# AndroidアプリへのAdExchangeインタースティシャル広告の導入（Android Studio）
 
 ## SDKの更新
 **SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
