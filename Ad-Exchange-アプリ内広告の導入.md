@@ -119,4 +119,24 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
   - 320x100
   - 300x250
 
-### 更新履歴
+## よくある質問
+
+### 初回読み込み時だけ広告が表示されない(Cocos2d-x)
+
+以下のようにsetAdListenerを設定し、onAdLoaded(広告読み込み完了)時にView.GONE、View.VISIBLEを切り替えることで、表示されるようになります。
+
+```
+mPublisherAdView.setAdListener(new AdListener() {
+    @Override
+    public void onAdLoaded() {
+        super.onAdLoaded();
+        mPublisherAdView.setVisibility(View.GONE);
+        mPublisherAdView.setVisibility(View.VISIBLE);
+        mPublisherAdView.setAdListener(null);
+    }
+});
+mPublisherAdView.loadAd(adRequest);
+```
+
+## 更新履歴
+よくある質問を追加しました。
