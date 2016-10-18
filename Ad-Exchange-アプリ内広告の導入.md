@@ -139,4 +139,4 @@ mPublisherAdView.loadAd(adRequest);
 ```
 
 ## 更新履歴
-よくある質問を追加しました。
+2016年10月18日 よくある質問を追加しました。
