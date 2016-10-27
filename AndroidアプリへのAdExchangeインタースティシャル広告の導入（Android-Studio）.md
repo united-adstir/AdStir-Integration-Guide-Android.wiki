@@ -23,7 +23,7 @@ java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vung
 ***
 
 ## 対応OS
-Android4.1以上
+Android 4.1 以上
 
 ## 利用準備
 ### SDKのダウンロード
@@ -154,6 +154,3 @@ https://developers.google.com/android/reference/com/google/android/gms/ads/AdLis
 
 アダプタが正しく配置されていない場合、java.lang.ClassNotFoundExceptionが発生することがございます。上記のマニュアルをご覧いただき、アダプタ及びSDKが正常に配置されていることをご確認くださいますようお願いいたします。
 
-## お問い合わせ
-
-ご不明な点がございましたら、[AdStirサポート](http://ad-stir.com/contact/)までお問い合わせください。
