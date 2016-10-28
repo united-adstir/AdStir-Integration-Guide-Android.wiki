@@ -1,5 +1,3 @@
-# AndroidアプリへのAdExchangeインタースティシャル広告の導入（Eclipse）
-
 ## SDKの更新
 **SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
 バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
@@ -234,6 +232,12 @@ https://developers.google.com/android/reference/com/google/android/gms/ads/AdLis
 
 アダプタが正しく配置されていない場合、java.lang.ClassNotFoundExceptionが発生することがございます。上記のマニュアルをご覧いただき、アダプタ及びSDKが正常に配置されていることをご確認くださいますようお願いいたします。
 
-## お問い合わせ
+### Unable to find AppLovin SDK key. というエラーが出る
 
-ご不明な点がございましたら、[AdStirサポート](http://ad-stir.com/contact/)までお問い合わせください。
+こちらのエラーは無視していただいて問題ありません。
+
+```
+Unable to find AppLovin SDK key. Please add meta-data android:name="applovin.sdk.key" android:value="YOUR_SDK_KEY_HERE" into AndroidManifest.xml.
+```
+
+AppLovinのSDKが出力している「AndroidManifest.xmlにAppLovinで発行したSDK KEYを設定してください」というエラーですが、SDK KEYはAdStir SDK内で正常に渡されております。ご安心ください。
