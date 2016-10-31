@@ -2,7 +2,7 @@
 
 アプリに掲載する広告は、広告識別子を送信することでさらなる収益化が可能になる場合があります。  
 
-AdStirでは、Androidアプリにおいて下記ようにタグのパラメータを追加することで広告識別子を送信することが可能です。iOSアプリに広告を掲載される場合は、[こちら](https://github.com/united-adstir/AdStir-Integration-Guide-iOS/wiki/%E3%83%8D%E3%82%A4%E3%83%86%E3%82%A3%E3%83%96%E3%83%A9%E3%82%A4%E3%82%AF%E3%83%90%E3%83%8A%E3%83%BC%E3%81%AE%E6%8E%B2%E8%BC%89)をご覧ください。
+AdStirでは、Androidアプリにおいて下記ようにタグのパラメータを追加することで広告識別子を送信することが可能です。iOSアプリに広告を掲載される場合は、[IDFAの使用](https://github.com/united-adstir/AdStir-Integration-Guide-iOS/wiki/IDFA%E3%81%AE%E4%BD%BF%E7%94%A8)をご覧ください。
 
 広告識別子の取得方法は、下記取得サンプルと、[公式ドキュメント](https://developers.google.com/android/reference/com/google/android/gms/ads/identifier/package-summary#classes)(英語)をご覧下さい。  
 
