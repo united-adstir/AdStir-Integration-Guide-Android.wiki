@@ -31,7 +31,7 @@ new AsyncTask<Void, Void, String>(){
 }.execute();
 ```
 
-HTMLを生成する際に`{{ここに広告識別子を書き出す}}`の部分を、取得した広告識別子で置換してください。なお、広告識別子は、[Android広告IDの使用](https://play.google.com/about/monetization.html#ads-policy)のに記載の通り、オプトアウトされている場合の利用が制限されております。下記コードのコメントに記載の通り、適切な対応をお願い致します。  
+HTMLを生成する際に`{{ここに広告識別子を書き出す}}`の部分を、取得した広告識別子で置換してください。なお、広告識別子は、[Android広告IDの使用](https://play.google.com/about/monetization.html#ads-policy)に記載の通り、オプトアウトされている場合の利用が制限されております。下記コードのコメントに記載の通り、適切な対応をお願い致します。  
 
 ```HTML
 <style type="text/css">
