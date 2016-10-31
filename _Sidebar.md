@@ -1,23 +1,6 @@
-
-[[Home]]
-
-### Japanese
-
-ネイティブライクバナー
-* [[ネイティブライクバナーの掲載]]
-
-動画視聴型インセンティブ広告
-* [[Androidアプリへの動画視聴型インセンティブ広告の導入（Android Studio）]]
-* [[Androidアプリへの動画視聴型インセンティブ広告の導入（Eclipse）]]
-
-全画面インタースティシャル広告
-* [[Androidアプリへの全画面インタースティシャル広告の導入（Android-Studio）]]
-* [[Androidアプリへの全画面インタースティシャル広告の導入（Eclipse）]]
-
-### English
-
-Incentiveized Video
-* [[Incentiveized Video Integration Guide(Android Studio)]]
-* [[Incentiveized Video Integration Guide(Eclipse)]]
-
+* [AdStir](https://ja.ad-stir.com/ "AdStir")
+* [AdStirログイン](https://ja.ad-stir.com/login "AdStirログイン")
+* [AdStir Integration Guide for iOS](https://github.com/united-adstir/AdStir-Integration-Guide-iOS/ "AdStir Integration Guide for iOS")
+* [AdStir Integration Guide for Android](https://github.com/united-adstir/AdStir-Integration-Guide-Android/ "AdStir Integration Guide for Android")
+* [AdStir Integration Guide for Web](https://github.com/united-adstir/AdStir-Integration-Guide-Web/ "AdStir Integration Guide for Web")
 
