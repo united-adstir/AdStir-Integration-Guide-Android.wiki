@@ -10,9 +10,9 @@ Android 2.3.3 以上
 
 AdMobに管理画面では以下のように設定します。
 
-Label : AdStir
-Class Name : com.ad_stir.webview.AdstirWebViewMediationAdapter
-Parameter : AdStirメディアID,AdStir枠No （例: MEDIA-XXXXX,1）
+* Label : AdStir
+* Class Name : com.ad_stir.webview.AdstirWebViewMediationAdapter
+* Parameter : AdStirメディアID,AdStir枠No （例: MEDIA-XXXXX,1）
 
 ## 広告の掲載
 
