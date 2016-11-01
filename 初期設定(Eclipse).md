@@ -6,7 +6,9 @@
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_01.png" width="640">
 2. 「File -> Import -> Existing Android Code Into Workspace」を選択して、[Next]をクリックしてください。    
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_02.png" width="640">
-3. [Browse...]をクリックして、` <android-sdk-home>/extras/google/google_play_services/libproject/google-play-services_lib `を選択してください。**1.でRev.28のgoogle-play-servicesをダウンロードした場合は、`<圧縮ファイルを展開したパス>/google_play_services/libproject/google-play-services_lib`を選択してください。** **google-play-services_lib**にチェックが入っていることが確認し、[Finish]をクリックしてください 。
+3. [Browse...]をクリックして、` <android-sdk-home>/extras/google/google_play_services/libproject/google-play-services_lib `を選択してください。
+**google-play-services_lib**にチェックが入っていることが確認し、[Finish]をクリックしてください 。  
+**1.でRev.28のgoogle-play-servicesをダウンロードした場合は、`<圧縮ファイルを展開したパス>/google_play_services/libproject/google-play-services_lib`を選択してください。**  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_03.png" width="640">  
 4. 組み込むアプリケーションのプロパティを開いてください。  
 <img src="https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Google_play_services_tutorial_eclipse_04.png" width="320">  
