@@ -48,14 +48,14 @@ Please setup the library.
 
 Add permissions.
 
-```
+```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
 In <application> element, please add following lines.
-```
+```xml
 <activity android:name="com.jirbo.adcolony.AdColonyOverlay"
 	android:configChanges="keyboardHidden|orientation|screenSize"
 	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
@@ -149,7 +149,7 @@ If you use ProGuard, please configure following settings.
 
 ### Integration
 
-```
+```java
 // import required classes
 import com.ad_stir.videoreward.AdstirVideoReward;
 import com.ad_stir.videoreward.AdstirVideoRewardListener;
