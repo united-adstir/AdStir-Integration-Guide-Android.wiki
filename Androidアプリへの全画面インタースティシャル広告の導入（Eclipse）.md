@@ -105,7 +105,7 @@ AndroidManifest.xmlへ以下の設定を追加します。
 ```
 
 また、<application>タグ内部に以下のActivityを定義します。
-```
+```xml
 <activity android:name="com.jirbo.adcolony.AdColonyOverlay"
 	android:configChanges="keyboardHidden|orientation|screenSize"
 	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
@@ -171,7 +171,7 @@ AndroidManifest.xmlへ以下の設定を追加します。
 
 ### 広告の設定
 
-```
+```java
 // 下記のインポートが必要です
 import com.ad_stir.interstitial.AdstirInterstitial;
 import com.ad_stir.interstitial.AdstirInterstitialListener;
