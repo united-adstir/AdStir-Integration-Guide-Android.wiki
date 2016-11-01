@@ -47,14 +47,14 @@ File -> Project Structure -> app -> Dependenciesより、**com.google.android.gm
 
 AndroidManifest.xmlへ以下の設定を追加します。
 
-```
+```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
 また、<application>タグ内部に以下のActivityを定義します。
-```
+```xml
 <activity android:name="com.jirbo.adcolony.AdColonyOverlay"
 	android:configChanges="keyboardHidden|orientation|screenSize"
 	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
@@ -173,7 +173,7 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 
 ### 広告の設定
 
-```
+```java
 // 下記のインポートが必要です
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.doubleclick.PublisherAdRequest;
