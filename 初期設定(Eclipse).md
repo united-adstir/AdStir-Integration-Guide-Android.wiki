@@ -1,5 +1,3 @@
-# 初期設定（Eclipse）
-
 ## Google Play serviceのセットアップ
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
 
