@@ -96,7 +96,7 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 
 ### 広告の設定
 
-```
+```java
 // 下記のインポートが必要です
 import com.ad_stir.interstitial.AdstirInterstitial;
 import com.ad_stir.interstitial.AdstirInterstitialListener;
