@@ -91,7 +91,7 @@ If you user ProGuard, please configure following settings.
 
 ### Integration
 
-```
+```java
 // import required classes
 import com.ad_stir.videoreward.AdstirVideoReward;
 import com.ad_stir.videoreward.AdstirVideoRewardListener;
