@@ -125,7 +125,7 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 
 以下のようにsetAdListenerを設定し、onAdLoaded(広告読み込み完了)時にView.GONE、View.VISIBLEを切り替えることで、表示されるようになります。
 
-```
+```java
 mPublisherAdView.setAdListener(new AdListener() {
     @Override
     public void onAdLoaded() {
