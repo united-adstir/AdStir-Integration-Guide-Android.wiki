@@ -126,7 +126,7 @@ protected void onCreate(Bundle savedInstanceState) {
 
 	// サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。
 	// メディアユーザーIDは、AdstirVideoReward.init()の実行前にしか機能しません。
-	// ここでは例として、メールアドレスを指定していますが、任意のIDが利用可能です。
+	// ここでは例として、メールアドレスを指定していますが、任意のID(半角英数記号)が利用可能です。
 	AdstirVideoReward.setMediaUserID("xxx@xxx.xx"); 
 	// このアクティビティで使用するスポットIDについて、初期化処理を行います。
 	int[] spotIds = { 1, 2 };
@@ -182,7 +182,7 @@ protected void onDestroy() {
 インセンティブを付与するユーザーのIDを指定します。initより先に呼び出してください。
 サーバーサイドで成果通知を受け取る場合は指定が必須となります。
 
-* userId ユーザーを一意に識別できるID(文字列)を指定してください。
+* userId ユーザーを一意に識別できるID(半角英数記号)を指定してください。
 
 #### public AdstirVideoReward(Activity activity, String mediaId, int spotNo) 
 コンストラクターです。Activityインスタンスと、メディアID、広告を表示するスポットNOひとつを指定します。
