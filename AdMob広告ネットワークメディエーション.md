@@ -11,7 +11,7 @@ Android 2.3.3 以上
 
 ## AdMob設定
 
-AdMobに管理画面では以下のように設定します。
+AdMobの管理画面では以下のように設定します。
 
 * Label : AdStir
 * Class Name : com.ad_stir.webview.AdstirWebViewMediationAdapter
