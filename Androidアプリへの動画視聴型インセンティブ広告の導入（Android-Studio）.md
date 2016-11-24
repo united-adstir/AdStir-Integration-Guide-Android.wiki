@@ -266,37 +266,7 @@ ActivityのonDestoryでご使用ください。
 AdStirでは、インセンティブ付与の通知を、任意のコールバックURLに行うことが可能です。
 付与するインセンティブの単位と額は、任意の値に変更可能です。
 
-![](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/reward_config_1.png)
-
-![](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/reward_config_2.png)
-
-弊社のコールバック仕様は、置換文字列方式となっております。
-
-※ 必須項目です。
-
-| 置換文字列 	| 内容 |
-|---|---|
-| ${TRANSACTION_ID} ※ 	| AdStir成果ID |
-| ${USER_ID} ※ 	| メディアユーザーID |
-| ${CURRENCY} 	| インセンティブの単位 |
-| ${AMOUNT} 	| インセンティブの額 |
-| ${IFA} 	| Apple IDFA/Google Play Advertising ID (正常に取れない場合もあります) |
-
-> 例： http(s)://aaa.com/bbb?ccc=${TRANSACTION_ID}&ddd=${USER_ID}&eee=${CURRENCY}&fff=${AMOUNT}
-
-```
-コールバックURLは大変長くなりますので、コールバックサーバーは長いURLを受け付けられるようにしておいてください。
-成果を正常に受け取れた場合は、200 OKを返すように実装してください。
-```
-
-### 注意事項
-
-```
-コールバックは重複して発行されることがありますので、必ずAdStir成果IDに対してユニーク処理を実装するようにしてください。
-IFAは正常に取れない場合がありますので、必ずUSER_IDで成果の付与は行ってください。
-コールバックサーバの呼び出しは、60秒でタイムアウトするよう設定しています。
-タイムアウトや、サーバー接続で200 OK以外のレスポンスが返された場合、1分おきに最大10回リトライをします。 
-```
+[動画インセンティブ付与をコールバックURLに通知する](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%96%E4%BB%98%E4%B8%8E%E3%82%92%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AFURL%E3%81%B8%E9%80%9A%E7%9F%A5%E3%81%99%E3%82%8B)
 
 ## よくある質問
 
