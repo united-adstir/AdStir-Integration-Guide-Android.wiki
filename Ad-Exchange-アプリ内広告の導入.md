@@ -2,21 +2,32 @@
 
 Android 2.3.3 以降
 
-## プロジェクトへのSDKの追加
+## 対応している広告サイズ
 
-以前のバージョンのSDKを利用されている場合は、必ず関連するファイルを全て削除してください。
+- 320x50
+- 320x100
+- 300x250
 
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`adstirwebview.aar`を追加します。
-1. File -> Project Structure -> app -> Dependencies より`adstirwebview`,`com.google.android.gms:play-services-ads:[ver.]`を追加します。
+## 初期設定
+Google Play Servicesの設定、およびSDKの取得については初期設定をご覧ください。
+
+* [初期設定(Android Studio)](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))
+* [初期設定(Eclipse)](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Eclipse))
 
 ### Amazonモバイル広告を利用される場合
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します。
 1. File -> Project Structure -> app -> Dependencies より`amazon-ads-5.7.1.1`,`androidwebviewmediation-webview-amazon`を追加します。
 
+ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
+```
+-dontwarn com.amazon.**
+-keep class com.amazon.** {*;}
+```
 
 ## 広告の設置
 実装方法の詳細については[こちら](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start)を参照してください。
-### SDKの実装
+
+## SDKの実装
 
 - activity_main.xml
 ```xml
@@ -92,32 +103,6 @@ public class MainActivity extends AppCompatActivity {
 }
 
 ```
-
-## パーミッションの追加
-AndroidManifest.xmlへ以下の設定を追加してください。
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-```
-
-## ProGuardの設定
-ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
-この記述が無い場合、AdStirの機能を正常に利用することができません。
-```
--keep class com.ad_stir.** {*;}
--keep class com.google.android.gms.ads.** {*;}
-
-# Amazonモバイル広告を利用される場合はこちらも記述してください
--dontwarn com.amazon.**
--keep class com.amazon.** {*;}
-```
-
-### 対応している広告サイズ
-
-- バナー広告
-  - 320x50
-  - 320x100
-  - 300x250
 
 ## よくある質問
 
