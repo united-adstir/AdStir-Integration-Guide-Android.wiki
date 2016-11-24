@@ -24,11 +24,9 @@ java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vung
 Android4.1以上
 
 ## 利用準備
-### SDKのダウンロード
-管理画面にログインして、対象の枠の「タグ/SDK」よりSDKをダウンロードしてください。
 
-### SDKパラメータ
-管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
+### 初期設定
+Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Eclipse))をご覧ください。
 
 ### プロジェクトの設定
 Compile SDK Version は API18以上に設定してください。
