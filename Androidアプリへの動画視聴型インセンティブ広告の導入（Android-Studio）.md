@@ -261,14 +261,15 @@ ActivityのonDestoryでご使用ください。
 
 動画Viewが閉じられるときに呼び出されます。
 
-### 成果のコールバックURLへの通知
+## 成果のコールバックURLへの通知
 
 AdStirでは、インセンティブ付与の通知を、任意のコールバックURLに行うことが可能です。
-付与するインセンティブの単位と額は、任意の値に変更可能ですので、営業担当者までご連絡ください。
+付与するインセンティブの単位と額は、任意の値に変更可能です。
 
-#### コールバックURLの設定
+![](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/reward_config_1.png)
 
-コールバックURLの設定は、営業担当者までご連絡ください。
+![](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/reward_config_2.png)
+
 弊社のコールバック仕様は、置換文字列方式となっております。
 
 ※ 必須項目です。
@@ -281,7 +282,6 @@ AdStirでは、インセンティブ付与の通知を、任意のコールバ�
 | ${AMOUNT} 	| インセンティブの額 |
 | ${IFA} 	| Apple IDFA/Google Play Advertising ID (正常に取れない場合もあります) |
 
-
 > 例： http(s)://aaa.com/bbb?ccc=${TRANSACTION_ID}&ddd=${USER_ID}&eee=${CURRENCY}&fff=${AMOUNT}
 
 ```
@@ -289,7 +289,7 @@ AdStirでは、インセンティブ付与の通知を、任意のコールバ�
 成果を正常に受け取れた場合は、200 OKを返すように実装してください。
 ```
 
-#### 注意事項
+### 注意事項
 
 ```
 コールバックは重複して発行されることがありますので、必ずAdStir成果IDに対してユニーク処理を実装するようにしてください。
