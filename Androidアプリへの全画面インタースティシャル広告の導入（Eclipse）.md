@@ -22,11 +22,8 @@ java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vung
 Android4.1以上
 
 ## 利用準備
-### SDKのダウンロード
-管理画面にログインして、対象の枠の「タグ/SDK」よりSDKをダウンロードしてください。
-
-### SDKパラメータ
-管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
+### 初期設定
+Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Eclipse))をご覧ください。
 
 ### プロジェクトの設定
 Compile SDK Version は API18以上に設定してください。
@@ -34,10 +31,6 @@ Compile SDK Version は API18以上に設定してください。
 ### ライブラリ追加
 SDKの中にあるadstirwebview.jarとandroidwebviewmediation-*.jar、同梱されているアドネットワークのSDK全てのファイルを、プロジェクトのlibsフォルダへ設置します。
 library projectはインポートして、プロジェクトのProperty->Android->LibraryにAddしてください。
-
-### Google Play servicesのセットアップ
-本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
-セットアップ手順は、[Google Play servicesについて](http://wiki.ad-stir.com/Google_Play_services%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)をご覧ください。
 
 ### ProGuardの設定
 ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
