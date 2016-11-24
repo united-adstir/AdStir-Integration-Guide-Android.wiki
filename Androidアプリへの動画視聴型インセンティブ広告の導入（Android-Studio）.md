@@ -31,10 +31,14 @@ Google Play Servicesの設定、およびSDKの取得については[初期設�
 ### プロジェクトの設定
 Compile SDK Version は API18以上に設定してください。
 
+![Compile SDK Version は API18以上に設定してください。](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/compile_sdk_version.png)
+
 ### ライブラリ追加
 SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
 
 armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
+
+![armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
 
 ### ProGuardの設定
 ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
