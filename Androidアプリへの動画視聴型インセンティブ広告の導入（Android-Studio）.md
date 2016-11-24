@@ -24,11 +24,9 @@ java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vung
 Android4.1以上
 
 ## 利用準備
-### SDKのダウンロード
-管理画面にログインして、対象の枠の「タグ/SDK」よりSDKをダウンロードしてください。
 
-### SDKパラメータ
-管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
+### 初期設定
+Google Play Sevicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご覧ください。
 
 ### プロジェクトの設定
 Compile SDK Version は API18以上に設定してください。
@@ -37,10 +35,6 @@ Compile SDK Version は API18以上に設定してください。
 SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
 
 armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
-
-### Google Play servicesのセットアップ
-本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
-File -> Project Structure -> app -> Dependenciesより、**com.google.android.gms:play-services-ads:[ver.]**を追加してください。
 
 ### ProGuardの設定
 ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
