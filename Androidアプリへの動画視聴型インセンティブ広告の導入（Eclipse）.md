@@ -22,11 +22,12 @@ java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vung
 Android4.1以上
 
 ## 利用準備
-### SDKのダウンロード
-管理画面にログインして、対象の枠の「タグ/SDK」よりSDKをダウンロードしてください。
 
-### SDKパラメータ
-管理画面にログインして、対象の枠の「タグ/SDK」よりSDKパラメータを取得します。
+### 初期設定
+Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Eclipse))をご覧ください。
+
+### プロジェクトの設定
+Compile SDK Version は API18以上に設定してください。
 
 ### プロジェクトの設定
 Project Build Target の API Level は 18以上に設定してください。
@@ -35,13 +36,9 @@ Project Build Target の API Level は 18以上に設定してください。
 SDKの中にあるadstirwebview.jarとandroidwebviewmediation-videoreward-*.jar、同梱されている動画アドネットワークのSDK全てのファイルを、プロジェクトのlibsフォルダへ設置します。
 library projectはインポートして、プロジェクトのProperty->Android->LibraryにAddしてください。
 
-### Google Play servicesのセットアップ
-本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
-セットアップ手順は、[Google Play servicesについて](http://wiki.ad-stir.com/Google_Play_services%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)をご覧ください。
-
 ### AndroidManifest.xmlへの記述
 
-> ここの記述は、バージョンアップすることに内容が変化しますので、バージョンアップするたびに確認してください。
+> こちらの記述は、バージョンアップすることに内容が変化しますので、バージョンアップするたびに確認してください。
 
 AndroidManifest.xmlへ以下の設定を追加します。
 
@@ -327,42 +324,14 @@ ActivityのonDestoryでご使用ください。
 
 動画Viewが閉じられるときに呼び出されます。
 
-### 成果のコールバックURLへの通知
+## 成果のコールバックURLへの通知
 
 AdStirでは、インセンティブ付与の通知を、任意のコールバックURLに行うことが可能です。
-付与するインセンティブの単位と額は、任意の値に変更可能ですので、営業担当者までご連絡ください。
+付与するインセンティブの単位と額は、任意の値に変更可能です。
+`AdstirVideoReward.setMediaUserID("xxx@xxx.xx");` でユーザーIDを設定していない場合には通知されませんので、ご注意ください。
 
-#### コールバックURLの設定
+[動画インセンティブ付与をコールバックURLに通知する](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%96%E4%BB%98%E4%B8%8E%E3%82%92%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AFURL%E3%81%B8%E9%80%9A%E7%9F%A5%E3%81%99%E3%82%8B)
 
-コールバックURLの設定は、営業担当者までご連絡ください。
-弊社のコールバック仕様は、置換文字列方式となっております。
-
-※ 必須項目です。
-
-| 置換文字列 	| 内容 |
-|---|---|
-| ${TRANSACTION_ID} ※ 	| AdStir成果ID |
-| ${USER_ID} ※ 	| メディアユーザーID |
-| ${CURRENCY} 	| インセンティブの単位 |
-| ${AMOUNT} 	| インセンティブの額 |
-| ${IFA} 	| Apple IDFA/Google Play Advertising ID (正常に取れない場合もあります) |
-
-
-> 例： http(s)://aaa.com/bbb?ccc=${TRANSACTION_ID}&ddd=${USER_ID}&eee=${CURRENCY}&fff=${AMOUNT}
-
-```
-コールバックURLは大変長くなりますので、コールバックサーバーは長いURLを受け付けられるようにしておいてください。
-成果を正常に受け取れた場合は、200 OKを返すように実装してください。
-```
-
-#### 注意事項
-
-```
-コールバックは重複して発行されることがありますので、必ずAdStir成果IDに対してユニーク処理を実装するようにしてください。
-IFAは正常に取れない場合がありますので、必ずUSER_IDで成果の付与は行ってください。
-コールバックサーバの呼び出しは、60秒でタイムアウトするよう設定しています。
-タイムアウトや、サーバー接続で200 OK以外のレスポンスが返された場合、1分おきに最大10回リトライをします。 
-```
 ## よくある質問
 
 ### java.lang.ClassNotFoundExceptionが発生します
