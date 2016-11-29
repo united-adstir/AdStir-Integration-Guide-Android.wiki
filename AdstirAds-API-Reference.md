@@ -5,7 +5,7 @@
 
 ## アイコン広告
 * [[IconView|IconView-Class-Reference]]
-* [[AdListener|AdListener-Interface-Reference]]
+* [[AdListener|AdListener-Class-Reference]]
 
 
 ## ネイティブ広告
