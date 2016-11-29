@@ -1,4 +1,6 @@
-ネイティブ広告用のリスナークラスです。
+ネイティブ広告用のリスナークラスです。  
+AdstirNativeAdListenerのメソッドはすべてバックグラウンドスレッドで動作します。  
+UIを操作する場合はActivity.runOnUiThreadを利用してください。  
 
 # Methods
 * [[onReceived|AdstirNativeAdListener-Interface-Reference#onreceive]]
