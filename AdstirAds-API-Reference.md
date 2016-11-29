@@ -16,6 +16,7 @@
 * [[AdstirLoadImageListener|AdstirLoadImageListener-Interface-Reference]]
 
 
-# 動画視聴型インセンティブ広告
+## 動画視聴型インセンティブ広告
+* [[AdstirLoadImageListener|AdstirVideoReward-Class-Reference]]
 
-# 全画面インタースティシャル広告の導入
+## 全画面インタースティシャル広告の導入
