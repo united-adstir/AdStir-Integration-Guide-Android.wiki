@@ -63,7 +63,7 @@ public void onFinished(int spot_no)
 
 *** 
 
-## onReward(int spot_no)
+## onReward
 リワード処理完了時に呼び出されます。
 
 ```java
@@ -103,18 +103,3 @@ public void onClose(int spot_no)
     * 枠No
 
 *** 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
