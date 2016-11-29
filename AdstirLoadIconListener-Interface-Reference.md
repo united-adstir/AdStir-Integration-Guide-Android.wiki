@@ -1,4 +1,6 @@
-アイコンデータ読み込み用のリスナーです。
+アイコンデータ読み込み用のリスナーです。  
+AdstirLoadIconListenerのメソッドはすべてバックグラウンドスレッドで動作します。  
+UIを操作する場合はActivity.runOnUiThreadを利用してください。  
 
 # Methods
 * [[onLoad|AdstirLoadIconListener-Interface-Reference#onload]]
