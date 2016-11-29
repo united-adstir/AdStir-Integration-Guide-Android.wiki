@@ -51,6 +51,7 @@ public static void setMediaUserID(String userId)
 * [[resume|AdstirVideoReward-Class-Reference#resume]]
 * [[destroy|AdstirVideoReward-Class-Reference#destroy]]
 
+***
 
 ## AdstirVideoReward
 コンストラクタです。
