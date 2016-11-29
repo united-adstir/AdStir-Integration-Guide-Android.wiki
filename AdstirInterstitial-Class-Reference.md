@@ -14,7 +14,7 @@ public static void init(Activity activity, String mediaId, int[] spotNoArray)
 
 ### Parameters
 * _activity_
-    * Activity
+    * アクティビティ
 * _mediaId_
     * メディアID
 * _spotNoArray_
