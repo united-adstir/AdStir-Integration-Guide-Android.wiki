@@ -29,7 +29,7 @@ public static void init(Activity activity, String mediaId, int[] spotNoArray)
 * [[setAppVersion|AdstirInterstitial-Class-Reference#setappversion]]
 * [[setLocation|AdstirInterstitial-Class-Reference#setlocation]]
 * [[load|AdstirInterstitial-Class-Reference#load]]
-* [[showRewardVideo|AdstirInterstitial-Class-Reference#show]]
+* [[show|AdstirInterstitial-Class-Reference#show]]
 * [[pause|AdstirInterstitial-Class-Reference#pause]]
 * [[resume|AdstirInterstitial-Class-Reference#resume]]
 * [[destroy|AdstirInterstitial-Class-Reference#destroy]]
@@ -40,7 +40,7 @@ public static void init(Activity activity, String mediaId, int[] spotNoArray)
 コンストラクタです。
 
 ```java
-public AdstirVideoReward(Activity activity, String mediaId, int spotNo) 
+public AdstirInterstitial(Activity activity, String mediaId, int spotNo) 
 ```
 
 ### Parameters
