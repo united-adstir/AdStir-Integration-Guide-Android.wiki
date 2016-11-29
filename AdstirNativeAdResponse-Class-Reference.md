@@ -85,8 +85,7 @@ public void getImageAsBytes()
 
 ## setOnLoadImageListener
 バナー画像をバイト配列で取得するListenerを設定します。  
-setOnLoadImageListenerのメソッドはすべてバックグラウンドスレッドで動作します。  
-UIを操作する場合はActivity.runOnUiThreadを利用してください。  
+AdstirLoadImageListenerの詳細については[[こちら|AdstirLoadImageListener-Interface-Reference]]をご覧ください。
 ```java
 public void setOnLoadImageListener(AdstirLoadImageListener listener)
 ```
@@ -129,8 +128,7 @@ public void getIconAsBytes()
 
 ## setOnLoadIconListener
 アイコン画像をバイト配列で取得するListenerを設定します。  
-setOnLoadIconListenerrのメソッドはすべてバックグラウンドスレッドで動作します。  
-UIを操作する場合はActivity.runOnUiThreadを利用してください。  
+AdstirLoadIconListenerの詳細については[[こちら|AdstirLoadIconListener-Interface-Reference]]をご覧ください。
 ```java
 public void setOnLoadIconListener(AdstirLoadIconListener listener)
 ```
