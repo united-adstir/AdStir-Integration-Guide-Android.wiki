@@ -1,13 +1,14 @@
-# バナー広告
+## バナー広告
 * [[AdstirMraidView|AdstirMraidView-Class-Reference]]
 * [[AdSize|AdSize-Class-Reference]]
 * [[Listener|Listener-Class-Reference]]
 
-# アイコン広告
+## アイコン広告
+* [[IconView|IconView-Class-Reference]]
+* [[AdListener|AdListener-Interface-Reference]]
 
 
-
-# ネイティブ広告
+## ネイティブ広告
 * [[AdstirNativeAd|AdstirNativeAd-Class-Reference]]
 * [[AdstirNativeAdResponse|AdstirNativeAdResponse-Class-Reference]]
 * [[AdstirNativeAdListener|AdstirNativeAdListener-Interface-Reference]]
