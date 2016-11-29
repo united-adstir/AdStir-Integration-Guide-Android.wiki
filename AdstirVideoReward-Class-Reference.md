@@ -1,9 +1,8 @@
 動画視聴型インセンティブ広告を呼び出すクラスです。
 
-
 # Static Methods
 * [[init|AdstirVideoReward-Class-Reference#init]]
-* [[setMediaUserID|AdstirVideoReward-Class-Reference#setMediaUserID]]
+* [[setMediaUserID|AdstirVideoReward-Class-Reference#setmediauserid]]
 
 ***
 
@@ -42,12 +41,12 @@ public static void setMediaUserID(String userId)
 *** 
 
 # Instance Methods
-* [[AdstirVideoReward|AdstirVideoReward-Class-Reference#AdstirVideoReward]]
-* [[setAdstirVideoRewardListener|AdstirVideoReward-Class-Reference#setAdstirVideoRewardListener]]
-* [[setAppVersion|AdstirVideoReward-Class-Reference#setAppVersion]]
-* [[setLocation|AdstirVideoReward-Class-Reference#setLocation]]
+* [[AdstirVideoReward|AdstirVideoReward-Class-Reference#adstirvideoreward]]
+* [[setAdstirVideoRewardListener|AdstirVideoReward-Class-Reference#setadstirvideorewardlistener]]
+* [[setAppVersion|AdstirVideoReward-Class-Reference#setappversion]]
+* [[setLocation|AdstirVideoReward-Class-Reference#setlocation]]
 * [[load|AdstirVideoReward-Class-Reference#load]]
-* [[showRewardVideo|AdstirVideoReward-Class-Reference#showRewardVideo]]
+* [[showRewardVideo|AdstirVideoReward-Class-Reference#showrewardvideo]]
 * [[pause|AdstirVideoReward-Class-Reference#pause]]
 * [[resume|AdstirVideoReward-Class-Reference#resume]]
 * [[destroy|AdstirVideoReward-Class-Reference#destroy]]
