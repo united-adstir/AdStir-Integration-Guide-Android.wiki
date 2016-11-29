@@ -1,5 +1,5 @@
 イメージデータ読み込み用のリスナーです。  
-AdstirLoadIconListenerのメソッドはすべてバックグラウンドスレッドで動作します。  
+AdstirLoadImageListenerのメソッドはすべてバックグラウンドスレッドで動作します。  
 UIを操作する場合はActivity.runOnUiThreadを利用してください。
 
 # Methods
