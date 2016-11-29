@@ -23,4 +23,4 @@
 
 ## 全画面インタースティシャル広告の導入
 * [[AdstirInterstitial|AdstirInterstitial-Class-Reference]]
-* [[AdstirInterstitial|AdstirIntersitialListener-Interface-Reference]]
+* [[AdstirInterstitialListener|AdstirInterstitialListener-Interface-Reference]]
