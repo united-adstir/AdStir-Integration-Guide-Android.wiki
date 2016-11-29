@@ -21,6 +21,6 @@
 * [[AdstirVideoRewardListener|AdstirVideoRewardListener-Interface-Reference]]
 
 
-## 全画面インタースティシャル広告の導入
+## 全画面インタースティシャル広告
 * [[AdstirInterstitial|AdstirInterstitial-Class-Reference]]
 * [[AdstirInterstitialListener|AdstirInterstitialListener-Interface-Reference]]
