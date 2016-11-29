@@ -113,8 +113,7 @@ public void setRating(boolean rating)
 
 ## setListener
 ネイティブ広告のレスポンスを受け取るListenerの設定をします。  
-AdstirNativeAdListenerのメソッドはすべてバックグラウンドスレッドで動作します。  
-UIを操作する場合はActivity.runOnUiThreadを利用してください。  
+AdstirNativeAdListenerの詳細については[[こちら|AdstirNativeAdListener-Interface-Reference]]をご覧ください。
 
 ```java
 public void setListener(AdstirNativeAdListener listener)
