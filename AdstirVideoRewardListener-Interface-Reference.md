@@ -1,8 +1,13 @@
 動画視聴型インセンティブ広告の各イベントを通知するインターフェイスです。
 
 # Instance Methods
-* [[AdstirVideoReward|AdstirVideoReward-Class-Reference#adstirvideoreward]]
-
+* [[onLoad|AdstirVideoRewardListener-Interface-Reference#onload]]
+* [[onFailed|AdstirVideoRewardListener-Interface-Reference#onfailed]]
+* [[onStart|AdstirVideoRewardListener-Interface-Reference#onstart]]
+* [[onFinished|AdstirVideoRewardListener-Interface-Reference#onfinished]]
+* [[onReward|AdstirVideoRewardListener-Interface-Reference#onreward]]
+* [[onRewardCanceled|AdstirVideoRewardListener-Interface-Reference#onrewardcanceled]]
+* [[onClose|AdstirVideoRewardListener-Interface-Reference#onclose]]
 
 ***
 
@@ -19,32 +24,97 @@ public void onLoad(int spot_no)
 
 *** 
 
-
-
-## public void onLoad(int spot_no)
-
-広告読み込み完了時に呼び出されます。
-
-#### public void onFailed(int spot_no)
-
+## onFailed
 広告読み込み失敗時に呼び出されます。
 
-#### public void onStart(int spot_no)
+```java
+public void onFailed(int spot_no)
+```
 
+### Parameters
+* _spot\_no_
+    * 枠No
+
+*** 
+
+## onStart
 動画再生開始時に呼び出されます。
 
-#### public void onFinished(int spot_no)
+```java
+public void onStart(int spot_no)
+```
 
+### Parameters
+* _spot\_no_
+    * 枠No
+
+*** 
+
+## onFinished
 動画再生終了時に呼び出されます。
 
-#### public void onReward(int spot_no)
+```java
+public void onFinished(int spot_no)
+```
 
+### Parameters
+* _spot\_no_
+    * 枠No
+
+*** 
+
+## onReward(int spot_no)
 リワード処理完了時に呼び出されます。
 
-#### public void onRewardCanceled(int spot_no)
+```java
+public void onReward(int spot_no)
+```
 
-リワード処理が出来なかった際に呼び出されます。（広告によっては呼び出されない場合があります。）
+### Parameters
+* _spot\_no_
+    * 枠No
 
-#### public void onClose(int spot_no)
+*** 
 
+## onRewardCanceled
+リワード処理が出来なかった際に呼び出されます。
+対応していないアドネットワークの場合は呼び出されません。
+
+```java
+public void onRewardCanceled(int spot_no)
+```
+
+### Parameters
+* _spot\_no_
+    * 枠No
+
+*** 
+
+## onClose
 動画Viewが閉じられるときに呼び出されます。
+
+
+```java
+public void onClose(int spot_no)
+```
+
+### Parameters
+* _spot\_no_
+    * 枠No
+
+*** 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
