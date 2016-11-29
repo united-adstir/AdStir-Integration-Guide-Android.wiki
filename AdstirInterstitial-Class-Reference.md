@@ -6,7 +6,7 @@
 ***
 
 ## init
-広告の初期化を行います。[[コンストラクタ|AAdstirInterstitial-Class-Reference#adstirinterstitial]]より前に呼び出してください。
+広告の初期化を行います。[[コンストラクタ|AdstirInterstitial-Class-Reference#adstirinterstitial]]より前に呼び出してください。
 
 ```java
 public static void init(Activity activity, String mediaId, int[] spotNoArray)
@@ -26,13 +26,13 @@ public static void init(Activity activity, String mediaId, int[] spotNoArray)
 # Instance Methods
 * [[AdstirInterstitial|AdstirInterstitial-Class-Reference#adstirinterstitial]]
 * [[setAdstirInterstitialListener|AdstirInterstitial-Class-Reference#setadstirinterstitiallistener]]
-* [[setAppVersion|AdstirVideoReward-Class-Reference#setappversion]]
-* [[setLocation|AdstirVideoReward-Class-Reference#setlocation]]
-* [[load|AdstirVideoReward-Class-Reference#load]]
-* [[showRewardVideo|AdstirVideoReward-Class-Reference#showrewardvideo]]
-* [[pause|AdstirVideoReward-Class-Reference#pause]]
-* [[resume|AdstirVideoReward-Class-Reference#resume]]
-* [[destroy|AdstirVideoReward-Class-Reference#destroy]]
+* [[setAppVersion|AdstirInterstitial-Class-Reference#setappversion]]
+* [[setLocation|AdstirInterstitial-Class-Reference#setlocation]]
+* [[load|AdstirInterstitial-Class-Reference#load]]
+* [[showRewardVideo|AdstirInterstitial-Class-Reference#show]]
+* [[pause|AdstirInterstitial-Class-Reference#pause]]
+* [[resume|AdstirInterstitial-Class-Reference#resume]]
+* [[destroy|AdstirInterstitial-Class-Reference#destroy]]
 
 ***
 
