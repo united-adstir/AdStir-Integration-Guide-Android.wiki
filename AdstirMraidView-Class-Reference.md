@@ -9,7 +9,8 @@
 ## AdstirMraidView
 コンストラクタです。管理画面から取得したメディアIDと枠Noを設定してください。  
 枠サイズは、管理画面で登録した枠サイズと同じものを設定してください。  
-Adsizeについては[[こちら|AdSize Class Reference]]をご覧ください。
+Adsizeについては[[こちら|AdSize Class Reference]]をご覧ください。  
+広告のローテーション時間は60秒になります。
 
 ```java
 public AdstirMraidView(Activity activity, String mediaId, int spotNo, AdSize size)
@@ -30,7 +31,8 @@ public AdstirMraidView(Activity activity, String mediaId, int spotNo, AdSize siz
 ## AdstirMraidView
 コンストラクタです。管理画面から取得したメディアIDと枠Noを設定してください。  
 枠サイズは、管理画面で登録した枠サイズと同じものを設定してください。  
-Adsizeについては[[こちら|AdSize Class Reference]]をご覧ください。
+Adsizeについては[[こちら|AdSize Class Reference]]をご覧ください。  
+最小のローテーション時間は30秒です。0を設定するとローテーションは無効になります。
 
 ```java
 AdstirMraidView(Activity activity, String mediaId, int spotNo, AdSize size, long refreshInterval)
@@ -46,7 +48,7 @@ AdstirMraidView(Activity activity, String mediaId, int spotNo, AdSize size, long
 * _size_
     * 枠サイズ
 * _refreshInterval_
-    * 広告リフレッシュ秒
+    * ローテーション時間[s]
 
 ***
 
