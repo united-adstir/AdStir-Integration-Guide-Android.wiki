@@ -59,7 +59,7 @@ public boolean isCenter()
 *** 
 
 ## setListener
-リスナーの設定をします。AdListenerについては[[こちら|AdstirLoadIconListener-Interface-Reference]]をご覧ください。
+リスナーの設定をします。AdListenerについては[[こちら|AdListener-Class-Reference]]をご覧ください。
 ```java
 public void setListener(AdListener listener)
 ```
