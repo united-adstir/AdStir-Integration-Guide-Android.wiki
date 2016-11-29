@@ -1,4 +1,4 @@
-広告枠サイズ用のオブジェクトです。
+広告枠サイズ用のクラスです。
 
 # Fields
 * [[Size320x50|AdSize-Class-Reference#size320x50]]
