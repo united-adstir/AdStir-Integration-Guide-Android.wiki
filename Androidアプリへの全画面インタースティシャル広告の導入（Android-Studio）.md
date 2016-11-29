@@ -156,88 +156,9 @@ protected void onDestroy() {
 
 
 ```
+
 ## ライブラリ詳細
-
-### public class AdstirInterstitial
-全画面インタースティシャル広告を呼び出すオブジェクトです。
-
-#### public static void init(Activity activity, String mediaId, int[] spotNoArray)
-全画面インタースティシャル広告を初期化するスタティックメソッドです。一番最初に呼び出してください。Activityインスタンスと、メディアID、使用するスポットNOの配列を指定します。
-
-* activity  Activityインスタンスを指定してください。
-* mediaId  管理画面から取得したメディアIDを指定してください。
-* spotNoArray  管理画面から取得した枠Noの配列を指定してください。
-
-#### public AdstirInterstitial(Activity activity, String mediaId, int spotNo) 
-コンストラクターです。Activityインスタンスと、メディアID、広告を表示するスポットNOひとつを指定します。
-
-* activity  Activityインスタンスを指定してください。
-* mediaId  管理画面から取得したメディアIDを指定してください。
-* spotNo  管理画面から取得した枠Noを指定してください。
-
-#### public void setAdstirInterstitialListener(AdstirVideoRewardListener listener)
-
-リスナーを設定します。広告の読み込み時に実行する処理などを指定することが出来ます。
-
-* AdstirInterstitialListener listener  リスナーを設定してください。
-
-#### public void setAppVersion(String appVersion)
-
-御社のアプリのバージョンを指定することができます。任意の文字列を指定してください。
-
-* String appVersion 御社のアプリのバージョンを指定してください。
-
-#### public void setLocation(Location location)
-
-ユーザーの位置情報を指定することが出来ます。
-
-* Location location  Locationインスタンスを指定してください。
-
-#### public void load()
-
-設定された情報にもとづいて、広告の読み込みを行います。
-
-#### public void show()
-
-全画面インタースティシャル広告を開始します。
-
-#### public void pause()
-
-動作を一時停止します。
-ActivityのonPauseでご使用ください。
-
-#### public void resume()
-
-動作の一時停止を解除します。
-ActivityのonResumeでご使用ください。
-
-#### public void destroy()
-
-ActivityのonDestoryでご使用ください。
-
-### public interface AdstirInterstitialListener
-
-全画面インタースティシャルの各イベントを通知するインターフェイスです。
-
-#### public void onLoad(int spot_no)
-
-広告読み込み完了時に呼び出されます。
-
-#### public void onFailed(int spot_no)
-
-広告読み込み失敗時に呼び出されます。
-
-#### public void onStart(int spot_no)
-
-広告開始時に呼び出されます。
-
-#### public void onFinished(int spot_no)
-
-広告終了時に呼び出されます。
-
-#### public void onClose(int spot_no)
-
-広告が閉じられるときに呼び出されます。
+[[APIリファレンス|AdStirAds-API-Reference#全画面インタースティシャル広告]]をご覧ください。
 
 ## よくある質問	
 
