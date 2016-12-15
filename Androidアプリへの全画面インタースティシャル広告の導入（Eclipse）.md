@@ -174,7 +174,13 @@ private AdstirInterstitial interstitial;
 // 全画面インタースティシャルのリスナーです
 private AdstirInterstitialListener listener = new AdstirInterstitialListener() {
     @Override
-    public void onLoad(int spot_no) {}
+    // 広告の読み込みが完了した際に再生を開始します。 
+    public void onLoad(int spot_no) {
+        if(interstitial.canShow()){
+            interstitial.show();
+        }
+    }
+
     @Override
     public void onFailed(int spot_no) {}
     @Override
