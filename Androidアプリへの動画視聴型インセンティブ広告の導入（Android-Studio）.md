@@ -27,7 +27,7 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 
 ```
 # adstir
-#-dontwarn com.ad_stir.**
+-dontwarn com.ad_stir.**
 -keep class com.ad_stir.** { *; }
 -keep interface com.ad_stir.** { *; }
 
