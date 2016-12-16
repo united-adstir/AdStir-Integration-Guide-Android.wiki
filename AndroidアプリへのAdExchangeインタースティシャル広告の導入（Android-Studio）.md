@@ -2,24 +2,6 @@
 **SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
 バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
 
-現在、諸般の事情により、提携ネットワーク「Vungle」について、SDKのバンドルを中止しています。
-ご迷惑をお掛けいたしますが、古いバージョンのSDKからアップデートされるお客様は、古いバージョンのVungle SDKとアダプタを削除いただき、ご利用いただきますようお願い申し上げます。
-
-```
-vungle-publisher-adaptive-id-3.3.5.jar
-dagger-2.1.jar
-javax.inject-1.jar
-androidwebviewmediation-videoreward-vungle.aar
-```
-
-これに伴い、下記の例外が発生する事がありますが、動作には影響ございませんので、そのままご利用くださいませ。
-
-```
-java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vungle
-```
-
-***
-
 ## 対応OS
 Android 4.1 以上
 
@@ -51,6 +33,7 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 
 # google
 -keep class com.google.android.gms.ads.** { *; }
+-keep class android.support.customtabs.** { *; }
 
 # adcolony
 -dontwarn com.jirbo.adcolony.**
@@ -77,7 +60,7 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 
 # vungle
 -dontwarn com.vungle.**
--keep class com.vungle.** { public *; }
+-keep class com.vungle.** { *; }
 -keep class javax.inject.*
 -keepattributes *Annotation*
 -keepattributes Signature
@@ -87,6 +70,25 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep class jp.gmotech.smaad.video.ad.** { *; }
 
 -keepattributes EnclosingMethod
+
+# tapjoy
+-keep class com.tapjoy.** { *; }
+-keepattributes JavascriptInterface
+-keep class * extends java.util.ListResourceBundle {
+protected Object[][] getContents();
+}
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+public static final *** NULL;
+}
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+@com.google.android.gms.common.annotation.KeepName *;
+}
+-keepnames class * implements android.os.Parcelable {
+public static final ** CREATOR;
+}
+-keep class com.google.android.gms.ads.identifier.** { *; }
+-dontwarn com.tapjoy.internal.**
 ```
 
 ### 広告の設定
