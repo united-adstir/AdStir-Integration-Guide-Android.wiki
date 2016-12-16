@@ -104,12 +104,12 @@ private AdstirVideoReward adstirVideoReward;
 
 // リスナーの定義
 private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
-        // 広告の読み込みが完了した際に再生を開始します。
-        public void onLoad(int spot_no) {
-            if(adstirVideoReward.canShow()){
-                adstirVideoReward.showRewardVideo();
-            }
-        }
+	// 広告の読み込みが完了した際に再生を開始します。
+	public void onLoad(int spot_no) {
+	    if(adstirVideoReward.canShow()){
+	        adstirVideoReward.showRewardVideo();
+	    }
+	}
 
 	public void onFailed(int spot_no) {}
 	public void onStart(int spot_no) {}
