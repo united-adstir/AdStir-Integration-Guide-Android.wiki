@@ -96,6 +96,23 @@ AndroidManifest.xmlへ以下の設定を追加します。
     </intent-filter>
 </activity>
 
+<activity
+    android:name="com.tapjoy.TJAdUnitActivity"
+    android:configChanges="orientation|keyboardHidden|screenSize"
+    android:hardwareAccelerated="true"
+    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+<activity
+    android:name="com.tapjoy.mraid.view.ActionHandler"
+    android:configChanges="orientation|keyboardHidden|screenSize" />
+<activity
+    android:name="com.tapjoy.mraid.view.Browser"
+    android:configChanges="orientation|keyboardHidden|screenSize" />
+<activity
+    android:name="com.tapjoy.TJContentActivity"
+    android:configChanges="orientation|keyboardHidden|screenSize"
+    android:theme="@android:style/Theme.Translucent.NoTitleBar"
+    android:hardwareAccelerated="true" />
+
 <meta-data android:name="com.google.android.gms.version"
     android:value="@integer/google_play_services_version" />
 <activity android:name="com.google.android.gms.ads.AdActivity"
