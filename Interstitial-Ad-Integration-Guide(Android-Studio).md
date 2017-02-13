@@ -72,6 +72,7 @@ If you are using ProGuard, please add following rules to `proguard-rules.pro` (o
 
 # smaad
 -keep class jp.gmotech.smaad.video.ad.** { *; }
+-keepattributes EnclosingMethod
 
 # tapjoy
 -keep class com.tapjoy.** { *; }
@@ -91,16 +92,6 @@ public static final ** CREATOR;
 }
 -keep class com.google.android.gms.ads.identifier.** { *; }
 -dontwarn com.tapjoy.internal.**
-
-# nend
--keep class net.nend.android.** { *; }
--dontwarn net.nend.android.**
-
-# imobile
--keep class jp.co.imobile.** {*;}
--dontwarn jp.co.imobile.**
-
--keepattributes EnclosingMethod
 ```
 
 ### Implementation

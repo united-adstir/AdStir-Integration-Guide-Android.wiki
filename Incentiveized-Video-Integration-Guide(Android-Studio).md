@@ -1,51 +1,33 @@
-## Caution
-
-**You'll need to replace all SDKs included in the package when you update a SDK. 
-If you use different versions of SDKs, the system may not operate properly.**
-
-Currently, the affilieted network "Vungle" has suspended providing bundled SDK for some reasons.
-If you update a SDK from old version to latest version, please delete Vungle SDK and its adaptor before you use it.
-
-```
-vungle-publisher-adaptive-id-3.3.5.jar
-dagger-2.1.jar
-javax.inject-1.jar
-androidwebviewmediation-videoreward-vungle.aar
-```
-
-Along with this, the system may get exceptions as below. 
-However, it won't effect on operation, so please keep using it.
-
-```
-java.lang.ClassNotFoundException: com.ad_stir.interstitial.mediationadapter.Vungle
-```
-
-We are sorry for the inconvenience.
+## Important: About SDK Update
+**When update the SDK, strongly recommended update all files in SDK package.**
 
 ## Supported OS version
-Android 4.1 or later
+Android 4.1 or later.
 
-## SDK download
-Get SDK from "Get SDK/Code" page on AdStir site.
+## Setup
 
-## SDK parameter
-Get SDK parameter from "Get SDK/Code" page on AdStir site.
+### Before integration
+Please see [Initial-Setting](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/Initial-Setting(Android-Studio)) to setup `Google Play services` and download SDK.
 
-### Project Settings
-Set Compile SDK Version API18 or later.
+### Project setting
+Set `Compile SDK Version` to API 18.
 
-### Add library
-Import *.aar, *.jar using File -> New -> New Module -> Import JAR / AAR Package.  
-Add theese to File -> Project Structure -> app -> Dependencies.
+![Set `Compile SDK Version` to API 18.](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/compile_sdk_version.png)
 
-Copy armeabi folder to Project Root -> app -> src -> main -> jniLibs
+### Add libraries
+Import all .aar, .jar files with following steps.
+1. Select menu `File` -> `New` -> `New Module` -> `Import JAR / AAR Package`
+1. Select library from package.
+1. Open `Project Structure` (`File` -> `Project Structure`)
+1. Select `app` tab, and add dependency for library that imported.
+1. Repeat for all .aar, .jar packages.
 
-### Setup Google Play services
-AdStir SDK requires [Google Play services](https://developer.android.com/google/play-services/index.html).  
-Add "**com.google.android.gms:play-services-ads:[ver.]**" from File -> Project Structure -> app -> Dependencies.
+And copy `armeabi` folder manually to `Project Root` -> `app` -> `src` -> `main` -> `jniLibs`
 
-### ProGuard Configuration
-If you user ProGuard, please configure following settings.
+![And copy `armeabi` folder manually to `Project Root` -> `app` -> `src` -> `main` -> `jniLibs`](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
+
+### ProGuard rules
+If you are using ProGuard, please add following rules to `proguard-rules.pro` (or any other configuration file).
 
 ```
 # adstir
@@ -54,11 +36,12 @@ If you user ProGuard, please configure following settings.
 -keep interface com.ad_stir.** { *; }
 
 # google
--keep class com.google.android.gms.ads.** {*;}
+-keep class com.google.android.gms.ads.** { *; }
+-keep class android.support.customtabs.** { *; }
 
 # adcolony
 -dontwarn com.jirbo.adcolony.**
--keep class com.jirbo.adcolony.**{*;}
+-keep class com.jirbo.adcolony.**{ *; }
 
 # applovin
 -dontwarn com.applovin.**
@@ -80,48 +63,88 @@ If you user ProGuard, please configure following settings.
 -keep interface jp.maio.** { *; }
 
 # vungle
--keep class com.vungle.** { public *; }
+-dontwarn com.vungle.**
+-keep class com.vungle.** { *; }
 -keep class javax.inject.*
 -keepattributes *Annotation*
 -keepattributes Signature
 -keep class dagger.*
 
+# smaad
+-keep class jp.gmotech.smaad.video.ad.** { *; }
+
+# tapjoy
+-keep class com.tapjoy.** { *; }
+-keepattributes JavascriptInterface
+-keep class * extends java.util.ListResourceBundle {
+protected Object[][] getContents();
+}
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+public static final *** NULL;
+}
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+@com.google.android.gms.common.annotation.KeepName *;
+}
+-keepnames class * implements android.os.Parcelable {
+public static final ** CREATOR;
+}
+-keep class com.google.android.gms.ads.identifier.** { *; }
+-dontwarn com.tapjoy.internal.**
+
+# nend
+-keep class net.nend.android.** { *; }
+-dontwarn net.nend.android.**
+
+# imobile
+-keep class jp.co.imobile.** {*;}
+-dontwarn jp.co.imobile.**
+
 -keepattributes EnclosingMethod
 ```
 
-### Integration
+### Implementation Sample
 
 ```java
 // import required classes
 import com.ad_stir.videoreward.AdstirVideoReward;
 import com.ad_stir.videoreward.AdstirVideoRewardListener;
 
+private static final String TAG = "Adstir";
+
 private boolean isRewarded = false;
+private AdstirVideoReward adstirVideoReward;
 
 // Define listner
 private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
-	public void onLoad(int spot_no) {};
-	public void onFailed(int spot_no) {};
-	public void onStart(int spot_no) {};
-	public void onStartFailed(int spot_no) {};
-	public void onFinished(int spot_no) {};
+	// You can show incentivized video ad after loaded.
+	public void onLoad(int spot_no) {
+	    if(adstirVideoReward.canShow()){
+	        adstirVideoReward.showRewardVideo();
+	    }
+	}
+
+	public void onFailed(int spot_no) {}
+	public void onStart(int spot_no) {}
+	public void onStartFailed(int spot_no) {}
+	public void onFinished(int spot_no) {}
 	public void onReward(int spot_no) {
 		isRewarded = true;
-	};
-	public void onRewardCanceled(int spot_no) {};
-	public void onClose(int spot_no) {};
+	}
+	public void onRewardCanceled(int spot_no) {}
+	public void onClose(int spot_no) {}
 };
 
 
 @Override
-// Load Ad
+// Initialize and load ad
 protected void onCreate(Bundle savedInstanceState) {
 	super.onCreate(savedInstanceState);
 	setContentView(R.layout.xxxx);
 
 	// Set user identifier for Server-Side Callback
 	// You have to specify user identifier that your API identify the user.
-	// AdstirVideoReward.setMediaUserID("XXXXXXXXXXX"); 
+	// AdstirVideoReward.setMediaUserID("XXXXXXXXXXX");
 
 	// Initialize spots using this activity.
 	int[] spotIds = { 1, 2 };
@@ -131,13 +154,16 @@ protected void onCreate(Bundle savedInstanceState) {
 	// Add listener defined before.
 	adstirVideoReward.setAdstirVideoRewardListener(listener);
 	// Start loading...
-	adstirVideoReward.load();	
+	adstirVideoReward.load();
 }
 
 // Resume and Pause, Destroy
 @Override
 protected void onResume() {
-	if(adstirVideoReward != null) adstirVideoReward.resume();
+	if(adstirVideoReward != null) {
+		adstirVideoReward.resume();
+		adstirVideoReward.load();
+	}
 	if(isRewarded) {
 		isRewarded = false;
 		Log.d(TAG, "Reward success.");
@@ -157,134 +183,13 @@ protected void onDestroy() {
 	super.onDestroy();
 }
 ```
-## Library Details
 
-### public class AdstirVideoReward
+## Class Reference
+See also [[API Reference|AdStirAds-API-Reference#動画視聴型インセンティブ広告]].
 
-#### public static void init(Activity activity, String mediaId, int[] spotNoArray)
-Global initialize method. Please call this before creating AdstirVideoReward instance.  
-You have to specify all spot numbers you use in app.
+## FAQ
 
-* activity : Activity
-* mediaId : Medium ID
-* spotNoArray : Spot numbers
+### I got `java.lang.ClassNotFoundException`
 
-#### public static void setMediaUserID(String userId)
-
-Set user identifier for Server-Side Callback
-
-* userId : Unique user identifier.
-
-#### public AdstirVideoReward(Activity activity, String mediaId, int spotNo) 
-Constructor.
-
-* activity : Activity
-* mediaId : Medium ID
-* spotNo : Spot number
-
-#### public void setAdstirVideoRewardListener(AdstirVideoRewardListener listener)
-Set listener.
-
-* listener : Instance that implementing AdstirVideoRewardListner interface
-
-#### public void setAppVersion(String appVersion)
-
-Set application version.
-
-* appVersion : Application version string
-
-#### public void setLocation(Location location)
-
-Set user location for location-based targeting.
-
-* location : Instance of Location.
-
-#### public void load()
-
-Start loading Ad.
-
-#### public void showRewardVideo()
-
-Show Ad.
-
-#### public void pause()
-
-Pause the process.
-Call in onPause of activity.
-
-#### public void resume()
-
-Resume the process.
-Call in onResume of activity.
-
-#### public void destroy()
-
-Destroy instance.
-Call in onDestroy of activity.
-
-### public interface AdstirVideoRewardListener
-
-Listener interface.
-
-#### public void onLoad(int spot_no)
-
-Notify an Ad was loded.
-
-#### public void onFailed(int spot_no)
-
-Notify failed loading Ad.
-
-#### public void onStart(int spot_no)
-
-Notify video was started.
-
-#### public void onFinished(int spot_no)
-
-Notify video was finished.
-
-#### public void onReward(int spot_no)
-
-Notify reward was verified.
-
-#### public void onRewardCanceled(int spot_no)
-
-Notify reward was cancelled.
-
-#### public void onClose(int spot_no)
-
-Notify video was closed.
-
-### Server-Side Callback
-
-AdStir supports Server-Side Callback of incentive.
-
-#### Callback API URL
-
-##### Parameters
-
-(*) required
-
-| Placeholder 	| Value |
-|---|---|
-| ${TRANSACTION_ID} (*) 	| AdStir Reward Transaction Identifier |
-| ${USER_ID} (*) 	| Media User ID that set before initialization |
-| ${CURRENCY} 	| Incentive Currency |
-| ${AMOUNT} 	| Incentive Amount |
-| ${IFA} 	| Apple IDFA/Google Play Advertising ID |
-
-
-> e.g.) http(s)://aaa.com/bbb?ccc=${TRANSACTION_ID}&ddd=${USER_ID}&eee=${CURRENCY}&fff=${AMOUNT}
-
-```
-Return 200 OK, when API received callback successfully.
-```
-
-#### IMPORTANT
-
-- Callback requests might duplicate. So you have to process it uniquely by ${TRANSACTION_ID}.
-- ${IFA} might be empty. You have to identify user by ${USER_ID}.
-- Callback timeout is set to 60sec.
-
-## Support
-
-[AdStir Contact Form](http://ad-stir.com/contact/)
+Maybe adapter library or 3rd party SDK is missing.
+Please check `Add libraries` section.
