@@ -7,7 +7,7 @@ Android 2.3.3 or later.
 ## Setup
 
 ### Before integration
-Please see [[Initial-Setting|Initial-Setting(Android-Studio]] to setup `Google Play services` and download SDK.
+Please see [[Initial-Setting|Initial-Setting(Android-Studio)]] to setup `Google Play services` and download SDK.
 
 ### Add libraries
 Import all .aar, .jar files with following steps.
