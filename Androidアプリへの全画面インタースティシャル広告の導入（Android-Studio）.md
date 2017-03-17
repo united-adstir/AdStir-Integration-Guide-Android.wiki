@@ -106,15 +106,15 @@ public static final ** CREATOR;
 import com.ad_stir.interstitial.AdstirInterstitial;
 import com.ad_stir.interstitial.AdstirInterstitialListener;
 
-private AdstirInterstitial interstitial;
+private AdstirInterstitial adstirInterstitial;
 
 // 全画面インタースティシャルのリスナーです
 private AdstirInterstitialListener listener = new AdstirInterstitialListener() {
     @Override
     // 広告の読み込みが完了した際に再生を開始します。 
     public void onLoad(int spot_no) {
-        if(interstitial.canShow()){
-            interstitial.show();
+        if(adstirInterstitial.canShow()){
+            adstirInterstitial.show();
         }
     }
 
