@@ -38,6 +38,7 @@ armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> ap
 
 ### ProGuardの設定
 ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
+CARewardの使用には導入するアプリのパッケージ名等の設定が必要となりますので、必ず設定してください。
 
 ```
 # adstir
