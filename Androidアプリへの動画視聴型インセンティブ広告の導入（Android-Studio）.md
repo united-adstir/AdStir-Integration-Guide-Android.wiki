@@ -16,6 +16,20 @@ Compile SDK Version は API18以上に設定してください。
 ![Compile SDK Version は API18以上に設定してください。](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/compile_sdk_version.png)
 
 ### ライブラリ追加
+
+app/build.gradle の dependencies に以下の行を追加します。
+```gradle
+dependencies {
+  ...
+　　　　// ads-lite, またはadsを使用します。
+  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+　　　　// gcm および support-annotationsはAdColony使用時に必要となります。
+  compile 'com.google.android.gms:play-services-gcm:10.0.1'
+  compile 'com.android.support:support-annotations:24.0.0'
+  compile 'com.android.support:appcompat-v7:24.0.0'
+}
+```
+
 SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
 
 armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
