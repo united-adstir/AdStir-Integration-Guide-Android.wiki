@@ -18,9 +18,9 @@ Compile SDK Version は API18以上に設定してください。
 ### ライブラリ追加
 SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
 
-armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
+armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
 
-![armeabiフォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
+![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
 
 ### ProGuardの設定
 ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
@@ -30,14 +30,16 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -dontwarn com.ad_stir.**
 -keep class com.ad_stir.** { *; }
 -keep interface com.ad_stir.** { *; }
+-keepattributes EnclosingMethod
 
 # google
 -keep class com.google.android.gms.ads.** { *; }
 -keep class android.support.customtabs.** { *; }
 
 # adcolony
--dontwarn com.jirbo.adcolony.**
--keep class com.jirbo.adcolony.**{ *; }
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
 
 # applovin
 -dontwarn com.applovin.**
@@ -66,10 +68,6 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keepattributes Signature
 -keep class dagger.*
 
-# smaad
--keep class jp.gmotech.smaad.video.ad.** { *; }
--keepattributes EnclosingMethod
-
 # tapjoy
 -keep class com.tapjoy.** { *; }
 -keepattributes JavascriptInterface
@@ -88,6 +86,21 @@ public static final ** CREATOR;
 }
 -keep class com.google.android.gms.ads.identifier.** { *; }
 -dontwarn com.tapjoy.internal.**
+
+# careward
+-keepattributes Exceptions,InnerClasses, *Annotation*, Signature, JavascriptInterface, EnclosingMethod
+
+-keep class jp.co.mediasdk.** { *; }
+-dontwarn jp.co.mediasdk.**
+
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.android.gms.**
+
+##### 導入するアプリのパッケージ名を設定してください。
+-keeppackagenames com.united.adstirsample
+-keepdirectories com/united/adstirsample
+-keep class com.united.adstirsample.R
+
 ```
 
 ### 広告の設定
@@ -149,7 +162,6 @@ protected void onCreate(Bundle savedInstanceState) {
 protected void onResume() {
 	if(adstirVideoReward != null) {
 		adstirVideoReward.resume();
-		adstirVideoReward.load();
 	}
 	if(isRewarded) {
 		isRewarded = false;
