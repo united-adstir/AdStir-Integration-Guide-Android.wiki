@@ -9,10 +9,7 @@ Android 2.3.3 以降
 - 300x250
 
 ## 初期設定
-Google Play Servicesの設定、およびSDKの取得については初期設定をご覧ください。
-
-* [初期設定(Android Studio)](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))
-* [初期設定(Eclipse)](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Eclipse))
+Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご覧ください。
 
 ### Amazonモバイル広告を利用される場合
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します。
