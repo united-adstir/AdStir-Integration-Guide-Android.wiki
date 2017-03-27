@@ -26,7 +26,6 @@ dependencies {
 　　　　// gcm および support-annotationsはAdColony使用時に必要となります。
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
   compile 'com.android.support:support-annotations:24.0.0'
-  compile 'com.android.support:appcompat-v7:24.0.0'
 }
 ```
 
