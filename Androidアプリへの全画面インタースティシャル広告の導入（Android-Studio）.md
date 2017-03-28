@@ -35,95 +35,11 @@ armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> ap
 
 ![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
 
+### AndroidManifest.xmlの設定
+AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装をお願いいたします。
+
 ### ProGuardの設定
-ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
-CARewardの使用には導入するアプリのパッケージ名等の設定が必要となりますので、必ず設定してください。
-
-```
-# adstir
--dontwarn com.ad_stir.**
--keep class com.ad_stir.** { *; }
--keep interface com.ad_stir.** { *; }
--keepattributes EnclosingMethod
-
-# google
--keep class com.google.android.gms.ads.** { *; }
--keep class android.support.customtabs.** { *; }
-
-# adcolony
--keepclassmembers class * {
-    @android.webkit.JavascriptInterface <methods>;
-}
-
-# applovin
--dontwarn com.applovin.**
--keep class com.applovin.**.*
-
-# unity-ads
--keepattributes SourceFile,LineNumberTable
--keepattributes JavascriptInterface
--keep class android.webkit.JavascriptInterface {
-   *;
-}
--keep class com.unity3d.ads.** {
-   *;
-}
-
-# maio
--dontwarn jp.maio.**
--keep class jp.maio.** { *; }
--keep interface jp.maio.** { *; }
-
-# vungle
--dontwarn com.vungle.**
--keep class com.vungle.** { *; }
--keep class javax.inject.*
--keepattributes *Annotation*
--keepattributes Signature
--keep class dagger.*
-
-# tapjoy
--keep class com.tapjoy.** { *; }
--keepattributes JavascriptInterface
--keep class * extends java.util.ListResourceBundle {
-protected Object[][] getContents();
-}
--keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
-public static final *** NULL;
-}
--keepnames @com.google.android.gms.common.annotation.KeepName class *
--keepclassmembernames class * {
-@com.google.android.gms.common.annotation.KeepName *;
-}
--keepnames class * implements android.os.Parcelable {
-public static final ** CREATOR;
-}
--keep class com.google.android.gms.ads.identifier.** { *; }
--dontwarn com.tapjoy.internal.**
-
-# careward
--keepattributes Exceptions,InnerClasses, *Annotation*, Signature, JavascriptInterface, EnclosingMethod
-
--keep class jp.co.mediasdk.** { *; }
--dontwarn jp.co.mediasdk.**
-
--keep class com.google.android.gms.** { *; }
--dontwarn com.google.android.gms.**
-
-##### 導入するアプリのパッケージ名を設定してください。
--keeppackagenames com.united.adstirsample
--keepdirectories com/united/adstirsample
--keep class com.united.adstirsample.R
-
-# nend
--keep class net.nend.android.** { *; }
--dontwarn net.nend.android.**
-
-# imobile
--keep class jp.co.imobile.** {*;}
--dontwarn jp.co.imobile.**
-
-```
+ProGuardを使用しているアプリには[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A)の追加をお願いいたします。
 
 ### 広告の設定
 
