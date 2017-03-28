@@ -134,15 +134,17 @@ AdStirでは、インセンティブ付与の通知を、任意のコールバ�
 
 ## 対応提携ネットワーク
 
-ネットワーク|Android version
----|---
-AdColony|4.1〜
-AppLovin|4.2〜
-UnityAds|4.1〜
-Maio|4.1〜
-Vungle|4.1〜
-TapJoy|4.3〜
-CAReward|4.1〜
+ネットワーク|Android version|容量(KB)
+---|---|---
+AdColony|4.1〜|3,133
+AppLovin|4.2〜|94
+UnityAds|4.1〜|68
+Maio|4.1〜|31
+Vungle|4.1〜|391
+TapJoy|4.3〜|284
+CAReward|4.1〜|149
+
+容量は、AdStirSDK組み込み後にビルドしたAPKファイルと、それにネットワークSDKを個別に組み込んでビルドしたAPKファイルの差です。（ProGuardを使用しています。）
 
 ## よくある質問
 
