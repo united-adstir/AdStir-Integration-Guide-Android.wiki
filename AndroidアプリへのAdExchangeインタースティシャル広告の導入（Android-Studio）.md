@@ -96,6 +96,18 @@ https://developers.google.com/android/reference/com/google/android/gms/ads/doubl
 各コールバックの詳細はGoogleの公式ドキュメントでご確認いただけます。
 https://developers.google.com/android/reference/com/google/android/gms/ads/AdListener
 
+## 対応提携ネットワーク
+
+ネットワーク|Android version|容量(KB)
+---|---|---
+AppLovin|4.2〜|94
+Maio|4.1〜|31
+Vungle|4.1〜|391
+TapJoy|4.3〜|284
+imobile|4.1〜|38
+
+容量は、AdStirSDK組み込み後にビルドしたAPKファイルと、それにネットワークSDKを個別に組み込んでビルドしたAPKファイルの差です。（ProGuardを使用しています。）
+
 ## よくある質問
 
 ### java.lang.ClassNotFoundExceptionが発生します
