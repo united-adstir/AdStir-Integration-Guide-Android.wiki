@@ -1,7 +1,3 @@
-> このページは旧バージョンのAdStirSDKについてご説明したものです。<br>
-> 最新版は以下からご覧ください。<br>
-> [AndroidアプリへのAdExchangeインタースティシャル広告の導入](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/Android%E3%82%A2%E3%83%97%E3%83%AA%E3%81%B8%E3%81%AEAdExchange%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%86%E3%82%A3%E3%82%B7%E3%83%A3%E3%83%AB%E5%BA%83%E5%91%8A%E3%81%AE%E5%B0%8E%E5%85%A5%EF%BC%88Android-Studio%EF%BC%89)
-
 ## SDKの更新
 **SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
 バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
