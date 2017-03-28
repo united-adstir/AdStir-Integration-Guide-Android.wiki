@@ -1,5 +1,5 @@
-> このページは旧バージョンのAdStirSDKについてご説明したものです。
-> 最新版は以下からご覧ください。
+> このページは旧バージョンのAdStirSDKについてご説明したものです。<br>
+> 最新版は以下からご覧ください。<br>
 > [Androidアプリへの動画視聴型インセンティブ広告の導入](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/Android%E3%82%A2%E3%83%97%E3%83%AA%E3%81%B8%E3%81%AE%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%96%E5%BA%83%E5%91%8A%E3%81%AE%E5%B0%8E%E5%85%A5%EF%BC%88Android-Studio%EF%BC%89)
 
 ## SDKの更新
