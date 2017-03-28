@@ -132,6 +132,18 @@ AdStirでは、インセンティブ付与の通知を、任意のコールバ�
 
 [動画インセンティブ付与をコールバックURLに通知する](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%96%E4%BB%98%E4%B8%8E%E3%82%92%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AFURL%E3%81%B8%E9%80%9A%E7%9F%A5%E3%81%99%E3%82%8B)
 
+## 対応提携ネットワーク
+
+ネットワーク|Android version
+---|---
+AdColony|4.1〜
+AppLovin|4.2〜
+UnityAds|4.1〜
+Maio|4.1〜
+Vungle|4.1〜
+TapJoy|4.3〜
+CAReward|4.1〜
+
 ## よくある質問
 
 ### レポートに表示回数が反映されません
