@@ -11,7 +11,7 @@ AndroidManifest.xmlへ以下の設定を追加します。
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-また、<application>タグ内部に以下のActivityを定義します。
+また、&lt;application>タグ内部に以下のActivityを定義します。
 ```xml
 <activity android:name="com.ad_stir.interstitial.AdstirInterstitialHtmlActivity"
     android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
