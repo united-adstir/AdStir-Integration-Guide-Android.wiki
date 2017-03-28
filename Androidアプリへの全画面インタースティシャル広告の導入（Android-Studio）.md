@@ -107,13 +107,25 @@ protected void onDestroy() {
 	if(adstirInterstitial != null) adstirInterstitial.destroy();
 	super.onDestroy();
 }
-
-
-
 ```
 
 ## ライブラリ詳細
 [[APIリファレンス|AdStirAds-API-Reference#全画面インタースティシャル広告]]をご覧ください。
+
+## 対応提携ネットワーク
+
+ネットワーク|Android version|容量(KB)
+---|---|---
+AdColony|4.1〜|3,133
+AppLovin|4.2〜|94
+UnityAds|4.1〜|68
+Maio|4.1〜|31
+Vungle|4.1〜|391
+TapJoy|4.3〜|284
+CAReward|4.1〜|149
+imobile|4.1〜|38
+
+容量は、AdStirSDK組み込み後にビルドしたAPKファイルと、それにネットワークSDKを個別に組み込んでビルドしたAPKファイルの差です。（ProGuardを使用しています。）
 
 ## よくある質問	
 
