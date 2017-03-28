@@ -29,7 +29,13 @@ dependencies {
 }
 ```
 
-SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
+SDKの中にある .aarファイル .jarファイルをそれぞれ File -> New -> New Module -> Import JAR / AAR Package よりインポートしてください。
+
+![](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/import_package.png)
+
+File -> Project Structure -> app -> Dependenciesにそれらのモジュールを追加してください。
+
+![](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/dependencies.png)
 
 armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
 
