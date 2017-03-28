@@ -35,6 +35,9 @@ armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> ap
 
 ![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
 
+### AndroidManifest.xmlの設定
+AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装をお願いいたします。
+
 ### ProGuardの設定
 ProGuardを使用しているアプリには以下の設定の追加をお願いいたします。
 CARewardの使用には導入するアプリのパッケージ名等の設定が必要となりますので、必ず設定してください。
