@@ -12,8 +12,8 @@ Android 2.3.3 以降
 Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご覧ください。
 
 ### Amazonモバイル広告を利用される場合
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-5.7.1.1.jar`,`androidwebviewmediation-webview-amazon.aar`を追加します。
-1. File -> Project Structure -> app -> Dependencies より`amazon-ads-5.7.1.1`,`androidwebviewmediation-webview-amazon`を追加します。
+1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-[version].jar`,`androidwebviewmediation-webview-amazon.aar`を追加します。
+1. File -> Project Structure -> app -> Dependencies より`amazon-ads-[version]`,`androidwebviewmediation-webview-amazon`を追加します。
 
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
 ```
