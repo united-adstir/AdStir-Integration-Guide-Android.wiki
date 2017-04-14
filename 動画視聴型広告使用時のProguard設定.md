@@ -64,6 +64,19 @@ public static final ** CREATOR;
 -keep class com.google.android.gms.ads.identifier.** { *; }
 -dontwarn com.tapjoy.internal.**
 
+##### インタースティシャル広告を使用する場合には以下の設定も必要です。
+# nend
+-keep class net.nend.android.** { *; }
+-dontwarn net.nend.android.**
+
+# imobile
+-keep class jp.co.imobile.** {*;}
+-dontwarn jp.co.imobile.**
+```
+
+CARewardを使用される際には以下の設定を忘れずにお願いいたします。
+
+```
 # careward
 -keepattributes Exceptions,InnerClasses, *Annotation*, Signature, JavascriptInterface, EnclosingMethod
 
@@ -77,13 +90,4 @@ public static final ** CREATOR;
 -keeppackagenames com.united.adstirsample
 -keepdirectories com/united/adstirsample
 -keep class com.united.adstirsample.R
-
-##### インタースティシャル広告を使用する場合には以下の設定も必要です。
-# nend
--keep class net.nend.android.** { *; }
--dontwarn net.nend.android.**
-
-# imobile
--keep class jp.co.imobile.** {*;}
--dontwarn jp.co.imobile.**
 ```
