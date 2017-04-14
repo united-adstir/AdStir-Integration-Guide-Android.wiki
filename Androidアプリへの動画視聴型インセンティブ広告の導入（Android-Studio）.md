@@ -157,7 +157,8 @@ CAReward|4.1〜|149
 ### ログに The adcolony API is not available while Adcolony is disabled. と表示される
 
 AdColonyのライブラリが不足している状態です。
-<a href="#%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E8%BF%BD%E5%8A%A0">こちら</a>の設定をご確認の上、soファイルをプロジェクトに配置してください。
+soファイルの配置が必要になります。
+<a href="#%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E8%BF%BD%E5%8A%A0">こちら</a>の設定をご確認の上、armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダをプロジェクトに配置してください。
 
 ### レポートに表示回数が反映されません
 
