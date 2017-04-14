@@ -74,7 +74,7 @@ public static final ** CREATOR;
 -dontwarn jp.co.imobile.**
 ```
 
-CARewardを使用される際には以下の設定を忘れずにお願いいたします。
+CARewardを使用される際には以下の設定を必ず追加してください。
 
 ```
 # careward
