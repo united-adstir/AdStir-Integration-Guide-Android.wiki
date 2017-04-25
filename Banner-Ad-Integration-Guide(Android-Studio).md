@@ -1,25 +1,32 @@
 ## Important: About SDK Update
+
 **When update the SDK, strongly recommended update all files in SDK package.**
 
 # Supported OS version
+
 Android 2.3.3 or later.
 
 ## Setup
 
 ### Before integration
+
 Please see [[Initial-Setting|Initial-Setting(Android-Studio)]] to setup `Google Play services` and download SDK.
 
 ### Add libraries
+
 Import all .aar, .jar files with following steps.
+
 1. Select menu `File` -> `New` -> `New Module` -> `Import JAR / AAR Package`
 1. Select library from package.
 1. Open `Project Structure` (`File` -> `Project Structure`)
 1. Select `app` tab, and add dependency for library that imported.
 
 ## Integration
+
 You can chose 2-way to integrate.
 
 ### Integration with XML
+
 ```xml
 <com.ad_stir.webview.AdstirMraidView
   media="Media ID"
@@ -29,9 +36,11 @@ You can chose 2-way to integrate.
   android:layout_width="wrap_content"
   android:layout_height="wrap_content" />
 ```
+
 * Please set adsize same as you registered.
 
 ### Integration with coding
+
 ```java
 com.ad_stir.webview.AdstirMraidView view = new com.ad_stir.webview.AdstirMraidView(
     activity,
@@ -41,7 +50,9 @@ com.ad_stir.webview.AdstirMraidView view = new com.ad_stir.webview.AdstirMraidVi
     Ad refresh interval[integer]);
 layout.addView(view);
 ```
+
 * Please set 4th argument same as you registered.。
 
 ## Class Reference
+
 See also [[API Reference|AdStirAds-API-Reference#バナー広告]].
