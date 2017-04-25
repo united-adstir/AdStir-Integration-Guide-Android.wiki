@@ -4,7 +4,7 @@
 
 # Supported OS version
 
-Android 2.3.3 or later.
+Android 4.0 or later.
 
 ## Setup
 
