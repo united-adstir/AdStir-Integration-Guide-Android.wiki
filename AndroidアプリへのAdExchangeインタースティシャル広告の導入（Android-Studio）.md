@@ -28,7 +28,7 @@ dependencies {
   compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.8.2@aar'
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
-  compile 'com.android.support:support-annotations:24.0.0'
+  compile 'com.android.support:support-annotations:25.3.1'
 }
 ```
 
@@ -41,7 +41,7 @@ dependencies {
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
 　　　　// gcm および support-annotationsはAdColony使用時に必要となります。
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
-  compile 'com.android.support:support-annotations:24.0.0'
+  compile 'com.android.support:support-annotations:25.3.1'
 }
 ```
 
