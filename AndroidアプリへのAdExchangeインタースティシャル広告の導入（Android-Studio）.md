@@ -15,8 +15,24 @@ Compile SDK Version は API18以上に設定してください。
 
 ![Compile SDK Version は API18以上に設定してください。](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/compile_sdk_version.png)
 
-### ライブラリ追加
+### ライブラリ追加（おすすめの方法）
+app/build.gradle に以下の行を追加します。
+```gradle
+repositories {
+    maven { url 'http://cdnp.ad-stir.com/m2' }
+}
 
+dependencies {
+  ...
+  // adstirとバンドルSDKを使用します。
+  compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.8.2@aar'
+  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+  compile 'com.google.android.gms:play-services-gcm:10.0.1'
+  compile 'com.android.support:support-annotations:24.0.0'
+}
+```
+
+### ライブラリ追加（手動）
 app/build.gradle の dependencies に以下の行を追加します。
 ```gradle
 dependencies {
@@ -41,13 +57,13 @@ armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> ap
 
 ![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
 
-### AndroidManifest.xmlの設定
+#### AndroidManifest.xmlの設定
 AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装をお願いいたします。
 
-### ProGuardの設定
+#### ProGuardの設定
 ProGuardを使用しているアプリには[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A)の追加をお願いいたします。
 
-### 広告の設定
+## 広告の設定
 
 ```java
 // 下記のインポートが必要です
