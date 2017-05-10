@@ -2,7 +2,7 @@
 
 **When update the SDK, strongly recommended update all files in SDK package.**
 
-# Supported OS version
+## Supported OS version
 
 Android 4.0 or later.
 
@@ -20,6 +20,22 @@ Import all .aar, .jar files with following steps.
 1. Select library from package.
 1. Open `Project Structure` (`File` -> `Project Structure`)
 1. Select `app` tab, and add dependency for library that imported.
+
+### Add build dependencies
+
+1. Open the `build.gradle` file inside your application module directory.
+1. Add a new build rule under dependencies for the latest version of play-services. For example:
+
+```gradle
+apply plugin: 'com.android.application'
+    ...
+
+    dependencies {
+        compile 'com.google.android.gms:play-services:10.0.1'
+        compile 'com.google.android.gms:play-services-basement:10.0.1' // <- append
+        compile 'com.google.android.gms:play-services-location:10.0.1' // <- append
+    }
+```
 
 ### ProGuard rules
 
