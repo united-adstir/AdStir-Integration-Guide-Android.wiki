@@ -14,7 +14,7 @@ apply plugin: 'com.android.application'
     ...
 
     dependencies {
-        compile 'com.google.android.gms:play-services:10.0.1'
+        compile 'com.google.android.gms:play-services-ads:10.0.1'
     }
 ```
 
