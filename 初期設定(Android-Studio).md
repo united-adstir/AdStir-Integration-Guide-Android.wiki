@@ -21,7 +21,7 @@ apply plugin: 'com.android.application'
 ## SDKの準備
 
 1. 管理画面にログインして、対象の枠の「タグ/SDK」を選択してください。
-![Step 2-1](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_tutorial_01.png")
+![Step 2-1](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_tutorial_01.png)
 1. 「SDKダウンロード」より「Adstir SDK(Android/AAR形式)」をダウンロードしてください。
 1. 「SDKパラメータ」より「メディアID」および「枠No」を取得してください。
 ![Step 2-2](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_tutorial_02_aar.png)
