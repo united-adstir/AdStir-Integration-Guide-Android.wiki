@@ -66,6 +66,22 @@ AAR版を使う場合には自動的にマージされるため設定は必要�
 #### ProGuardの設定
 ProGuardを使用しているアプリには[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A)の追加をお願いいたします。
 
+### 対応提携ネットワークについて
+
+動画視聴型インセンティブ広告には、下記のネットワークが対応しています。
+
+ネットワーク|Android version|容量\*
+---|---|---
+AdColony|4.1〜|320KB
+AppLovin|4.1〜|170KB
+UnityAds|4.1〜|150KB
+Maio|4.1〜|110KB
+Vungle|4.1〜|450KB
+TapJoy|4.3〜|350KB
+CAReward|4.1〜|230KB
+
+\* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。 
+
 
 ## 広告の設定
 
