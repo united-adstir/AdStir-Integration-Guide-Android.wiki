@@ -84,65 +84,79 @@ Maio|4.1〜|110KB
 // 下記のインポートが必要です
 import com.ad_stir.interstitial.AdstirInterstitial;
 import com.ad_stir.interstitial.AdstirInterstitialListener;
-
-private AdstirInterstitial adstirInterstitial;
-
-// 全画面インタースティシャルのリスナーです
-private AdstirInterstitialListener listener = new AdstirInterstitialListener() {
+  ...
+public class MainActivity extends AppCompatActivity {
+  ...
+  private AdstirInterstitial adstirInterstitial;
+  ...
+  // 全画面インタースティシャルのリスナーです
+  private AdstirInterstitialListener listener = new AdstirInterstitialListener() {
     @Override
-    // 広告の読み込みが完了した際に再生を開始します。 
     public void onLoad(int spot_no) {
-        if(adstirInterstitial.canShow()){
-            adstirInterstitial.show();
-        }
+      // ロードが完了した時の処理を記述できます。
+      // この例では広告の読み込みが完了した際に再生を開始します。 
+      if(adstirInterstitial.canShow()){
+        adstirInterstitial.show();
+      }
     }
 
     @Override
-    public void onFailed(int spot_no) {}
+    public void onFailed(int spot_no) {
+      // スタートが失敗した時にやりたい処理を記述できます。
+    }
     @Override
-    public void onStart(int spot_no) {}
+    public void onStart(int spot_no) {
+      // 動画が再生された時にやりたい処理を記述できます。
+    }
     @Override
-    public void onStartFailed(int spot_no) {}
+    public void onStartFailed(int spot_no) {
+      // 動画の再生が失敗した時にやりたい処理を記述できます。
+    }
     @Override
-    public void onFinished(int spot_no) {}
+    public void onFinished(int spot_no) {
+      // 動画の再生が終了した時にやりたい処理を記述できます。
+    }
     @Override
-    public void onClose(int spot_no) {}
-};
+    public void onClose(int spot_no) {
+      // 動画が閉じられた時にやりたい処理を記述できます。
+    }
+  };
 
-@Override
-// 広告の読み込み
-protected void onCreate(Bundle savedInstanceState) {
-	super.onCreate(savedInstanceState);
-	setContentView(R.layout.xxxx);
+  @Override
+  // 広告の読み込み
+  protected void onCreate(Bundle savedInstanceState) {
+	  super.onCreate(savedInstanceState);
+	  setContentView(R.layout.xxxx);
 
-	// このアクティビティで使用するスポットIDについて、初期化処理を行います。
-	int[] spotIds = { 1, 2 };
-	AdstirInterstitial.init(this, "MEDIA-xxxxxx", spotIds);
-	// スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
-	adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 1);
-	// 上で定義したリスナーを登録します。
-	adstirInterstitial.setAdstirInterstitialListener(listener);
-	// 広告を読み込みます。
-	adstirInterstitial.load();	
-}
+	  // このアクティビティで使用するスポットIDについて、初期化処理を行います。
+	  int[] spotIds = { 1, 2 };
+	  AdstirInterstitial.init(this, "MEDIA-xxxxxx", spotIds);
+	  // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
+	  adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 1);
+	  // 上で定義したリスナーを登録します。
+	  adstirInterstitial.setAdstirInterstitialListener(listener);
+	  // 広告を読み込みます。
+	  adstirInterstitial.load();	
+  }
 
-// 広告の一時停止等
-@Override
-protected void onResume() {
-	if(adstirInterstitial != null) adstirInterstitial.resume();
-	super.onResume();
-}
+  // 広告の一時停止等
+  @Override
+  protected void onResume() {
+	  if(adstirInterstitial != null) adstirInterstitial.resume();
+	  super.onResume();
+  }
 
-@Override
-protected void onPause() {
-	if(adstirInterstitial != null) adstirInterstitial.pause();
-	super.onPause();
-}
+  @Override
+  protected void onPause() {
+	  if(adstirInterstitial != null) adstirInterstitial.pause();
+	  super.onPause();
+  }
 
-@Override
-protected void onDestroy() {
-	if(adstirInterstitial != null) adstirInterstitial.destroy();
-	super.onDestroy();
+  @Override
+  protected void onDestroy() {
+	  if(adstirInterstitial != null) adstirInterstitial.destroy();
+	  super.onDestroy();
+  }
 }
 ```
 
