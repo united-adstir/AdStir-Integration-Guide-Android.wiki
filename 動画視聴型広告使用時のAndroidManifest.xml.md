@@ -87,4 +87,15 @@ AndroidManifest.xmlへ以下の設定を追加します。
     android:configChanges="orientation|keyboardHidden|screenSize"
     android:hardwareAccelerated="true"
     ></activity>
+
+<activity android:name="com.mopub.mobileads.MoPubActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity android:name="com.mopub.mobileads.MraidActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity android:name="com.mopub.common.MoPubBrowser"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity android:name="com.mopub.mobileads.MraidVideoPlayerActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity android:name="com.mopub.mobileads.RewardedMraidActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
 ```
