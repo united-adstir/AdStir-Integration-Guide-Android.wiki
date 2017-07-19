@@ -42,15 +42,14 @@ app/build.gradle に以下の行を追加します。
 ```gradle
 repositories {
     maven { url 'http://cdnp.ad-stir.com/m2' }
+	jcenter()
 }
 
 dependencies {
   ...
-  // adstirとバンドルSDKを使用します。
+  // adstirとバンドルSDKを使用します。下記のパージョンは必要に応じて変更してください。
   compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.8.2@aar'
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
-  compile 'com.google.android.gms:play-services-gcm:10.0.1'
-  compile 'com.android.support:support-annotations:25.3.1'
 
   // MoPubを利用する場合は以下も追加してください。
   compile 'com.mopub.volley:mopub-volley:1.1.0'
