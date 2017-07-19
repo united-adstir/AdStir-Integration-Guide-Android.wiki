@@ -47,8 +47,8 @@ repositories {
 
 dependencies {
   ...
-  // adstirとバンドルSDKを使用します。下記のパージョンは必要に応じて変更してください。
-  compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.8.2@aar'
+  // adstirとバンドルSDKを使用します。下記のバージョンは必要に応じて変更してください。
+  compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.3@aar'
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
 
   // MoPubを利用する場合は以下も追加してください。
