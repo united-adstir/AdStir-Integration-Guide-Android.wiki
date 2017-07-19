@@ -11,12 +11,12 @@ Android4.1以上
 
 ネットワーク|Android version|容量(KB)\*
 ---|---|---
-AppLovin|4.2〜|397
-Maio|4.1〜|84
-Vungle|4.1〜|1109
-TapJoy|4.3〜|771
-imobile|4.1〜|38
-MoPub|4.1〜|847
+AppLovin|4.2〜|400
+Maio|4.1〜|80
+Vungle|4.1〜|1110
+TapJoy|4.3〜|770
+imobile|4.1〜|40
+MoPub|4.1〜|850
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。 
 
@@ -39,8 +39,8 @@ app/build.gradle に以下の行を追加します。
 
 ```gradle
 repositories {
-    maven { url 'http://cdnp.ad-stir.com/m2' }
-    jcenter()
+  maven { url 'http://cdnp.ad-stir.com/m2' }
+  jcenter()
 }
 
 dependencies {
@@ -48,7 +48,6 @@ dependencies {
   // adstirとバンドルSDKを使用します。下記のパージョンは必要に応じて変更してください。
   compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.3@aar'
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
-
 
   // MoPubを利用する場合は以下も追加してください。
   compile 'com.mopub.volley:mopub-volley:1.1.0'

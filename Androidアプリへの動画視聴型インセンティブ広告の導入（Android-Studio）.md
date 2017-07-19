@@ -12,14 +12,14 @@ Android4.1以上
 
 ネットワーク|Android version|容量(KB)\*
 ---|---|---
-AdColony|4.1〜|698
-AppLovin|4.1〜|397
-UnityAds|4.1〜|125
-Maio|4.1〜|84
-Vungle|4.1〜|1109
-TapJoy|4.3〜|771
-CAReward|4.1〜|455
-MoPub|4.1〜|849
+AdColony|4.1〜|700
+AppLovin|4.1〜|400
+UnityAds|4.1〜|130
+Maio|4.1〜|80
+Vungle|4.1〜|1110
+TapJoy|4.3〜|770
+CAReward|4.1〜|460
+MoPub|4.1〜|850
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。 
 
@@ -41,8 +41,8 @@ Compile SDK Version は API18以上に設定してください。
 app/build.gradle に以下の行を追加します。
 ```gradle
 repositories {
-    maven { url 'http://cdnp.ad-stir.com/m2' }
-	jcenter()
+  maven { url 'http://cdnp.ad-stir.com/m2' }
+  jcenter()
 }
 
 dependencies {
