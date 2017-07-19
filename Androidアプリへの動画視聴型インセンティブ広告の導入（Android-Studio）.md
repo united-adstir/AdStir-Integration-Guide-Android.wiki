@@ -66,6 +66,10 @@ Proguardを使用されている場合には、[動画視聴型広告使用時�
 ## ライブラリ追加（手動）
 app/build.gradle の dependencies に以下の行を追加します。
 ```gradle
+repositories {
+  jcenter()
+}
+
 dependencies {
   ...
 　// ads-lite, またはadsを使用します。
