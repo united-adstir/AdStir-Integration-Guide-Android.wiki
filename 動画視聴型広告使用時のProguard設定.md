@@ -64,6 +64,10 @@ public static final ** CREATOR;
 -keep class com.google.android.gms.ads.identifier.** { *; }
 -dontwarn com.tapjoy.internal.**
 
+＃mopub
+-keep class com.mopub.** { *; }
+-dontwarn com.mopub.**
+
 ##### インタースティシャル広告を使用する場合には以下の設定も必要です。
 # nend
 -keep class net.nend.android.** { *; }
@@ -85,10 +89,6 @@ public static final ** CREATOR;
 
 -keep class com.google.android.gms.** { *; }
 -dontwarn com.google.android.gms.**
-
-＃mopub
--keep class com.mopub.** { *; }
--dontwarn com.mopub.**
 
 ##### 導入するアプリのパッケージ名を設定してください。
 -keeppackagenames com.united.adstirsample
