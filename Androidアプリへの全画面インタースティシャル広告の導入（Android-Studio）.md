@@ -64,13 +64,14 @@ Proguardを使用されている場合には、[動画視聴型広告使用時�
 ### ライブラリ追加（手動）
 app/build.gradle の dependencies に以下の行を追加します。
 ```gradle
+repositories {
+  jcenter()
+}
+
 dependencies {
   ...
 　// ads-lite, またはadsを使用します。
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
-　// gcm および support-annotationsはAdColony使用時に必要となります。
-  compile 'com.google.android.gms:play-services-gcm:10.0.1'
-  compile 'com.android.support:support-annotations:25.3.1'
 
   // MoPubを利用する場合は以下を追加してください。
   compile 'com.mopub.volley:mopub-volley:1.1.0'
