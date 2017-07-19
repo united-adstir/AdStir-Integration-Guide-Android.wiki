@@ -86,6 +86,10 @@ public static final ** CREATOR;
 -keep class com.google.android.gms.** { *; }
 -dontwarn com.google.android.gms.**
 
+＃mopub
+-keep class com.mopub.** { *; }
+-dontwarn com.mopub.**
+
 ##### 導入するアプリのパッケージ名を設定してください。
 -keeppackagenames com.united.adstirsample
 -keepdirectories com/united/adstirsample

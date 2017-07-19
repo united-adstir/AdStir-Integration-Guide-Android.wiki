@@ -1,22 +1,42 @@
-## SDKの更新
+# SDKの更新
 **SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
 バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
 
 ## 対応OS
 Android4.1以上
 
-## 利用準備
 
-### 初期設定
+# 対応提携ネットワークについて
+全画面インタースティシャル広告には、下記のネットワークが対応しています。
+
+ネットワーク|Android version|容量(KB)\*
+---|---|---
+AppLovin|4.2〜|397
+Maio|4.1〜|84
+Vungle|4.1〜|1109
+TapJoy|4.3〜|771
+imobile|4.1〜|38
+MoPub|4.1〜|847
+
+\* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。 
+
+# 利用準備
+
+## 初期設定
 Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご覧ください。
 
-### プロジェクトの設定
+## プロジェクトの設定
 Compile SDK Version は API18以上に設定してください。
 
 ![Compile SDK Version は API18以上に設定してください。](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/compile_sdk_version.png)
 
-### ライブラリ追加（おすすめの方法）
+***
+
+## ライブラリ追加（おすすめの方法）
+こちらを利用することで、対応提携ネットワークのSDKとメディエーションアダプタも自動でライブラリに追加されます。
+
 app/build.gradle に以下の行を追加します。
+
 ```gradle
 repositories {
     maven { url 'http://cdnp.ad-stir.com/m2' }
@@ -29,22 +49,34 @@ dependencies {
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
   compile 'com.android.support:support-annotations:25.3.1'
+
+  // MoPubを利用する場合は以下も追加してください。
+  compile 'com.mopub.volley:mopub-volley:1.1.0'
+  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
 
-#### Proguardの設定
+### Proguardの設定
 Proguardを使用されている場合には、[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A#careward%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%95%E3%82%8C%E3%82%8B%E9%9A%9B%E3%81%AB%E3%81%AF%E4%BB%A5%E4%B8%8B%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%92%E5%BF%85%E3%81%9A%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)よりCARewardの設定を必ず追記してください。
+
+***
 
 ### ライブラリ追加（手動）
 app/build.gradle の dependencies に以下の行を追加します。
 ```gradle
 dependencies {
   ...
-　　　　// ads-lite, またはadsを使用します。
+　// ads-lite, またはadsを使用します。
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
-　　　　// gcm および support-annotationsはAdColony使用時に必要となります。
+　// gcm および support-annotationsはAdColony使用時に必要となります。
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
   compile 'com.android.support:support-annotations:25.3.1'
+
+  // MoPubを利用する場合は以下を追加してください。
+  compile 'com.mopub.volley:mopub-volley:1.1.0'
+  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
 
@@ -60,119 +92,114 @@ armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> ap
 
 ![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
 
-#### AndroidManifest.xmlの設定
+### AndroidManifest.xmlの設定
 AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装をお願いいたします。
 
-#### ProGuardの設定
+### ProGuardの設定
 ProGuardを使用しているアプリには[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A)の追加をお願いいたします。
 
-### 対応提携ネットワークについて
-全画面インタースティシャル広告には、下記のネットワークが対応しています。
 
-ネットワーク|Android version|容量\*
----|---|---
-AppLovin|4.1〜|170KB
-Vungle|4.1〜|450KB
-i-mobile|4.1〜|110KB
-Maio|4.1〜|110KB
-
-\* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。 
-
-## 広告の設定
+# 広告の設定
 
 ```java
 // 下記のインポートが必要です
 import com.ad_stir.interstitial.AdstirInterstitial;
 import com.ad_stir.interstitial.AdstirInterstitialListener;
-
-private AdstirInterstitial adstirInterstitial;
-
-// 全画面インタースティシャルのリスナーです
-private AdstirInterstitialListener listener = new AdstirInterstitialListener() {
+  ...
+public class MainActivity extends AppCompatActivity {
+  ...
+  private AdstirInterstitial adstirInterstitial;
+  ...
+  // 全画面インタースティシャルのリスナーです
+  private AdstirInterstitialListener listener = new AdstirInterstitialListener() {
     @Override
-    // 広告の読み込みが完了した際に再生を開始します。 
     public void onLoad(int spot_no) {
-        if(adstirInterstitial.canShow()){
-            adstirInterstitial.show();
-        }
+      // ロードが完了した時の処理を記述できます。
+      // この例では広告の読み込みが完了した際に再生を開始します。 
+      if(adstirInterstitial.canShow()){
+        adstirInterstitial.show();
+      }
     }
 
     @Override
-    public void onFailed(int spot_no) {}
+    public void onFailed(int spot_no) {
+      // スタートが失敗した時にやりたい処理を記述できます。
+    }
     @Override
-    public void onStart(int spot_no) {}
+    public void onStart(int spot_no) {
+      // 動画が再生された時にやりたい処理を記述できます。
+    }
     @Override
-    public void onStartFailed(int spot_no) {}
+    public void onStartFailed(int spot_no) {
+      // 動画の再生が失敗した時にやりたい処理を記述できます。
+    }
     @Override
-    public void onFinished(int spot_no) {}
+    public void onFinished(int spot_no) {
+      // 動画の再生が終了した時にやりたい処理を記述できます。
+    }
     @Override
-    public void onClose(int spot_no) {}
-};
+    public void onClose(int spot_no) {
+      // 動画が閉じられた時にやりたい処理を記述できます。
+    }
+  };
 
-@Override
-// 広告の読み込み
-protected void onCreate(Bundle savedInstanceState) {
-	super.onCreate(savedInstanceState);
-	setContentView(R.layout.xxxx);
+  @Override
+  // 広告の読み込み
+  protected void onCreate(Bundle savedInstanceState) {
+	  super.onCreate(savedInstanceState);
+	  setContentView(R.layout.xxxx);
 
-	// このアクティビティで使用するスポットIDについて、初期化処理を行います。
-	int[] spotIds = { 1, 2 };
-	AdstirInterstitial.init(this, "MEDIA-xxxxxx", spotIds);
-	// スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
-	adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 1);
-	// 上で定義したリスナーを登録します。
-	adstirInterstitial.setAdstirInterstitialListener(listener);
-	// 広告を読み込みます。
-	adstirInterstitial.load();	
-}
+	  // このアクティビティで使用するスポットIDについて、初期化処理を行います。
+	  int[] spotIds = { 1, 2 };
+	  AdstirInterstitial.init(this, "MEDIA-xxxxxx", spotIds);
+	  // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
+	  adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 1);
+	  // 上で定義したリスナーを登録します。
+	  adstirInterstitial.setAdstirInterstitialListener(listener);
+	  // 広告を読み込みます。
+	  adstirInterstitial.load();	
+  }
 
-// 広告の一時停止等
-@Override
-protected void onResume() {
-	if(adstirInterstitial != null) adstirInterstitial.resume();
-	super.onResume();
-}
+  // 広告の一時停止等
+  @Override
+  protected void onResume() {
+	  if(adstirInterstitial != null) adstirInterstitial.resume();
+	  super.onResume();
+  }
 
-@Override
-protected void onPause() {
-	if(adstirInterstitial != null) adstirInterstitial.pause();
-	super.onPause();
-}
+  @Override
+  protected void onPause() {
+	  if(adstirInterstitial != null) adstirInterstitial.pause();
+	  super.onPause();
+  }
 
-@Override
-protected void onDestroy() {
-	if(adstirInterstitial != null) adstirInterstitial.destroy();
-	super.onDestroy();
+  @Override
+  protected void onDestroy() {
+	  if(adstirInterstitial != null) adstirInterstitial.destroy();
+	  super.onDestroy();
+  }
 }
 ```
 
 ## ライブラリ詳細
 [[APIリファレンス|AdStirAds-API-Reference#全画面インタースティシャル広告]]をご覧ください。
 
-## 対応提携ネットワーク
 
-ネットワーク|Android version|容量(KB)
----|---|---
-AppLovin|4.2〜|94
-Maio|4.1〜|31
-Vungle|4.1〜|391
-TapJoy|4.3〜|284
-imobile|4.1〜|38
 
 容量は、AdStirSDK組み込み後にビルドしたAPKファイルと、それにネットワークSDKを個別に組み込んでビルドしたAPKファイルの差です。（ProGuardを使用しています。）
 
-## よくある質問	
+# よくある質問	
 
-### レポートに表示回数が反映されません
+## レポートに表示回数が反映されません
 
 開発版とリリース版のパッケージ名が異なる場合、一部の提携ネットワークで実績の取得が行われないことがございます。
 その際は、リリース版と同じパッケージ名に変更いただいた上でテストいただくか、開発版とリリース版のパッケージ名が異なる旨を添えていただき、レポート数値について営業担当にお問い合わせください。
 
-### java.lang.ClassNotFoundExceptionが発生します
+## java.lang.ClassNotFoundExceptionが発生します
 
 アダプタが正しく配置されていない場合、java.lang.ClassNotFoundExceptionが発生することがございます。上記のマニュアルをご覧いただき、アダプタ及びSDKが正常に配置されていることをご確認くださいますようお願いいたします。
 
-### Unable to find AppLovin SDK key. というエラーが出る
+## Unable to find AppLovin SDK key. というエラーが出る
 
 こちらのエラーは無視していただいて問題ありません。
 

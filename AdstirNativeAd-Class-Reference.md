@@ -44,7 +44,8 @@ public void setSponsoredText(String sponsoredText)
 ***  
 
 ## setTitleLength
-タイトルの設定をします。タイトルを要求するときは設定してください。  
+タイトルの設定をします。タイトルを要求するときは設定してください。 
+* 現在は設定する必要はありません。 
 ```java
 public void setTitleLength(Integer titleLength)
 ```
@@ -57,6 +58,7 @@ public void setTitleLength(Integer titleLength)
 ## setDescriptionLength
 説明文の設定をします。
 説明文を要求するときは設定してください。  
+* 現在は設定する必要はありません。
 ```java
 public void setDescriptionLength(Integer descriptionLength)
 ```
@@ -80,6 +82,7 @@ public void setCtaLength(Integer ctaLength)
 
 ## setImage
 バナー画像の設定をします。バナー画像を要求するときはtrueを設定してください。  
+* 現在は設定する必要はありません。
 ```java
 public void setImage(boolean image)
 ```
