@@ -20,15 +20,21 @@ app/build.gradle に以下の行を追加します。
 ```gradle
 repositories {
     maven { url 'http://cdnp.ad-stir.com/m2' }
+    jcenter()
 }
 
 dependencies {
   ...
   // adstirとバンドルSDKを使用します。
-  compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.8.2@aar'
+  compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.4@aar'
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
   compile 'com.android.support:support-annotations:25.3.1'
+
+    // MoPubを利用する場合は以下も追加してください。
+  compile 'com.mopub.volley:mopub-volley:1.1.0'
+  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
 
@@ -45,6 +51,11 @@ dependencies {
 　　　　// gcm および support-annotationsはAdColony使用時に必要となります。
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
   compile 'com.android.support:support-annotations:25.3.1'
+
+    // MoPubを利用する場合は以下を追加してください。
+  compile 'com.mopub.volley:mopub-volley:1.1.0'
+  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
 
