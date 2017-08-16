@@ -64,7 +64,7 @@ public static final ** CREATOR;
 -keep class com.google.android.gms.ads.identifier.** { *; }
 -dontwarn com.tapjoy.internal.**
 
-＃mopub
+# mopub
 -keep class com.mopub.** { *; }
 -dontwarn com.mopub.**
 
