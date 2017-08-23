@@ -21,6 +21,38 @@ Import all .aar, .jar files with following steps.
 1. Open `Project Structure` (`File` -> `Project Structure`)
 1. Select `app` tab, and add dependency for library that imported.
 
+### gradle settings
+Add the following line to app/build.gradle
+
+```gradle
+repositories {
+  ...
+  jcenter()
+}
+
+dependencies {
+  ...
+  compile 'com.mopub.volley:mopub-volley:1.1.0'
+  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+}
+```
+
+### ProGuard rules
+
+If you are using ProGuard, please add following rules to `proguard-rules.pro` (or any other configuration file).
+
+```proguard
+# adstir
+-dontwarn com.ad_stir.**
+-keep class com.ad_stir.** { *; }
+-keep interface com.ad_stir.** { *; }
+
+# MoPub
+-dontwarn com.mopub.**
+-keep class com.mopub.** {*;}
+```
+
 ## Integration
 
 You can chose 2-way to integrate.

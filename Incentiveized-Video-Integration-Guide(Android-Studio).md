@@ -26,6 +26,22 @@ And copy `armeabi` folder manually to `Project Root` -> `app` -> `src` -> `main`
 
 ![And copy `armeabi` folder manually to `Project Root` -> `app` -> `src` -> `main` -> `jniLibs`](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
 
+### gradle settings
+Add the following line to app/build.gradle
+
+```gradle
+repositories {
+  ...
+  jcenter()
+}
+
+dependencies {
+  ...
+  compile 'com.mopub.volley:mopub-volley:1.1.0'
+  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+}
+
 ### ProGuard rules
 If you are using ProGuard, please add following rules to `proguard-rules.pro` (or any other configuration file).
 
@@ -91,6 +107,10 @@ public static final ** CREATOR;
 }
 -keep class com.google.android.gms.ads.identifier.** { *; }
 -dontwarn com.tapjoy.internal.**
+
+# mopub
+-keep class com.mopub.** { *; }
+-dontwarn com.mopub.**
 
 # nend
 -keep class net.nend.android.** { *; }

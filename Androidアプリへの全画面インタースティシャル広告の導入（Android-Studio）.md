@@ -5,6 +5,11 @@
 <span style="color: red; ">バージョン2.9.4よりメディエーションアダプタのファイル構成を変更しているため、古いバージョンのSDKをご利用している場合はご注意ください。</span>
 
 
+### 配布パッケージ`AdstirAdsSdkAndroid-2.9.4-VideoAdSDKBundled-aar`をご利用の皆様へ
+当パッケージにおきまして、各アダプターのAndroidManifest.xmlに不備がございました。
+問題に対応しましたパッケージ`AdstirAdsSdkAndroid-2.9.5-VideoAdSDKBundled-aar`が管理画面から取得可能となっておりますので、大変お手数をお掛けいたしますが、差し替えを実施していただきますか、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装していただくよう、お願い申し上げます。
+
+
 ## 対応OS
 Android4.1以上
 
@@ -51,7 +56,7 @@ repositories {
 dependencies {
   ...
   // adstirとバンドルSDKを使用します。下記のパージョンは必要に応じて変更してください。
-  compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.3@aar'
+  compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.5@aar'
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
 
   // AdColonyを利用する場合は以下も追加してください。
