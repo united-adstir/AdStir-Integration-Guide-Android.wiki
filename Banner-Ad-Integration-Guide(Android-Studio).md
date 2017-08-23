@@ -21,8 +21,31 @@ Import all .aar, .jar files with following steps.
 1. Open `Project Structure` (`File` -> `Project Structure`)
 1. Select `app` tab, and add dependency for library that imported.
 
-### gradle settings
-Add the following line to app/build.gradle
+### ProGuard rules
+
+If you are using ProGuard, please add following rules to `proguard-rules.pro` (or any other configuration file).
+
+```proguard
+# adstir
+-dontwarn com.ad_stir.**
+-keep class com.ad_stir.** { *; }
+-keep interface com.ad_stir.** { *; }
+```
+
+### For MoPub Ads integration
+
+Before MoPub Ad integration, please contact your account manager or contact from [Contact Form](https://ad-stir.com/contact).
+
+#### Add SDK to project
+
+1. Select menu `File` -> `New` -> `New Module` -> `Import JAR / AAR Package`
+1. Select `mopub-sdk.aar`, `androidwebviewmediation-adapter-mopub.aar`.
+1. Open `Project Structure` (`File` -> `Project Structure`)
+1. Select `app` tab, and add dependency for library that imported.
+
+#### gradle settings(MoPub)
+
+Add following settings to `app/build.gradle`.
 
 ```gradle
 repositories {
@@ -38,17 +61,11 @@ dependencies {
 }
 ```
 
-### ProGuard rules
+#### ProGuard rules(MoPub)
 
 If you are using ProGuard, please add following rules to `proguard-rules.pro` (or any other configuration file).
 
 ```proguard
-# adstir
--dontwarn com.ad_stir.**
--keep class com.ad_stir.** { *; }
--keep interface com.ad_stir.** { *; }
-
-# MoPub
 -dontwarn com.mopub.**
 -keep class com.mopub.** {*;}
 ```
