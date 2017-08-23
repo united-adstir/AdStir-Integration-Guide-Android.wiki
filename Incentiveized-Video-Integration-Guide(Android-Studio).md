@@ -41,6 +41,7 @@ dependencies {
   compile 'com.android.support:recyclerview-v7:23.1.1'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
+```
 
 ### ProGuard rules
 If you are using ProGuard, please add following rules to `proguard-rules.pro` (or any other configuration file).
