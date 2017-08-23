@@ -146,6 +146,9 @@ repositories {
 
 dependencies {
   ...
+　// ads-lite, or using ads
+  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+
   compile 'com.mopub.volley:mopub-volley:1.1.0'
   compile 'com.android.support:recyclerview-v7:23.1.1'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
