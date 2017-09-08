@@ -18,6 +18,8 @@ apply plugin: 'com.android.application'
     }
 ```
 
+**MoPubをご利用の場合、'play-services-ads:11.2.x'では再生できない場合がありますので、別のバージョンをご利用ください。**
+
 ## SDKの準備
 
 1. 管理画面にログインして、対象の枠の「タグ/SDK」を選択してください。
