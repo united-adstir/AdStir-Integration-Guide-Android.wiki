@@ -18,6 +18,7 @@ Vungle|4.1〜|1,110
 TapJoy|4.3〜|770
 CAReward|4.1〜|460
 MoPub|4.1〜|850
+Nend|4.1〜|358
 
 ## Setup
 
@@ -163,6 +164,28 @@ If you are using ProGuard, please add following rules to `proguard-rules.pro` (o
 -dontwarn com.mopub.**
 -keep class com.mopub.** {*;}
 ```
+
+#### gradle settings(Nend)
+
+Add following settings to `app/build.gradle`.
+
+```gradle
+repositories {
+  ...
+  jcenter()
+}
+
+dependencies {
+  ...
+　// ads-lite, or using ads
+  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+
+  compile 'com.android.support:recyclerview-v7:25.3.1'
+  compile 'com.android.support:cardview-v7:25.3.1'
+  compile 'com.android.support:percent:25.3.1'
+}
+```
+
 
 ## Integration
 

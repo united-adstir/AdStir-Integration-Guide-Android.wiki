@@ -26,6 +26,7 @@ Vungle|4.1〜|1110
 TapJoy|4.3〜|770
 CAReward|4.1〜|460
 MoPub|4.1〜|850
+Nend|4.1〜|358
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。 
 
@@ -56,7 +57,9 @@ repositories {
 dependencies {
   ...
   // adstirとバンドルSDKを使用します。下記のバージョンは必要に応じて変更してください。
-  compile 'com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.5@aar'
+  compile ('com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.5r2@aar') {
+        transitive = true
+  }
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
 
   // AdColonyを利用する場合は以下も追加してください。
@@ -90,6 +93,11 @@ dependencies {
   compile 'com.mopub.volley:mopub-volley:1.1.0'
   compile 'com.android.support:recyclerview-v7:23.1.1'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+
+  // Nendをご利用する場合は以下を追加してください。
+  compile 'com.android.support:recyclerview-v7:25.3.1'
+  compile 'com.android.support:cardview-v7:25.3.1'
+  compile 'com.android.support:percent:25.3.1'
 }
 ```
 
