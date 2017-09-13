@@ -24,3 +24,25 @@ SDKに含まれる全てのファイルをプロジェクトに組み込んで�
 <!-- <application>〜</application>の中に記述します -->
 <activity android:name="com.amazon.device.ads.AdActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
 ```
+
+## MoPubがバンドルされたSDKをご利用の場合
+SDKに含まれる全てのファイルをプロジェクトに組み込んでいただいた上で、下記のAndroidManifestに対してパーミッションとActivityを追加する必要があります。 jar版をご利用の場合は、AndroidManifestへの追加をお願いいたします。
+
+```xml
+<!-- <manifest>〜</manifest>の中に記述します -->
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+```
+
+```xml
+<!-- <application>〜</application>の中に記述します -->
+<activity android:name="com.mopub.mobileads.MoPubActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity android:name="com.mopub.mobileads.MraidActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity android:name="com.mopub.common.MoPubBrowser"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity android:name="com.mopub.mobileads.MraidVideoPlayerActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity android:name="com.mopub.mobileads.RewardedMraidActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize" />
+```
