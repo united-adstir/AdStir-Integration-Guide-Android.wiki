@@ -11,6 +11,9 @@ Android 2.3.3 以降
 ## 初期設定
 Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご覧ください。
 
+また、AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[バナー広告のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E3%83%90%E3%83%8A%E3%83%BC%E5%BA%83%E5%91%8A%E3%81%AEAndroidManifest%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参考に実装をお願いいたします。
+
+
 ### Amazonモバイル広告を利用される場合
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-[version].jar`,`androidwebviewmediation-adapter-amazon.aar`を追加します。
 1. File -> Project Structure -> app -> Dependencies より`amazon-ads-[version]`,`androidwebviewmediation-adapter-amazon`を追加します。
@@ -43,6 +46,7 @@ dependencies {
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
+
 
 #### ProGuardの設定
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
@@ -152,5 +156,9 @@ mPublisherAdView.loadAd(adRequest);
 ```
 
 ## 更新履歴
-2017年8月9日   MoPubをご利用時の設定を追記しました。
-2016年10月18日 よくある質問を追加しました。
+
+### 2017年8月9日   
+ * MoPubをご利用時の設定を追記しました。
+
+### 2016年10月18日
+ * よくある質問を追加しました。
