@@ -69,9 +69,6 @@ public static final ** CREATOR;
 -dontwarn com.mopub.**
 
 ##### インタースティシャル広告を使用する場合には以下の設定も必要です。
-# nend
--keep class net.nend.android.** { *; }
--dontwarn net.nend.android.**
 
 # imobile
 -keep class jp.co.imobile.** {*;}
