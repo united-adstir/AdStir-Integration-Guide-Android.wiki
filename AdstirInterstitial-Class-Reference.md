@@ -6,6 +6,7 @@
 ***
 
 ## init
+(__deprecated__)
 広告の初期化を行います。[[コンストラクタ|AdstirInterstitial-Class-Reference#adstirinterstitial]]より前に呼び出してください。
 
 ```java

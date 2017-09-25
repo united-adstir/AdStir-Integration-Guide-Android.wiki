@@ -7,6 +7,7 @@
 ***
 
 ## init
+(__deprecated__)
 広告の初期化を行います。[[コンストラクタ|AdstirVideoReward-Class-Reference#adstirvideoreward]]より前に呼び出してください。
 
 ```java
@@ -26,6 +27,7 @@ public static void init(Activity activity, String mediaId, int[] spotNoArray)
 
 
 ## setMediaUserID
+(__deprecated__)
 インセンティブを付与するユーザーのIDを指定します。[[init|AdstirVideoReward-Class-Reference#init]]より先に呼び出してください。  
 サーバーサイドで成果通知を受け取る場合は指定が必須となります。  
 ユーザIDには、ユーザーを一意に識別できるID(半角英数記号)を指定してください。

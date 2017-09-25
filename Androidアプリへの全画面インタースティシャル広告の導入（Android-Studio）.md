@@ -2,8 +2,9 @@
 **SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
 バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
 
-<span style="color: red; ">バージョン2.9.4よりメディエーションアダプタのファイル構成を変更しているため、古いバージョンのSDKをご利用している場合はご注意ください。</span>
+こちらの[[変更履歴|変更履歴]]をご覧になってから導入を開始してください。
 
+__SDK 2.10.0より、初期化を行うクラスが変更されています。[[APIリファレンス|AdstirVideoAds-Class-Reference]]、[[広告の設置|フルスクリーン広告の導入#広告の設置]]をご確認していただき、実装の修正をお願いいたします。__
 
 ### 配布パッケージ`AdstirAdsSdkAndroid-2.9.4-VideoAdSDKBundled-aar`をご利用の皆様へ
 当パッケージにおきまして、各アダプターのAndroidManifest.xmlに不備がございました。
@@ -55,10 +56,35 @@ repositories {
 
 dependencies {
   ...
-  // adstirとバンドルSDKを使用します。下記のパージョンは必要に応じて変更してください。
-  compile ('com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.5r2@aar') {
+  compile ('com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.10.0@aar') {
         transitive = true
   }
+
+  // AppLovin
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:2.10.0@aar') {
+    transitive = true
+  }
+  // imobile
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-imobile:2.10.0@aar') {
+    transitive = true
+  }
+  // Maio
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-maio:2.10.0@aar') {
+    transitive = true
+  }
+  // MoPub
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:2.10.0@aar') {
+    transitive = true
+  }
+  // TapJoy
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:2.10.0@aar') {
+    transitive = true
+  }
+  // Vungle
+  compile ('com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:2.10.0@aar') {
+    transitive = true
+  }
+
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
 
   // AdColonyを利用する場合は以下も追加してください。
@@ -166,7 +192,7 @@ public class MainActivity extends AppCompatActivity {
 
 	  // このアクティビティで使用するスポットIDについて、初期化処理を行います。
 	  int[] spotIds = { 1, 2 };
-	  AdstirInterstitial.init(this, "MEDIA-xxxxxx", spotIds);
+	  AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
 	  // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
 	  adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 1);
 	  // 上で定義したリスナーを登録します。
