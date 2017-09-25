@@ -28,9 +28,8 @@ repositories {
 dependencies {
   ...
   // adstirとバンドルSDKを使用します。SDKのバージョンは必要に応じて変更してください。
-  compile ('com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.5r2@aar') {
-        transitive = true
-  }
+  compile ('com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.5r2@aar') { transitive = true }
+  
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
   compile 'com.android.support:support-annotations:25.3.1'

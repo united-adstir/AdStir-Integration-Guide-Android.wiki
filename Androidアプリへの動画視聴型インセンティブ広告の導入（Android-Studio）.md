@@ -63,37 +63,21 @@ dependencies {
   }
 
   // Adcolony
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-adcolony:2.10.0@aar') {
-    transitive = true
-  }
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-adcolony:2.10.0@aar') { transitive = true }
   // AppLovin
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:2.10.0@aar') {
-    transitive = true
-  }
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:2.10.0@aar') { transitive = true }
   // CAReward
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-careward:2.10.0@aar') {
-    transitive = true
-  }
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-careward:2.10.0@aar') { transitive = true }
   // Maio
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-maio:2.10.0@aar') {
-    transitive = true
-  }
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-maio:2.10.0@aar') { transitive = true }
   // UnityAds
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-unityads:2.10.0@aar') {
-    transitive = true
-  }
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-unityads:2.10.0@aar') { transitive = true }
   // MoPub
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:2.10.0@aar') {
-    transitive = true
-  }
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:2.10.0@aar') { transitive = true }
   // TapJoy
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:2.10.0@aar') {
-    transitive = true
-  }
+  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:2.10.0@aar') { transitive = true }
   // Vungle
-  compile ('com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:2.10.0@aar') {
-    transitive = true
-  }
+  compile ('com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:2.10.0@aar') { transitive = true }
 
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
 
