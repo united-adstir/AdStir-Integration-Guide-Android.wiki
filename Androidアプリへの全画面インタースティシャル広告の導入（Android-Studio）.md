@@ -4,7 +4,7 @@
 
 こちらの[[変更履歴|変更履歴]]をご覧になってから導入を開始してください。
 
-__SDK 2.10.0より、初期化を行うクラスが変更されています。[[APIリファレンス|AdstirVideoAds-Class-Reference]]、[[広告の設置|フルスクリーン広告の導入#広告の設置]]をご確認していただき、実装の修正をお願いいたします。__
+__SDK 2.10.0より、初期化を行うクラスが変更されています。[[APIリファレンス|AdstirVideoAds-Class-Reference]]、[[広告の設置|Androidアプリへの全画面インタースティシャル広告の導入（Android-Studio）#広告の設定]]をご確認していただき、実装の修正をお願いいたします。__
 
 ### 配布パッケージ`AdstirAdsSdkAndroid-2.9.4-VideoAdSDKBundled-aar`をご利用の皆様へ
 当パッケージにおきまして、各アダプターのAndroidManifest.xmlに不備がございました。
@@ -46,40 +46,35 @@ Compile SDK Version は API18以上に設定してください。
 ## ライブラリ追加（おすすめの方法）
 こちらを利用することで、対応提携ネットワークのSDKとメディエーションアダプタも自動でライブラリに追加されます。
 
-app/build.gradle に以下の行を追加します。
+app/build.gradle に以下の行を追加します。__webviewsdkとmediationadapterのバージョンは同じバージョンを指定してください。__
 
 ```gradle
 repositories {
   maven { url 'http://cdnp.ad-stir.com/m2' }
   jcenter()
 }
+// 利用するadstirのSDKバージョンを設定します
+def adstir_version = "2.10.0"
 
 dependencies {
-  ...
-  compile ('com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.10.0@aar') {  transitive = true }
+    ...
 
-  // AppLovin
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:2.10.0@aar') { transitive = true }
-  // imobile
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-imobile:2.10.0@aar') { transitive = true }
-  // Maio
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-maio:2.10.0@aar') { transitive = true }
-  // MoPub
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:2.10.0@aar') { transitive = true }
-  // TapJoy
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:2.10.0@aar') { transitive = true }
-  // Vungle
-  compile ('com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:2.10.0@aar') { transitive = true }
+	  // adstir SDK
+    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}@aar") { transitive = true }
 
-  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
-
-  // AdColonyを利用する場合は以下も追加してください。
-  compile 'com.google.android.gms:play-services-gcm:10.0.1'
-
-  // MoPubを利用する場合は以下も追加してください。
-  compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
-  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+    // 以下、メディエーションアダプター
+	  // AppLovin
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}@aar") { transitive = true }
+	  // i-mobile
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-imobile:${adstir_version}@aar") { transitive = true }
+	  // Maio
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}@aar") { transitive = true }
+	  // MoPub
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}@aar") { transitive = true }
+	  // TapJoy
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:${adstir_version}@aar") { transitive = true }
+	  // Vungle
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}@aar") { transitive = true }
 }
 ```
 
@@ -88,7 +83,7 @@ Proguardを使用されている場合には、[動画視聴型広告使用時�
 
 ***
 
-### ライブラリ追加（手動）
+## ライブラリ追加（手動）
 app/build.gradle の dependencies に以下の行を追加します。
 ```gradle
 repositories {
@@ -102,7 +97,7 @@ dependencies {
 
   // MoPubを利用する場合は以下を追加してください。
   compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.android.support:recyclerview-v7:x.x.x'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
@@ -211,11 +206,9 @@ public class MainActivity extends AppCompatActivity {
 ## ライブラリ詳細
 [[APIリファレンス|AdStirAds-API-Reference#全画面インタースティシャル広告]]をご覧ください。
 
-
-
 容量は、AdStirSDK組み込み後にビルドしたAPKファイルと、それにネットワークSDKを個別に組み込んでビルドしたAPKファイルの差です。（ProGuardを使用しています。）
 
-# よくある質問	
+# よくある質問
 
 ## レポートに表示回数が反映されません
 

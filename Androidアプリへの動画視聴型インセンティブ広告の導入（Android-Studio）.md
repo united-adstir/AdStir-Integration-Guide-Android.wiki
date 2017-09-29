@@ -4,7 +4,7 @@
 
 こちらの[[変更履歴|変更履歴]]をご覧になってから導入を開始してください。
 
-__SDK 2.10.0より、初期化を行うクラスが変更されています。[[APIリファレンス|AdstirVideoAds-Class-Reference]]、[[広告の設置|フルスクリーン広告の導入#広告の設置]]をご確認していただき、実装の修正をお願いいたします。__
+__SDK 2.10.0より、初期化を行うクラスが変更されています。[[APIリファレンス|AdstirVideoAds-Class-Reference]]、[[広告の設置|Androidアプリへの動画視聴型インセンティブ広告の導入（Android-Studio）#広告の設定]]をご確認していただき、実装の修正をお願いいたします。__
 
 ### 配布パッケージ`AdstirAdsSdkAndroid-2.9.4-VideoAdSDKBundled-aar`をご利用の皆様へ
 当パッケージにおきまして、各アダプターのAndroidManifest.xmlに不備がございました。
@@ -43,51 +43,48 @@ Compile SDK Version は API18以上に設定してください。
 
 ![Compile SDK Version は API18以上に設定してください。](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/compile_sdk_version.png)
 
+
 ***
 
 ## ライブラリ追加（おすすめの方法）
 こちらを利用することで、[[対応提携ネットワーク|Androidアプリへの動画視聴型インセンティブ広告の導入（Android-Studio）#対応提携ネットワークについて]]のSDKとメディエーションアダプタも自動でライブラリに追加されます。
 
-app/build.gradle に以下の行を追加します。
+app/build.gradle に以下の行を追加します。__webviewsdkとmediationadapterのバージョンは同じバージョンを指定してください。__
+
 ```gradle
 repositories {
   maven { url 'http://cdnp.ad-stir.com/m2' }
   jcenter()
 }
 
+// 利用するadstirのSDKバージョンを設定します
+def adstir_version = "2.10.0"
+
 dependencies {
-  ...
-  // adstirとバンドルSDKを使用します。下記のバージョンは必要に応じて変更してください。
-  compile ('com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.10.0@aar') {
-        transitive = true
-  }
+    ...
 
-  // Adcolony
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-adcolony:2.10.0@aar') { transitive = true }
-  // AppLovin
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:2.10.0@aar') { transitive = true }
-  // CAReward
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-careward:2.10.0@aar') { transitive = true }
-  // Maio
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-maio:2.10.0@aar') { transitive = true }
-  // UnityAds
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-unityads:2.10.0@aar') { transitive = true }
-  // MoPub
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:2.10.0@aar') { transitive = true }
-  // TapJoy
-  compile('com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:2.10.0@aar') { transitive = true }
-  // Vungle
-  compile ('com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:2.10.0@aar') { transitive = true }
+	// adstir SDK
+    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}@aar") { transitive = true }
 
-  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
-
-  // AdColonyを利用する場合は以下も追加してください。
-  compile 'com.google.android.gms:play-services-gcm:10.0.1'
-
-  // MoPubを利用する場合は以下も追加してください。
-  compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
-  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+	// 以下、メディエーションアダプター
+	// AdColony
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-adcolony:${adstir_version}@aar") { transitive = true }
+	// AppLovin
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}@aar") { transitive = true }
+	// CAReward
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-careward:${adstir_version}@aar") { transitive = true }
+	// i-mobile
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-imobile:${adstir_version}@aar") { transitive = true }
+	// Maio
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}@aar") { transitive = true }
+	// UnityAds
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-unityads:${adstir_version}@aar") { transitive = true }
+	// MoPub
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}@aar") { transitive = true }
+	// TapJoy
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:${adstir_version}@aar") { transitive = true }
+	// Vungle
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}@aar") { transitive = true }
 }
 ```
 
@@ -106,11 +103,14 @@ repositories {
 dependencies {
   ...
 　// ads-lite, またはadsを使用します。
-  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+  compile 'com.google.android.gms:play-services-ads-lite:11.0.3'
+
+  // AdColonyを利用する場合は以下も追加してください。
+  compile 'com.google.android.gms:play-services-gcm:10.0.1'
 
   // MoPubを利用する場合は以下を追加してください。
   compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.android.support:recyclerview-v7:x.x.x' // プロジェクトで利用しているcom.android.supportのバージョンを合わせてください
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```

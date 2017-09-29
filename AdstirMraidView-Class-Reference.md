@@ -53,7 +53,7 @@ AdstirMraidView(Activity activity, String mediaId, int spotNo, AdSize size, long
 ***
 
 ## setListener
-リスナーを設定します。  
+リスナーを設定します。
 Listenerについては[[こちら|Listener-Class-Reference]]をご覧ください。
 ```java
 public void setListener(Listener listener)

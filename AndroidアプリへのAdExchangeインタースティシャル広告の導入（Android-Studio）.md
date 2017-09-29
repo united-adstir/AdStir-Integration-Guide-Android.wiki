@@ -1,4 +1,5 @@
-## SDKの更新
+# SDKの更新
+
 **SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
 バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
 
@@ -7,57 +8,86 @@
 ## 対応OS
 Android 4.1 以上
 
-## 利用準備
+# 対応提携ネットワークについて
+全画面インタースティシャル広告には、下記のネットワークが対応しています。
 
-### 初期設定
+ネットワーク|Android version|容量(KB)\*
+---|---|---
+AppLovin|4.2〜|400
+Maio|4.1〜|80
+Vungle|4.1〜|1110
+TapJoy|4.3〜|770
+imobile|4.1〜|40
+MoPub|4.1〜|850
+
+\* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。
+
+\* Android versionに記載されているバージョン未満の端末の場合、別のネットワークが選択されます。
+
+# 利用準備
+
+## 初期設定
 Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご覧ください。
 
-### プロジェクトの設定
+## プロジェクトの設定
 Compile SDK Version は API18以上に設定してください。
 
 ![Compile SDK Version は API18以上に設定してください。](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/compile_sdk_version.png)
 
-### ライブラリ追加（おすすめの方法）
-app/build.gradle に以下の行を追加します。
+## ライブラリ追加（おすすめの方法）
+
+app/build.gradle に以下の行を追加します。__webviewsdkとmediationadapterのバージョンは同じバージョンを指定してください。__
+
 ```gradle
 repositories {
-    maven { url 'http://cdnp.ad-stir.com/m2' }
-    jcenter()
+  maven { url 'http://cdnp.ad-stir.com/m2' }
+  jcenter()
 }
+// 利用するadstirのSDKバージョンを設定します
+def adstir_version = "2.10.0"
 
 dependencies {
-  ...
-  // adstirとバンドルSDKを使用します。SDKのバージョンは必要に応じて変更してください。
-  compile ('com.ad-stir:AdstirAdsSdkAndroid-VideoAdSDKBundled:2.9.5r2@aar') { transitive = true }
-  
-  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
-  compile 'com.google.android.gms:play-services-gcm:10.0.1'
-  compile 'com.android.support:support-annotations:25.3.1'
+    ...
 
-    // MoPubを利用する場合は以下も追加してください。
-  compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
-  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+	  // adstir SDK
+    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}@aar") { transitive = true }
+
+    // 以下、メディエーションアダプター
+	  // AppLovin
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}@aar") { transitive = true }
+	  // i-mobile
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-imobile:${adstir_version}@aar") { transitive = true }
+	  // Maio
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}@aar") { transitive = true }
+	  // MoPub
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}@aar") { transitive = true }
+	  // TapJoy
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:${adstir_version}@aar") { transitive = true }
+	  // Vungle
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}@aar") { transitive = true }
 }
 ```
 
-#### Proguardの設定
+### Proguardの設定
+
 Proguardを使用されている場合には、[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A#careward%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%95%E3%82%8C%E3%82%8B%E9%9A%9B%E3%81%AB%E3%81%AF%E4%BB%A5%E4%B8%8B%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%92%E5%BF%85%E3%81%9A%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)よりCARewardの設定を必ず追記してください。
 
-### ライブラリ追加（手動）
+## ライブラリ追加（手動）
+
 app/build.gradle の dependencies に以下の行を追加します。
+
 ```gradle
 dependencies {
   ...
 　　　　// ads-lite, またはadsを使用します。
-  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+  compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
 　　　　// gcm および support-annotationsはAdColony使用時に必要となります。
-  compile 'com.google.android.gms:play-services-gcm:10.0.1'
-  compile 'com.android.support:support-annotations:25.3.1'
+  compile 'com.google.android.gms:play-services-gcm:x.x.x'
+  compile 'com.android.support:support-annotations:x.x.x'
 
     // MoPubを利用する場合は以下を追加してください。
   compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.android.support:recyclerview-v7:x.x.x'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
@@ -74,13 +104,13 @@ armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> ap
 
 ![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
 
-#### AndroidManifest.xmlの設定
+### AndroidManifest.xmlの設定
 AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装をお願いいたします。
 
-#### ProGuardの設定
+### ProGuardの設定
 ProGuardを使用しているアプリには[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A)の追加をお願いいたします。
 
-## 広告の設定
+# 広告の設定
 
 ```java
 // 下記のインポートが必要です
@@ -123,6 +153,7 @@ protected void onCreate(Bundle savedInstanceState) {
     mPublisherInterstitialAd.loadAd(adRequest);
 }
 ```
+
 ## ライブラリ詳細
 
 ### public final class PublisherInterstitialAd
@@ -134,18 +165,6 @@ https://developers.google.com/android/reference/com/google/android/gms/ads/doubl
 ロード完了などのコールバックを設定するクラスです。
 各コールバックの詳細はGoogleの公式ドキュメントでご確認いただけます。
 https://developers.google.com/android/reference/com/google/android/gms/ads/AdListener
-
-## 対応提携ネットワーク
-
-ネットワーク|Android version|容量(KB)
----|---|---
-AppLovin|4.2〜|94
-Maio|4.1〜|31
-Vungle|4.1〜|391
-TapJoy|4.3〜|284
-imobile|4.1〜|38
-
-容量は、AdStirSDK組み込み後にビルドしたAPKファイルと、それにネットワークSDKを個別に組み込んでビルドしたAPKファイルの差です。（ProGuardを使用しています。）
 
 ## よくある質問
 

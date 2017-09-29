@@ -1,6 +1,7 @@
 動画視聴型インセンティブ広告と全画面インタースティシャル広告の初期化を行うクラスです。
 
 # Static Methods
+
 * [[init|AdstirVideoAds-Class-Reference#init]]
 * [[setMediaUserID|AdstirVideoAds-Class-Reference#setmediauserid]]
 
@@ -14,16 +15,15 @@ public static void init(Activity activity, String mediaId, int[] spotNoArray)
 ```
 
 ### Parameters
+
 * _activity_
-    * Activity
+  * Activity
 * _mediaId_
-    * メディアID
+  * メディアID
 * _spotNoArray_
-    * 動画視聴型インセンティブ広告と全画面インタースティシャル広告の枠Noの配列
+  * 動画視聴型インセンティブ広告と全画面インタースティシャル広告の枠Noの配列
 
-
-*** 
-
+***
 
 ## setMediaUserID
 インセンティブを付与するユーザーのIDを指定します。[[動画視聴型インセンティブ広告のinit|AdstirVideoReward-Class-Reference#init]]より先に呼び出してください。  
