@@ -10,10 +10,8 @@ __SDK 2.10.0より、初期化を行うクラスが変更されています。[[
 当パッケージにおきまして、各アダプターのAndroidManifest.xmlに不備がございました。
 問題に対応しましたパッケージ`AdstirAdsSdkAndroid-2.9.5-VideoAdSDKBundled-aar`が管理画面から取得可能となっておりますので、大変お手数をお掛けいたしますが、差し替えを実施していただきますか、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装していただくよう、お願い申し上げます。
 
-
 ## 対応OS
 Android4.1以上
-
 
 # 対応提携ネットワークについて
 全画面インタースティシャル広告には、下記のネットワークが対応しています。
@@ -34,9 +32,11 @@ MoPub|4.1〜|850
 # 利用準備
 
 ## 初期設定
+
 Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご覧ください。
 
 ## プロジェクトの設定
+
 Compile SDK Version は API18以上に設定してください。
 
 ![Compile SDK Version は API18以上に設定してください。](https://raw.githubusercontent.com/united-adstir/AdStir-Integration-Guide-Android/master/img/compile_sdk_version.png)
@@ -44,6 +44,7 @@ Compile SDK Version は API18以上に設定してください。
 ***
 
 ## ライブラリ追加（おすすめの方法）
+
 こちらを利用することで、対応提携ネットワークのSDKとメディエーションアダプタも自動でライブラリに追加されます。
 
 app/build.gradle に以下の行を追加します。__webviewsdkとmediationadapterのバージョンは同じバージョンを指定してください。__
@@ -84,7 +85,9 @@ Proguardを使用されている場合には、[動画視聴型広告使用時�
 ***
 
 ## ライブラリ追加（手動）
+
 app/build.gradle の dependencies に以下の行を追加します。
+
 ```gradle
 repositories {
   jcenter()

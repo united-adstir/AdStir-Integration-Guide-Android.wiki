@@ -17,7 +17,7 @@ apply plugin: 'com.android.application'
         jcenter()
     }
     dependencies {
-        compile 'com.google.android.gms:play-services-ads:10.0.1'
+        compile 'com.google.android.gms:play-services-ads:x.x.x'
 
         // MoPubを利用する場合は以下を追加してください。
         compile 'com.mopub.volley:mopub-volley:1.1.0'
