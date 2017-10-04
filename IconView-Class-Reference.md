@@ -10,19 +10,23 @@
 ***
 
 ## IconView
+
 コンストラクタです。管理画面から取得したメディアIDと枠Noを設定してください。
+
 ```java
 IconView(Context context,　String mediaId,　int spotNo, int slotNumber)
 ```
+
 ### Parameters
+
 * _context_
-    * コンテキスト
+  * コンテキスト
 * _mediaId_
-    * メディアID
+  * メディアID
 * _spotNo_
-    * 枠No
+  * 枠No
 * _slotNumber_
-    * アイコン数
+  * アイコン数
 
 *** 
 

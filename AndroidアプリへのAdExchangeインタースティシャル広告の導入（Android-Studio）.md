@@ -43,28 +43,14 @@ repositories {
   maven { url 'http://cdnp.ad-stir.com/m2' }
   jcenter()
 }
-// 利用するadstirのSDKバージョンを設定します
-def adstir_version = "2.10.0"
 
 dependencies {
     ...
 
-	  // adstir SDK
-    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}@aar") { transitive = true }
-
-    // 以下、メディエーションアダプター
-	  // AppLovin
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}@aar") { transitive = true }
-	  // i-mobile
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-imobile:${adstir_version}@aar") { transitive = true }
-	  // Maio
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}@aar") { transitive = true }
-	  // MoPub
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}@aar") { transitive = true }
-	  // TapJoy
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:${adstir_version}@aar") { transitive = true }
-	  // Vungle
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}@aar") { transitive = true }
+    // 利用するadstirのSDKバージョンを設定します
+    def adstir_version = "2.10.0"
+    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}")
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}")
 }
 ```
 
@@ -80,6 +66,7 @@ app/build.gradle の dependencies に以下の行を追加します。
 dependencies {
   ...
 　　　　// ads-lite, またはadsを使用します。
+       // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
   compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
 　　　　// gcm および support-annotationsはAdColony使用時に必要となります。
   compile 'com.google.android.gms:play-services-gcm:x.x.x'

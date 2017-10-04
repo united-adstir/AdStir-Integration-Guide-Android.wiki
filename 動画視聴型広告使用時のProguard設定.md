@@ -17,6 +17,7 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
+-ignorewarnings
 
 # applovin
 -dontwarn com.applovin.**
@@ -44,6 +45,24 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keepattributes *Annotation*
 -keepattributes Signature
 -keep class dagger.*
+# GreenRobot
+-dontwarn de.greenrobot.event.util.**
+# RxJava
+-dontwarn rx.internal.util.unsafe.**
+-keepclassmembers class rx.internal.util.unsafe.*ArrayQueue*Field* {
+   long producerIndex;
+   long consumerIndex;
+}
+-keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueProducerNodeRef {
+   rx.internal.util.atomic.LinkedQueueNode producerNode;
+}
+-keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueConsumerNodeRef {
+   rx.internal.util.atomic.LinkedQueueNode consumerNode;
+}
+-keep class rx.schedulers.Schedulers { public static <methods>; }
+-keep class rx.schedulers.ImmediateScheduler { public <methods>; }
+-keep class rx.schedulers.TestScheduler { public <methods>; }
+-keep class rx.schedulers.Schedulers { public static ** test(); }
 
 # tapjoy
 -keep class com.tapjoy.** { *; }

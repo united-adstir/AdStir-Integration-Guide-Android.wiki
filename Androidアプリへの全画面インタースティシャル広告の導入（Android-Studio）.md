@@ -54,28 +54,15 @@ repositories {
   maven { url 'http://cdnp.ad-stir.com/m2' }
   jcenter()
 }
-// 利用するadstirのSDKバージョンを設定します
-def adstir_version = "2.10.0"
 
 dependencies {
     ...
 
-	  // adstir SDK
-    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}@aar") { transitive = true }
+    // 利用するadstirのSDKバージョンを設定します
+    def adstir_version = "2.10.0"
 
-    // 以下、メディエーションアダプター
-	  // AppLovin
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}@aar") { transitive = true }
-	  // i-mobile
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-imobile:${adstir_version}@aar") { transitive = true }
-	  // Maio
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}@aar") { transitive = true }
-	  // MoPub
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}@aar") { transitive = true }
-	  // TapJoy
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:${adstir_version}@aar") { transitive = true }
-	  // Vungle
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}@aar") { transitive = true }
+    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}")
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}")
 }
 ```
 
@@ -95,7 +82,8 @@ repositories {
 
 dependencies {
   ...
-　// ads-lite, またはadsを使用します。
+  // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
+　// ads-lite, またはadsを使用します。10.0.1以上推奨です
   compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
 
   // MoPubを利用する場合は以下を追加してください。
@@ -174,7 +162,7 @@ public class MainActivity extends AppCompatActivity {
 	  super.onCreate(savedInstanceState);
 	  setContentView(R.layout.xxxx);
 
-	  // このアクティビティで使用するスポットIDについて、初期化処理を行います。
+	  // このアクティビティで使用する動画リワードと全画面インタースティシャルのスポットIDについて、初期化処理を行います。
 	  int[] spotIds = { 1, 2 };
 	  AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
 	  // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
@@ -182,7 +170,7 @@ public class MainActivity extends AppCompatActivity {
 	  // 上で定義したリスナーを登録します。
 	  adstirInterstitial.setAdstirInterstitialListener(listener);
 	  // 広告を読み込みます。
-	  adstirInterstitial.load();	
+	  adstirInterstitial.load();
   }
 
   // 広告の一時停止等

@@ -63,28 +63,8 @@ def adstir_version = "2.10.0"
 dependencies {
     ...
 
-	// adstir SDK
-    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}@aar") { transitive = true }
-
-	// 以下、メディエーションアダプター
-	// AdColony
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-adcolony:${adstir_version}@aar") { transitive = true }
-	// AppLovin
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}@aar") { transitive = true }
-	// CAReward
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-careward:${adstir_version}@aar") { transitive = true }
-	// i-mobile
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-imobile:${adstir_version}@aar") { transitive = true }
-	// Maio
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}@aar") { transitive = true }
-	// UnityAds
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-unityads:${adstir_version}@aar") { transitive = true }
-	// MoPub
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}@aar") { transitive = true }
-	// TapJoy
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:${adstir_version}@aar") { transitive = true }
-	// Vungle
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}@aar") { transitive = true }
+    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}")
+    compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}")
 }
 ```
 
@@ -102,7 +82,8 @@ repositories {
 
 dependencies {
   ...
-　// ads-lite, またはadsを使用します。
+  // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
+  // ads-lite, またはadsを使用します。10.0.1以上推奨です。
   compile 'com.google.android.gms:play-services-ads-lite:11.0.3'
 
   // AdColonyを利用する場合は以下も追加してください。
@@ -174,7 +155,6 @@ protected void onCreate(Bundle savedInstanceState) {
 	setContentView(R.layout.xxxx);
 
 	// サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。
-	// メディアユーザーIDは、AdstirVideoReward.init()の実行前にしか機能しません。
 	// ここでは例として、メールアドレスを指定していますが、任意のID(半角英数記号)が利用可能です。
 	AdstirVideoAds.setMediaUserID("xxx@xxx.xx"); 
 	// このアクティビティで使用するスポットIDについて、初期化処理を行います。
