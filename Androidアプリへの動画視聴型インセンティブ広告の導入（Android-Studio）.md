@@ -242,4 +242,4 @@ compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
 }
 ```
 
-でライブラリを除外することができます。
+build.gradleへ上記のように記述することでライブラリを除外することができます。
