@@ -7,13 +7,16 @@
 __SDK 2.10.0より、初期化を行うクラスが変更されています。[[APIリファレンス|AdstirVideoAds-Class-Reference]]、[[広告の設置|Androidアプリへの全画面インタースティシャル広告の導入（Android-Studio）#広告の設定]]をご確認していただき、実装の修正をお願いいたします。__
 
 ### 配布パッケージ`AdstirAdsSdkAndroid-2.9.4-VideoAdSDKBundled-aar`をご利用の皆様へ
+
 当パッケージにおきまして、各アダプターのAndroidManifest.xmlに不備がございました。
 問題に対応しましたパッケージ`AdstirAdsSdkAndroid-2.9.5-VideoAdSDKBundled-aar`が管理画面から取得可能となっておりますので、大変お手数をお掛けいたしますが、差し替えを実施していただきますか、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装していただくよう、お願い申し上げます。
 
 ## 対応OS
+
 Android4.1以上
 
 # 対応提携ネットワークについて
+
 全画面インタースティシャル広告には、下記のネットワークが対応しています。
 
 ネットワーク|Android version|容量(KB)\*
@@ -67,6 +70,7 @@ dependencies {
 ```
 
 ### Proguardの設定
+
 Proguardを使用されている場合には、[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A#careward%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%95%E3%82%8C%E3%82%8B%E9%9A%9B%E3%81%AB%E3%81%AF%E4%BB%A5%E4%B8%8B%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%92%E5%BF%85%E3%81%9A%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)よりCARewardの設定を必ず追記してください。
 
 ***

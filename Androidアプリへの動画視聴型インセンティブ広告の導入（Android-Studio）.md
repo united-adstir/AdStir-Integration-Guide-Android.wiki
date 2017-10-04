@@ -57,11 +57,10 @@ repositories {
   jcenter()
 }
 
-// 利用するadstirのSDKバージョンを設定します
-def adstir_version = "2.10.0"
-
 dependencies {
     ...
+    // 利用するadstirのSDKバージョンを設定します
+    def adstir_version = "2.10.0"
 
     compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}")
     compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}")
@@ -157,7 +156,7 @@ protected void onCreate(Bundle savedInstanceState) {
 	// サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。
 	// ここでは例として、メールアドレスを指定していますが、任意のID(半角英数記号)が利用可能です。
 	AdstirVideoAds.setMediaUserID("xxx@xxx.xx"); 
-	// このアクティビティで使用するスポットIDについて、初期化処理を行います。
+	// このアクティビティで使用する動画リワードと全画面インタースティシャルのスポットIDについて、初期化処理を行います。
 	int[] spotIds = { 1, 2 };
 	AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
 	// スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。

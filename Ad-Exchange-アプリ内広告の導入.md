@@ -96,6 +96,7 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 ```
 
 - string.xml  
+
 ```xml
 <resources>
     <string name="app_name">DFPimpltest</string>
@@ -109,6 +110,7 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 ```
 
 - MainActivity.java
+
 ```java
 package com.ad_stir.dfpimpltest;
 
@@ -157,8 +159,10 @@ mPublisherAdView.loadAd(adRequest);
 
 ## 更新履歴
 
-### 2017年8月9日   
+### 2017年8月9日
+
  * MoPubをご利用時の設定を追記しました。
 
 ### 2016年10月18日
+
  * よくある質問を追加しました。
