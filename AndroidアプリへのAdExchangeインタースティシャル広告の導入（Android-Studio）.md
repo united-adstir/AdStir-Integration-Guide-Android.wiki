@@ -48,8 +48,8 @@ dependencies {
     ...
     // 利用するadstirのSDKバージョンを設定します
     def adstir_version = "2.10.0"
-    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}")
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}")
+    compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
 }
 ```
 

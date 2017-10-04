@@ -62,8 +62,8 @@ dependencies {
     // 利用するadstirのSDKバージョンを設定します
     def adstir_version = "2.10.0"
 
-    compile("com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}")
-    compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}")
+    compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
 }
 ```
 
@@ -233,3 +233,13 @@ Unable to find AppLovin SDK key. Please add meta-data android:name="applovin.sdk
 ```
 
 AppLovinのSDKが出力している「AndroidManifest.xmlにAppLovinで発行したSDK KEYを設定してください」というエラーですが、SDK KEYはAdStir SDK内で正常に渡されております。ご安心ください。
+
+## adstirが利用して入るライブラリと、プロジェクト内で使用して入るライブラリのバージョンが異なり、ビルドできません
+
+```gradle
+compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}") {
+    exclude group: 'グループ名', module: 'モジュール名'
+}
+```
+
+でライブラリを除外することができます。
