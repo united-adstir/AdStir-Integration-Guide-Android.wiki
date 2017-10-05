@@ -63,9 +63,16 @@ dependencies {
 
     // 利用するadstirのSDKバージョンを設定します
     def adstir_version = "2.10.0"
-
     compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    // 全ての提携ネットワークが導入されます
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
+
+    // 以下のように、提携ネットワークをしてして導入することも可能です
+    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}"
+    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}"
+    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}"
+    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:${adstir_version}"
+    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
 }
 ```
 
