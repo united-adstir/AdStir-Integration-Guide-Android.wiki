@@ -166,7 +166,7 @@ protected void onCreate(Bundle savedInstanceState) {
 	// サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。
 	// ここでは例として、メールアドレスを指定していますが、任意のID(半角英数記号)が利用可能です。
 	AdstirVideoAds.setMediaUserID("xxx@xxx.xx"); 
-	// このアクティビティで使用する動画リワードと全画面インタースティシャルのスポットIDについて、初期化処理を行います。
+	// 使用する動画リワードと全画面インタースティシャルのスポットIDについて、初期化処理を行います。
 	int[] spotIds = { 1, 2 };
 	AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
 	// スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
