@@ -25,7 +25,7 @@ apply plugin: 'com.android.application'
 **MoPubをご利用の場合、'play-services-ads:11.2.x'では再生できない場合がありますので、別のバージョンをご利用ください。**
 
 ## プロジェクトへSDKの導入
-[[build.gradleへ記述してSDKを追加|初期設定(Android-Studio)#build.gradleへ記述してSDKを追加]]もしくは[[手動でSDKを追加|初期設定(Android-Studio)#手動でSDKを追加]]からプロジェクトへSDKを追加してください。
+[[build.gradleへ記述してSDKを追加|初期設定(Android-Studio)###build.gradleへ記述してSDKを追加]]もしくは[[手動でSDKを追加|初期設定(Android-Studio)###手動でSDKを追加]]からプロジェクトへSDKを追加してください。
 
 ### build.gradleへ記述してSDKを追加
 
