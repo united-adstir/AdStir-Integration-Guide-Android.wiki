@@ -29,7 +29,7 @@ public static void init(Activity activity, String mediaId, int[] spotNoArray)
 
 ## setMediaUserID
 
-インセンティブを付与するユーザーのIDを指定します。[[動画視聴型インセンティブ広告のinit|AdstirVideoReward-Class-Reference#init]]より先に呼び出してください。  
+インセンティブを付与するユーザーのIDを指定します。
 サーバーサイドで成果通知を受け取る場合は指定が必須となります。
 動画視聴型インセンティブ広告を利用しない場合は設定する必要はありません。
 ユーザIDには、ユーザーを一意に識別できるID(半角英数記号)を指定してください。
