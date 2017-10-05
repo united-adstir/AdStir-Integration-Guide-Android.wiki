@@ -72,14 +72,14 @@ app/build.gradle の dependencies に以下の行を追加します。
 ```gradle
 dependencies {
   ...
-　　　　// ads-lite, またはadsを使用します。
-       // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
+  // ads-lite, またはadsを使用します。
+  // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
   compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
-　　　　// gcm および support-annotationsはAdColony使用時に必要となります。
+  // gcm および support-annotationsはAdColony使用時に必要となります。
   compile 'com.google.android.gms:play-services-gcm:x.x.x'
   compile 'com.android.support:support-annotations:x.x.x'
 
-    // MoPubを利用する場合は以下を追加してください。
+  // MoPubを利用する場合は以下を追加してください。
   compile 'com.mopub.volley:mopub-volley:1.1.0'
   compile 'com.android.support:recyclerview-v7:x.x.x'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
