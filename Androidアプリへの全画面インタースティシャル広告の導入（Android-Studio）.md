@@ -67,7 +67,7 @@ dependencies {
     // 全ての提携ネットワークが導入されます
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
 
-    // 以下のように、提携ネットワークをしてして導入することも可能です
+    // 以下のように、提携ネットワークを指定して導入することも可能です
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}"
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}"
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}"
