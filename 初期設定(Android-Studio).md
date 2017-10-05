@@ -24,7 +24,33 @@ apply plugin: 'com.android.application'
 
 **MoPubをご利用の場合、'play-services-ads:11.2.x'では再生できない場合がありますので、別のバージョンをご利用ください。**
 
-## SDKの準備
+## プロジェクトへSDKの導入
+[[build.gradleへ記述してSDKを追加|初期設定(Android-Studio)#build.gradleへ記述してSDKを追加]]もしくは[[手動でSDKを追加|初期設定(Android-Studio)#手動でSDKを追加]]からプロジェクトへSDKを追加してください。
+
+### build.gradleへ記述してSDKを追加
+
+アプリケーションのモジュールディレクトリにある`build.gradle`を開き、`repositories`セクションを追加し、`dependencies`セクションへ以下のように追記します。
+
+```gradle
+apply plugin: 'com.android.application'
+    ...
+
+    repositories {
+        jcenter()
+        maven { url 'http://cdnp.ad-stir.com/m2' }
+    }
+    dependencies {
+        compile 'com.google.android.gms:play-services-ads:x.x.x'
+
+        // 利用するadstirのSDKバージョンを設定します
+        def adstir_version = "2.10.0"
+        compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    }
+```
+
+### 手動でSDKを追加
+
+#### SDKの準備
 
 1. 管理画面にログインして、対象の枠の「タグ/SDK」を選択してください。
 ![Step 2-1](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_tutorial_01.png)
@@ -32,7 +58,7 @@ apply plugin: 'com.android.application'
 1. 「SDKパラメータ」より「メディアID」および「枠No」を取得してください。
 ![Step 2-2](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_tutorial_02_aar.png)
 
-## SDKの追加
+#### SDKの追加
 
 1. [SDKの準備](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio)#sdk%E3%81%AE%E6%BA%96%E5%82%99)でダウンロードした圧縮ファイルを展開してください。
 1. 展開したフォルダの中にある .aarファイルを「File -> New -> New Module -> Import JAR / AAR Package」よりインポートしてください。
@@ -40,7 +66,7 @@ apply plugin: 'com.android.application'
 1. 「File -> Project Structure -> app -> Dependencies」に、2.でインポートしたモジュールを追加してください。
 ![Step 3-2](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_install_02.png)
 
-## AndroidManifest.xmlの設定
+#### AndroidManifest.xmlの設定
 AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装をお願いいたします。
 
 ## ProGuardの設定

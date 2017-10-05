@@ -173,7 +173,7 @@ public class MainActivity extends AppCompatActivity {
 	  super.onCreate(savedInstanceState);
 	  setContentView(R.layout.xxxx);
 
-	  // このアクティビティで使用する動画リワードと全画面インタースティシャルのスポットIDについて、初期化処理を行います。
+	  // 使用する動画リワードと全画面インタースティシャルの全てのスポットIDについて、初期化処理を行います。
 	  int[] spotIds = { 1, 2 };
 	  AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
 	  // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
