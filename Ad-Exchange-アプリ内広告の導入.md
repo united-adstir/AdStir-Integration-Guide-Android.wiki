@@ -42,7 +42,7 @@ repositories {
 dependencies {
   ...
   compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.android.support:recyclerview-v7:x.x.x'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```

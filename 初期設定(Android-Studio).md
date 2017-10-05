@@ -18,11 +18,6 @@ apply plugin: 'com.android.application'
     }
     dependencies {
         compile 'com.google.android.gms:play-services-ads:x.x.x'
-
-        // MoPubを利用する場合は以下を追加してください。
-        compile 'com.mopub.volley:mopub-volley:1.1.0'
-        compile 'com.android.support:recyclerview-v7:x.x.x'
-        compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
     }
 ```
 
