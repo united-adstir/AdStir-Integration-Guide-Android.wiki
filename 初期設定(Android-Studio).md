@@ -8,6 +8,7 @@
 `build.gradle`ファイルはモジュール毎に存在しますが、ここではアプリケーションレベルのファイルを選択します。
 1. `dependencies`セクションに、Google Play sevicesへの依存情報を追記します。
 以下は例となり、他の依存情報がある場合は、下記の`comiple`から始まる行を追記してください。
+また、`com.android.support`配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要がありますのでご注意ください。
 
 ```gradle
 apply plugin: 'com.android.application'
