@@ -106,7 +106,7 @@ dependencies {
 
   // Nendをご利用する場合は以下を追加してください。
   compile 'com.android.support:recyclerview-v7:x.x.x'
-  compile 'com.android.support:recyclerview-v7:x.x.x'
+  compile 'com.android.support:cardview-v7:x.x.x'
   compile 'com.android.support:percent:x.x.x'
 }
 ```
