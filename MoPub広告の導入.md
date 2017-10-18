@@ -1,12 +1,16 @@
-### 対応OS
+## 対応OS
 
 MoPubはAndroid 4.1以上の端末に配信されます。
 
-### SDKの準備
+## MoPub対応SDKの準備
 
 バンドル版の入手は、担当または[お問い合わせフォーム](https://ja.ad-stir.com/contact "お問い合わせフォーム")よりご連絡ください。
 
-#### プロジェクトへのSDKの追加(build.gradleへ記述してSDKを追加した場合)
+## プロジェクトへSDKの追加
+
+初期設定で[build.gradleへ記述してSDKを追加した場合は1.](MoPub広告の導入#add_gradle)を、[手動でSDKを追加した場合は2.](MoPub広告の導入#add_self)でプロジェクトへSDKを追加します。
+
+### プロジェクトへのSDKの追加(build.gradleへ記述してSDKを追加した場合) {#add_gradle}
 
 アプリケーションのモジュールディレクトリにある`build.gradle`を開き、`repositories`セクションを追加し、`dependencies`セクションへ以下のように追記します。
 
@@ -28,11 +32,11 @@ apply plugin: 'com.android.application'
     }
 ```
 
-#### プロジェクトへのSDKの追加(手動でSDKを追加した場合)
+### プロジェクトへのSDKの追加(手動でSDKを追加した場合) {#add_self}
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`mopub-sdk.aar`,`androidwebviewmediation-adapter-mopub.aar`を追加します。
 2. File -> Project Structure -> app -> Dependencies より`mopub-sdk`,`androidwebviewmediation-adapter-mopub`を追加します。
 
-##### gradleの設定
+#### gradleの設定
 
 手動でSDKを追加した場合、app/build.gradleに以下の行を追加します。
 
@@ -52,7 +56,7 @@ dependencies {
 }
 ```
 
-#### ProGuardの設定
+### ProGuardの設定
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
 この記述が無い場合、adstirの機能を正常に利用することができません。
 
