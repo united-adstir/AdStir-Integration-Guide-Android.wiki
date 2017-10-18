@@ -8,9 +8,9 @@ MoPubはAndroid 4.1以上の端末に配信されます。
 
 ## プロジェクトへSDKの追加
 
-初期設定で[build.gradleへ記述してSDKを追加した場合は1.](MoPub広告の導入#プロジェクトへのSDKの追加(build.gradleへ記述してSDKを追加した場合))を、[手動でSDKを追加した場合は2.](MoPub広告の導入#プロジェクトへのSDKの追加(手動でSDKを追加した場合))でプロジェクトへSDKを追加します。
+初期設定で[build.gradleへ記述してSDKを追加した場合は1.](MoPub広告の導入#1.build.gradleへ記述してSDKを追加した場合)を、[手動でSDKを追加した場合は2.](MoPub広告の導入#2.手動でSDKを追加した場合)でプロジェクトへSDKを追加します。
 
-### プロジェクトへのSDKの追加(build.gradleへ記述してSDKを追加した場合)
+### 1.build.gradleへ記述してSDKを追加した場合
 
 アプリケーションのモジュールディレクトリにある`build.gradle`を開き、`repositories`セクションを追加し、`dependencies`セクションへ以下のように追記します。
 
@@ -32,7 +32,7 @@ apply plugin: 'com.android.application'
     }
 ```
 
-### プロジェクトへのSDKの追加(手動でSDKを追加した場合)
+### 2.手動でSDKを追加した場合
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`mopub-sdk.aar`,`androidwebviewmediation-adapter-mopub.aar`を追加します。
 2. File -> Project Structure -> app -> Dependencies より`mopub-sdk`,`androidwebviewmediation-adapter-mopub`を追加します。
 
