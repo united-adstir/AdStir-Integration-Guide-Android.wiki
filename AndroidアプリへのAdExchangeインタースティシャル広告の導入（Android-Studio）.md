@@ -19,6 +19,7 @@ Vungle|4.1〜|1110
 TapJoy|4.3〜|770
 imobile|4.1〜|40
 MoPub|4.1〜|850
+Nend|4.1〜|358
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。
 
@@ -58,6 +59,7 @@ dependencies {
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}"
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-tapjoy:${adstir_version}"
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
+    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-nend:${adstir_version}"
 }
 ```
 
@@ -83,6 +85,11 @@ dependencies {
   compile 'com.mopub.volley:mopub-volley:1.1.0'
   compile 'com.android.support:recyclerview-v7:x.x.x'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+
+  // Nendをご利用する場合は以下を追加してください。
+  compile 'com.android.support:recyclerview-v7:x.x.x'
+  compile 'com.android.support:recyclerview-v7:x.x.x'
+  compile 'com.android.support:percent:x.x.x'
 }
 ```
 

@@ -10,9 +10,17 @@ Android 2.3.3 以上
 
 AdMobの管理画面では以下のように設定します。
 
-* Label : AdStir
+### バナー広告
+
+* Label : adstir(例)
 * Class Name : com.ad_stir.webview.AdstirWebViewMediationAdapter
-* Parameter : AdStirメディアID,AdStir枠No （例: MEDIA-XXXXX,1）
+* Parameter : adstirメディアID,adstir枠No （例: MEDIA-XXXXX,1）
+
+### ネイティブ広告
+
+* Label : adstir_native(例)
+* Class Name : com.ad_stir.nativead.AdstirNaitveMediationAdapter
+* Parameter : adstirメディアID,adstir枠No （例: MEDIA-XXXXX,1）
 
 ## 広告の掲載
 
