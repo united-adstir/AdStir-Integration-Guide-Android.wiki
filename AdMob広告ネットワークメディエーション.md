@@ -26,6 +26,11 @@ AdMobの管理画面では以下のように設定します。
 * Class Name : com.ad_stir.nativead.AdstirNaitveMediationAdapter
 * Parameter : adstirメディアID,adstir枠No （例: MEDIA-XXXXX,1）
 
+#### ネイティブ広告の注意点
+
+adstirのネイティブ広告レスポンスは`NativeAppInstallAd`でのみ返されます。
+AdLoaderのインスタンスを生成する際に、`forAppInstallAd()`の設定をお願いします。
+
 ## 広告の掲載
 
 AdMobのスタートガイドに従って、導入してください。

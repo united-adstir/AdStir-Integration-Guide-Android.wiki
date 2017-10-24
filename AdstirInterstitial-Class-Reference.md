@@ -12,6 +12,8 @@
 (__deprecated__)
 広告の初期化を行います。[[コンストラクタ|AdstirInterstitial-Class-Reference#adstirinterstitial]]より前に呼び出してください。
 
+このメソッドの代わりに[[こちら|AdstirVideoAds-Class-Reference#init]]をご利用ください
+
 ```java
 public static void init(Activity activity, String mediaId, int[] spotNoArray)
 ```

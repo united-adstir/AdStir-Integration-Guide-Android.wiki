@@ -13,6 +13,8 @@
 (__deprecated__)
 広告の初期化を行います。[[コンストラクタ|AdstirVideoReward-Class-Reference#adstirvideoreward]]より前に呼び出してください。
 
+このメソッドの代わりに[[こちら|AdstirVideoAds-Class-Reference#init]]をご利用ください
+
 ```java
 public static void init(Activity activity, String mediaId, int[] spotNoArray)
 ```
@@ -34,6 +36,8 @@ public static void init(Activity activity, String mediaId, int[] spotNoArray)
 インセンティブを付与するユーザーのIDを指定します。
 サーバーサイドで成果通知を受け取る場合は指定が必須となります。
 ユーザIDには、ユーザーを一意に識別できるID(半角英数記号)を指定してください。
+
+このメソッドの代わりに[[こちら|AdstirVideoAds-Class-Reference#setMediaUserID]]をご利用ください
 
 ```java
 public static void setMediaUserID(String userId)
