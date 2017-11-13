@@ -97,7 +97,7 @@ dependencies {
   // ads-lite, またはadsを使用します。10.0.1以上推奨です。
   compile 'com.google.android.gms:play-services-ads-lite:11.0.3'
 
-  // AdColonyを利用する場合は以下も追加してください。
+  // adstir SDK 2.10.1以下のバージョンをご利用中で、AdColonyを利用する場合は以下も追加してください。
   compile 'com.google.android.gms:play-services-gcm:10.0.1'
 
   // MoPubを利用する場合は以下を追加してください。

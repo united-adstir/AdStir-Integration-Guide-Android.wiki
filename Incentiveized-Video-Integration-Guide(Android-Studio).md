@@ -178,11 +178,11 @@ repositories {
 dependencies {
   ...
 　// ads-lite, or using ads
-  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+  compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
 
-  compile 'com.android.support:recyclerview-v7:25.3.1'
-  compile 'com.android.support:cardview-v7:25.3.1'
-  compile 'com.android.support:percent:25.3.1'
+  compile 'com.android.support:recyclerview-v7:x.x.x'
+  compile 'com.android.support:cardview-v7:x.x.x'
+  compile 'com.android.support:percent:x.x.x'
 }
 ```
 
