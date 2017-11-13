@@ -13,11 +13,11 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep class com.google.android.gms.ads.** { *; }
 -keep class android.support.customtabs.** { *; }
 
-# adcolony
--keepclassmembers class * {
-    @android.webkit.JavascriptInterface <methods>;
-}
--ignorewarnings
+# adcorsa
+-keep interface com.glossomads.**
+-keep class com.glossomads.** { *; }
+-dontwarn com.glossomads.**
+-dontwarn android.app.Activity
 
 # applovin
 -dontwarn com.applovin.**

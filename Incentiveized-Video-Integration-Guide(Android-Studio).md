@@ -10,7 +10,7 @@ Android 4.1 or later.
 
 Ad Network|Android version|file size(KB)\*
 ---|---|---
-AdColony|4.1〜|700
+AdCorsa|4.1〜|150
 AppLovin|4.1〜|400
 UnityAds|4.1〜|130
 Maio|4.1〜|80
@@ -60,9 +60,11 @@ If you are using ProGuard, please add following rules to `proguard-rules.pro` (o
 -keep class com.google.android.gms.ads.** { *; }
 -keep class android.support.customtabs.** { *; }
 
-# adcolony
--dontwarn com.jirbo.adcolony.**
--keep class com.jirbo.adcolony.**{ *; }
+# adcorsa
+-keep interface com.glossomads.**
+-keep class com.glossomads.** { *; }
+-dontwarn com.glossomads.**
+-dontwarn android.app.Activity
 
 # applovin
 -dontwarn com.applovin.**
@@ -91,8 +93,6 @@ If you are using ProGuard, please add following rules to `proguard-rules.pro` (o
 -keepattributes Signature
 -keep class dagger.*
 
-# smaad
--keep class jp.gmotech.smaad.video.ad.** { *; }
 
 # tapjoy
 -keep class com.tapjoy.** { *; }
@@ -148,10 +148,10 @@ repositories {
 dependencies {
   ...
 　// ads-lite, or using ads
-  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+  compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
 
   compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.android.support:recyclerview-v7:x.x.x'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
@@ -230,11 +230,11 @@ protected void onCreate(Bundle savedInstanceState) {
 
     // Set user identifier for Server-Side Callback
     // You have to specify user identifier that your API identify the user.
-    // AdstirVideoReward.setMediaUserID("XXXXXXXXXXX");
+    // AdstirVideoAds.setMediaUserID("XXXXXXXXXXX");
 
     // Initialize spots using this activity.
     int[] spotIds = { 1, 2 };
-    AdstirVideoReward.init(this, "MEDIA-xxxxxx", spotIds);
+    AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
     // Create instance per spot ID.
     adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx", 1);
     // Add listener defined before.

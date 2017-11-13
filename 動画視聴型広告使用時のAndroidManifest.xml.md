@@ -43,13 +43,6 @@ AndroidManifest.xmlへ以下の設定を追加します。
     </intent-filter>
 </activity>
 
-<activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
-    android:configChanges="keyboardHidden|orientation|screenSize"
-    android:hardwareAccelerated="true"/>
-<activity android:name="com.adcolony.sdk.AdColonyAdViewActivity"
-    android:configChanges="keyboardHidden|orientation|screenSize"
-    android:hardwareAccelerated="true"/>
-
 <activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize"/>
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
 
@@ -87,6 +80,10 @@ AndroidManifest.xmlへ以下の設定を追加します。
     android:configChanges="orientation|keyboardHidden|screenSize"
     android:hardwareAccelerated="true"
     ></activity>
+
+<activity android:name="com.glossomads.View.GlossomAdsFullScreen"
+                  android:configChanges="keyboardHidden|orientation|screenSize"
+                  android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
 ```
 
 MoPubをご利用の場合は以下も記述してください。

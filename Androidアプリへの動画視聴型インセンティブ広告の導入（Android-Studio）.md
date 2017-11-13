@@ -20,7 +20,7 @@ Android4.1以上
 
 ネットワーク|Android version|容量(KB)\*
 ---|---|---
-AdColony|4.1〜|700
+AdCorsa|4.1〜|150
 AppLovin|4.1〜|400
 UnityAds|4.1〜|130
 Maio|4.1〜|80
@@ -61,13 +61,13 @@ repositories {
 dependencies {
     ...
     // 利用するadstirのSDKバージョンを設定します
-    def adstir_version = "2.10.1"
+    def adstir_version = "2.10.2"
     compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
     // 全ての提携ネットワークが導入されます
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
 
     // 以下のように、提携ネットワークを指定して導入することも可能です
-    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-adcolony:${adstir_version}"
+    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-adcorsa:${adstir_version}" // 2.10.2以上
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}"
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-unityads:${adstir_version}"
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}"

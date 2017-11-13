@@ -10,6 +10,7 @@ Android 4.1 or later.
 
 Ad Network|Android version|file size(KB)\*
 ---|---|---
+AdCorsa|4.1〜|150
 AppLovin|4.2〜|400
 Maio|4.1〜|80
 Vungle|4.1〜|1,110
@@ -57,9 +58,11 @@ If you are using ProGuard, please add following rules to `proguard-rules.pro` (o
 -keep class com.google.android.gms.ads.** { *; }
 -keep class android.support.customtabs.** { *; }
 
-# adcolony
--dontwarn com.jirbo.adcolony.**
--keep class com.jirbo.adcolony.**{ *; }
+# adcorsa
+-keep interface com.glossomads.**
+-keep class com.glossomads.** { *; }
+-dontwarn com.glossomads.**
+-dontwarn android.app.Activity
 
 # applovin
 -dontwarn com.applovin.**
@@ -87,10 +90,6 @@ If you are using ProGuard, please add following rules to `proguard-rules.pro` (o
 -keepattributes *Annotation*
 -keepattributes Signature
 -keep class dagger.*
-
-# smaad
--keep class jp.gmotech.smaad.video.ad.** { *; }
--keepattributes EnclosingMethod
 
 # tapjoy
 -keep class com.tapjoy.** { *; }
@@ -136,11 +135,32 @@ repositories {
 dependencies {
   ...
 　// ads-lite, or using ads
-  compile 'com.google.android.gms:play-services-ads-lite:10.0.1'
+  compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
 
   compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
+  compile 'com.android.support:recyclerview-v7:x.x.x'
   compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+}
+```
+
+#### gradle settings(Nend)
+
+Add following settings to `app/build.gradle`.
+
+```gradle
+repositories {
+  ...
+  jcenter()
+}
+
+dependencies {
+  ...
+　// ads-lite, or using ads
+  compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
+
+  compile 'com.android.support:recyclerview-v7:x.x.x'
+  compile 'com.android.support:cardview-v7:x.x.x'
+  compile 'com.android.support:percent:x.x.x'
 }
 ```
 
@@ -193,7 +213,7 @@ protected void onCreate(Bundle savedInstanceState) {
 
     // Initialize spot number using in this activity.
     int[] spotIds = { 1, 2 };
-    AdstirInterstitial.init(this, "MEDIA-xxxxxx", spotIds);
+    AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
     // Instantiate class per each spot.
     adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 1);
     // Set listener.
