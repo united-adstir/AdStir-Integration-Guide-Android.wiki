@@ -136,6 +136,7 @@ ProGuardを使用しているアプリには[動画視聴型広告使用時のPr
 
 ```java
 // 下記のインポートが必要です
+import com.ad_stir.interstitial.AdstirVideoAds;
 import com.ad_stir.interstitial.AdstirInterstitial;
 import com.ad_stir.interstitial.AdstirInterstitialListener;
   ...
