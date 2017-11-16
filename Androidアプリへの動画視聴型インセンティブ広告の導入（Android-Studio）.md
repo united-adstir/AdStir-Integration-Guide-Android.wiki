@@ -120,7 +120,7 @@ File -> Project Structure -> app -> Dependenciesにそれらのモジュール�
 
 ![](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/dependencies.png?raw=tru)
 
-### 2.10.1以前のSDKをお使いの場合
+### 2.10.1以前のSDKをお使いの場合は以下の作業も行ってください
 
 armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
 
