@@ -42,6 +42,8 @@ Import all .aar, .jar files with following steps.
 1. Select `app` tab, and add dependency for library that imported.
 1. Repeat for all .aar, .jar packages.
 
+#### When using 2.10.1 or earlier version
+
 And copy `armeabi` folder manually to `Project Root` -> `app` -> `src` -> `main` -> `jniLibs`
 
 ![And copy `armeabi` folder manually to `Project Root` -> `app` -> `src` -> `main` -> `jniLibs`](https://github.com/united-adstir/AdStir-Integration-Guide-Android/blob/master/img/jni_libs.png?raw=true)
