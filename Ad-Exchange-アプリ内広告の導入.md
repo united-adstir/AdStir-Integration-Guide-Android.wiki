@@ -26,35 +26,7 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 
 
 ### MoPubを利用される場合
-MoPubはAndroid 4.1以上の端末に配信されます。
-
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`mopub-sdk.aar`,`androidwebviewmediation-adapter-mopub.aar`を追加します。
-2. File -> Project Structure -> app -> Dependencies より`mopub-sdk`,`androidwebviewmediation-adapter-mopub`を追加します。
-
-#### gradleの設定
-app/build.gradleに以下の行を追加します。
-```gradle
-repositories {
-  ...
-  jcenter()
-}
-
-dependencies {
-  ...
-  compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:x.x.x'
-  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
-}
-```
-
-
-#### ProGuardの設定
-ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
-
-```
--dontwarn com.mopub.**
--keep class com.mopub.** {*;}
-```
+[[こちら|MoPub広告の導入]]をご覧ください。
 
 ## 広告の設置
 実装方法の詳細については[こちら](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start)を参照してください。

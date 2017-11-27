@@ -61,7 +61,7 @@ repositories {
 dependencies {
     ...
     // 利用するadstirのSDKバージョンを設定します
-    def adstir_version = "2.10.2"
+    def adstir_version = "2.10.3"
     compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
     // 全ての提携ネットワークが導入されます
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
@@ -103,7 +103,8 @@ dependencies {
   // MoPubを利用する場合は以下を追加してください。
   compile 'com.mopub.volley:mopub-volley:1.1.0'
   compile 'com.android.support:recyclerview-v7:x.x.x' // プロジェクトで利用しているcom.android.supportのバージョンを合わせてください
-  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+  // compile 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk 2.10.3未満
+  compile 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
 
   // Nendをご利用する場合は以下を追加してください。
   compile 'com.android.support:recyclerview-v7:x.x.x'

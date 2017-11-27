@@ -41,10 +41,10 @@ apply plugin: 'com.android.application'
         maven { url 'http://cdnp.ad-stir.com/m2' }
     }
     dependencies {
-        compile 'com.google.android.gms:play-services-ads:x.x.x'
+        compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
-        def adstir_version = "2.10.2"
+        def adstir_version = "2.10.3"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
     }
 ```
@@ -77,7 +77,7 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 また、動画視聴型広告を導入される場合は、[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A#careward%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%95%E3%82%8C%E3%82%8B%E9%9A%9B%E3%81%AB%E3%81%AF%E4%BB%A5%E4%B8%8B%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%92%E5%BF%85%E3%81%9A%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)よりCARewardの設定を必ず追記してください。
 
 ```proguard
--keep class com.google.android.gms.ads.** {*;}
+-keep class com.google.android.gms.ads-lite.** {*;}
 -keep class com.ad_stir.** {*;}
 
 -keepattributes EnclosingMethod

@@ -26,7 +26,7 @@ apply plugin: 'com.android.application'
         compile 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
-        def adstir_version = "2.10.1"
+        def adstir_version = "2.10.3"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
         compile "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
     }
@@ -52,7 +52,8 @@ dependencies {
   // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
   compile 'com.mopub.volley:mopub-volley:1.1.0'
   compile 'com.android.support:recyclerview-v7:x.x.x'
-  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+  // compile 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk 2.10.3未満
+  compile 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
 }
 ```
 
