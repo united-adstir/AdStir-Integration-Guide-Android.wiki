@@ -129,6 +129,14 @@ mPublisherAdView.setAdListener(new AdListener() {
 mPublisherAdView.loadAd(adRequest);
 ```
 
+### 広告が表示されない
+
+ログをご確認ください。以下のようなログが出力されていた場合、adstir SDKが上手く導入されていない可能性がございますので、[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご確認していただき、adstir SDKが導入されているかをご確認ください。
+
+```
+Could not instantiate custom event adapter: com.ad_stir.webview.AdstirWebViewMediationAdapter. com.ad_stir.webview.AdstirWebViewMediationAdapter
+```
+
 ## 更新履歴
 
 ### 2017年8月9日
