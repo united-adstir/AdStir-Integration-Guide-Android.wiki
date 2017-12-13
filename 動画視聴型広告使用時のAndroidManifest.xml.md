@@ -29,6 +29,10 @@ AndroidManifest.xmlへ以下の設定を追加します。
     android:configChanges="keyboardHidden|orientation|screenSize"
     android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
 
+<activity android:name="com.vungle.publisher.FlexViewAdActivity"
+    android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+
 <activity
     android:name="jp.maio.sdk.android.AdFullscreenActivity"
     android:label="maiosdk"
