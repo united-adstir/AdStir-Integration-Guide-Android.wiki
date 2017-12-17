@@ -140,7 +140,7 @@ ProGuardを使用しているアプリには[動画視聴型広告使用時のPr
 1. メディアユーザIDの設定を行う
 1. 動画広告の初期化を行う
 1. 動画リワード広告のインスタンスを生成
-1. リスナーの生成(オブション)
+1. リスナーの生成
 1. 動画リワード広告の読み込み
 1. 動画リワード広告の再生
 
@@ -172,7 +172,7 @@ AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
 AdstirVideoReward adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx", 2);
 ```
 
-### 4.リスナーの生成(オブション)
+### 4.リスナーの生成
 
 動画リワード広告のイベント通知を行うリスナーのインスタンスを生成します。
 
