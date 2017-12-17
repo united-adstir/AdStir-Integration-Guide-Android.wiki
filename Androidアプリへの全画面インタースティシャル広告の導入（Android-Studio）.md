@@ -132,7 +132,7 @@ ProGuardを使用しているアプリには[動画視聴型広告使用時のPr
 
 1. 動画広告の初期化を行う
 1. 全画面インタースティシャル広告のインスタンスを生成
-1. リスナーの生成(オブション)
+1. リスナーの生成
 1. 全画面インタースティシャル広告の読み込み
 1. 全画面インタースティシャル広告の再生
 
@@ -154,7 +154,7 @@ AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
 AdstirInterstitial adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 2);
 ```
 
-### 3.リスナーの生成(オブション)
+### 3.リスナーの生成
 
 全画面インタースティシャル広告のイベント通知を行うリスナーのインスタンスを生成します。
 
