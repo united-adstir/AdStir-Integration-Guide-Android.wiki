@@ -49,7 +49,7 @@ repositories {
 dependencies {
     ...
     // 利用するadstirのSDKバージョンを設定します
-    def adstir_version = "2.10.3"
+    def adstir_version = "2.11.0"
     compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
     // 全ての提携ネットワークが導入されます
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"

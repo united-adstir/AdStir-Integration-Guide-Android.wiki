@@ -3,9 +3,10 @@
 * [[AdSize|AdSize-Class-Reference]]
 * [[Listener|Listener-Class-Reference]]
 
-## アイコン広告
-* [[IconView|IconView-Class-Reference]]
-* [[AdListener|AdListener-Class-Reference]]
+## スワイプインタースティシャル広告
+
+* [[AdstirFullscreenView|AdstirFullscreenView-Class-Reference]]
+* [[AdstirFullscreenListener|AdstirFullscreenListener-Class-Reference]]
 
 
 ## ネイティブ広告
