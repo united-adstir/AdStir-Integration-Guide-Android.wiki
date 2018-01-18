@@ -179,31 +179,31 @@ AdstirVideoReward adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx"
 ```java
 // リスナーの定義
 AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
-	// 広告の読み込みが完了した際に再生を開始します。
-	public void onLoad(int spot_no) {
-	    // 動画の読み込みが完了した時の処理を書きます
-	}
-	public void onFailed(int spot_no) {
-		// 動画の読み込みが失敗した時の処理を書きます
-	}
-	public void onStart(int spot_no) {
-		// 動画の再生が開始した時の処理を書きます
-	}
-	public void onStartFailed(int spot_no) {
-		// 動画の再生が失敗した時の処理を書きます
-	}
-	public void onFinished(int spot_no) {
-		// 動画の再生が終了した時の処理を書きます
-	}
-	public void onReward(int spot_no) {	
-		// リワードが発生した時の処理を書きます
-	}
-	public void onRewardCanceled(int spot_no) {
-		// リワードの発生が失敗した時の処理を書きます
-	}
-	public void onClose(int spot_no) {
-		// 動画がとじらられた時の処理を書きます
-	}
+    // 広告の読み込みが完了した際に再生を開始します。
+    public void onLoad(int spot_no) {
+        // 動画の読み込みが完了した時の処理を書きます
+    }
+    public void onFailed(int spot_no) {
+        // 動画の読み込みが失敗した時の処理を書きます
+    }
+    public void onStart(int spot_no) {
+        // 動画の再生が開始した時の処理を書きます
+    }
+    public void onStartFailed(int spot_no) {
+        // 動画の再生が失敗した時の処理を書きます
+    }
+    public void onFinished(int spot_no) {
+        // 動画の再生が終了した時の処理を書きます
+    }
+    public void onReward(int spot_no) {
+        // リワードが発生した時の処理を書きます
+    }
+    public void onRewardCanceled(int spot_no) {
+        // リワードの発生が失敗した時の処理を書きます
+    }
+    public void onClose(int spot_no) {
+        // 動画がとじらられた時の処理を書きます
+    }
 };
 
 // 上で定義したリスナーを登録します。
@@ -254,58 +254,58 @@ private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
       showButton.setEnabled(true);
     }
 
-	public void onFailed(int spot_no) {
-		// スタートが失敗した時の処理を記述できます。
-	}
-	public void onStart(int spot_no) {
-		// 動画が再生された時の処理を記述できます。
-	}
-	public void onStartFailed(int spot_no) {
-		// 動画の再生が失敗した時の処理を記述できます。
-	}
-	public void onFinished(int spot_no) {
-		// 動画の再生が終了した時の処理を記述できます。
-	}
-	public void onReward(int spot_no) {
-		// リワードが付与された時の処理を記述できます。
-		isRewarded = true;
-	}
-	public void onRewardCanceled(int spot_no) {
-		// リワードが付与されなかった時の処理を記述できます。
-	}
-	public void onClose(int spot_no) {
-		// 動画が閉じられた時の処理を記述できます。
-	}
+    public void onFailed(int spot_no) {
+        // スタートが失敗した時の処理を記述できます。
+    }
+    public void onStart(int spot_no) {
+        // 動画が再生された時の処理を記述できます。
+    }
+    public void onStartFailed(int spot_no) {
+        // 動画の再生が失敗した時の処理を記述できます。
+    }
+    public void onFinished(int spot_no) {
+        // 動画の再生が終了した時の処理を記述できます。
+    }
+    public void onReward(int spot_no) {
+        // リワードが付与された時の処理を記述できます。
+        isRewarded = true;
+    }
+    public void onRewardCanceled(int spot_no) {
+        // リワードが付与されなかった時の処理を記述できます。
+    }
+    public void onClose(int spot_no) {
+        // 動画が閉じられた時の処理を記述できます。
+    }
 };
 
 
 @Override
 // 広告の読み込み
 protected void onCreate(Bundle savedInstanceState) {
-	super.onCreate(savedInstanceState);
-	setContentView(R.layout.xxxx);
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.xxxx);
 
-	// サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。
-	// ここでは例として、メールアドレスを指定していますが、任意のID(半角英数記号)が利用可能です。
-	AdstirVideoAds.setMediaUserID("xxx@xxx.xx"); 
-	// 使用する動画リワードと全画面インタースティシャルの全てのスポットIDについて、初期化処理を行います。
-	int[] spotIds = { 1, 2 };
-	AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
-	// スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
-	adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx", 1);
-	// 上で定義したリスナーを登録します。
-	adstirVideoReward.setAdstirVideoRewardListener(listener);
-	// 広告を読み込みます。
-	adstirVideoReward.load();
+    // サーバーサイドで成果通知を受け取る場合、メディアユーザーIDを設定します。
+    // ここでは例として、メールアドレスを指定していますが、任意のID(半角英数記号)が利用可能です。
+    AdstirVideoAds.setMediaUserID("xxx@xxx.xx"); 
+    // 使用する動画リワードと全画面インタースティシャルの全てのスポットIDについて、初期化処理を行います。
+    int[] spotIds = { 1, 2 };
+    AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
+    // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
+    adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx", 1);
+    // 上で定義したリスナーを登録します。
+    adstirVideoReward.setAdstirVideoRewardListener(listener);
+    // 広告を読み込みます。
+    adstirVideoReward.load();
 
-	showButton = (Button) findViewById(show_button);
+    showButton = (Button) findViewById(show_button);
     showButton.setEnabled(false);
     showButton.setOnClickListener(new View.OnClickListener() {
       @Override
       public void onClick(View v) {
         // ボタンをタップした時に再生を開始します
         if (adstirVideoReward.canShow()) {
-          adstirVideoReward.show();
+            adstirVideoReward.show();
         }
       }
     });
@@ -314,26 +314,26 @@ protected void onCreate(Bundle savedInstanceState) {
 // 広告の一時停止等
 @Override
 protected void onResume() {
-	if(adstirVideoReward != null) {
-		adstirVideoReward.resume();
-	}
-	if(isRewarded) {
-		isRewarded = false;
-		Log.d(TAG, "Reward success.");
-	}
-	super.onResume();
+    if(adstirVideoReward != null) {
+        adstirVideoReward.resume();
+    }
+    if(isRewarded) {
+        isRewarded = false;
+        Log.d(TAG, "Reward success.");
+    }
+    super.onResume();
 }
 
 @Override
 protected void onPause() {
-	if(adstirVideoReward != null) adstirVideoReward.pause();
-	super.onPause();
+    if(adstirVideoReward != null) adstirVideoReward.pause();
+    super.onPause();
 }
 
 @Override
 protected void onDestroy() {
-	if(adstirVideoReward != null) adstirVideoReward.destroy();
-	super.onDestroy();
+    if(adstirVideoReward != null) adstirVideoReward.destroy();
+    super.onDestroy();
 }
 ```
 
