@@ -8,7 +8,6 @@
 * [[AdstirFullscreenView|AdstirFullscreenView-Class-Reference]]
 * [[AdstirFullscreenListener|AdstirFullscreenListener-Class-Reference]]
 
-
 ## ネイティブ広告
 * [[AdstirNativeAd|AdstirNativeAd-Class-Reference]]
 * [[AdstirNativeAdListener|AdstirNativeAdListener-Interface-Reference]]

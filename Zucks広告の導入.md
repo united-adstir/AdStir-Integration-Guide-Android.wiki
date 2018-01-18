@@ -24,10 +24,12 @@ apply plugin: 'com.android.application'
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "2.11.0"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+
+        // Zucksをご利用される場合は以下を追加してください。
         compile "com.ad-stir.mediationadapter:adstir-mediationadapter-zucks:${adstir_version}"
     }
 ```
 
 ### 2. 手動でSDKを追加した場合
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`ZucksAdNetworkSDK-4.6.0.jar`,`androidwebviewmediation-adapter-zucks.aar`を追加します。
-2. File -> Project Structure -> app -> Dependencies より`ZucksAdNetworkSDK-4.6.0`,`androidwebviewmediation-adapter-zucks`を追加します。
+1. File -> New -> New Module -> Import .JAR/.AAR Package より`ZucksAdNetworkSDK-x.x.x.jar`,`androidwebviewmediation-adapter-zucks.aar`を追加します。
+2. File -> Project Structure -> app -> Dependencies より`ZucksAdNetworkSDK-x.x.x`,`androidwebviewmediation-adapter-zucks`を追加します。
