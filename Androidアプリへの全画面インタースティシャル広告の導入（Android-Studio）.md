@@ -61,7 +61,7 @@ dependencies {
     // 利用するadstirのSDKバージョンを設定します
     def adstir_version = "2.11.0"
     compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-    // 全ての提携ネットワークが導入されます
+    // 全ての動画リワード広告と全画面インタースティシャル広告の提携ネットワークが導入されます
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
 
     // 以下のように、提携ネットワークを指定して導入することも可能です
