@@ -211,7 +211,7 @@ if(adstirInterstitial.canShow()){
 }
 ```
 
-## 動画リワード広告の実装例
+## 全画面インタースティシャル広告の実装例
 
 
 ```java
@@ -223,55 +223,66 @@ import com.ad_stir.interstitial.AdstirInterstitialListener;
 public class MainActivity extends AppCompatActivity {
   ...
   private AdstirInterstitial adstirInterstitial;
+  private Button showButton;
   ...
   // 全画面インタースティシャルのリスナーです
   private AdstirInterstitialListener listener = new AdstirInterstitialListener() {
     @Override
     public void onLoad(int spot_no) {
       // ロードが完了した時の処理を記述できます。
-      // この例では広告の読み込みが完了した際に再生を開始します。 
-      if(adstirInterstitial.canShow()){
-        adstirInterstitial.show();
-      }
+      // この例ではロードが完了した時に再生ボタンを有効にします。 
+      showButton.setEnabled(true);
     }
 
     @Override
     public void onFailed(int spot_no) {
-      // スタートが失敗した時にやりたい処理を記述できます。
+      // スタートが失敗した時の処理を記述できます。
     }
     @Override
     public void onStart(int spot_no) {
-      // 動画が再生された時にやりたい処理を記述できます。
+      // 動画が再生された時の処理を記述できます。
     }
     @Override
     public void onStartFailed(int spot_no) {
-      // 動画の再生が失敗した時にやりたい処理を記述できます。
+      // 動画の再生が失敗した時の処理を記述できます。
     }
     @Override
     public void onFinished(int spot_no) {
-      // 動画の再生が終了した時にやりたい処理を記述できます。
+      // 動画の再生が終了した時の処理を記述できます。
     }
     @Override
     public void onClose(int spot_no) {
-      // 動画が閉じられた時にやりたい処理を記述できます。
+      // 動画が閉じられた時の処理を記述できます。
     }
   };
 
   @Override
   // 広告の読み込み
   protected void onCreate(Bundle savedInstanceState) {
-	  super.onCreate(savedInstanceState);
-	  setContentView(R.layout.xxxx);
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.xxxx);
 
-	  // 使用する動画リワードと全画面インタースティシャルの全てのスポットIDについて、初期化処理を行います。
-	  int[] spotIds = { 1, 2 };
-	  AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
-	  // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
-	  adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 1);
-	  // 上で定義したリスナーを登録します。
-	  adstirInterstitial.setAdstirInterstitialListener(listener);
-	  // 広告を読み込みます。
-	  adstirInterstitial.load();
+    // 使用する動画リワードと全画面インタースティシャルの全てのスポットIDについて、初期化処理を行います。
+    int[] spotIds = { 1, 2 };
+    AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
+    // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
+    adstirInterstitial = new AdstirInterstitial(this, "MEDIA-xxxxxx", 1);
+    // 上で定義したリスナーを登録します。
+    adstirInterstitial.setAdstirInterstitialListener(listener);
+    // 広告を読み込みます。
+    adstirInterstitial.load();
+
+    showButton = (Button) findViewById(show_button);
+    showButton.setEnabled(false);
+    showButton.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        // ボタンをタップした時に再生を開始します
+        if (adstirInterstitial.canShow()) {
+          adstirInterstitial.show();
+        }
+      }
+    });
   }
 
   // 広告の一時停止等

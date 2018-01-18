@@ -247,22 +247,35 @@ private AdstirVideoReward adstirVideoReward;
 
 // リスナーの定義
 private AdstirVideoRewardListener listener = new AdstirVideoRewardListener() {
-	// 広告の読み込みが完了した際に再生を開始します。
-	public void onLoad(int spot_no) {
-	    if(adstirVideoReward.canShow()){
-	        adstirVideoReward.showRewardVideo();
-	    }
-	}
+    // 広告の読み込みが完了した際に再生を開始します。
+    public void onLoad(int spot_no) {
+      // ロードが完了した時の処理を記述できます。
+      // この例ではロードが完了した時に再生ボタンを有効にします。 
+      showButton.setEnabled(true);
+    }
 
-	public void onFailed(int spot_no) {}
-	public void onStart(int spot_no) {}
-	public void onStartFailed(int spot_no) {}
-	public void onFinished(int spot_no) {}
+	public void onFailed(int spot_no) {
+		// スタートが失敗した時の処理を記述できます。
+	}
+	public void onStart(int spot_no) {
+		// 動画が再生された時の処理を記述できます。
+	}
+	public void onStartFailed(int spot_no) {
+		// 動画の再生が失敗した時の処理を記述できます。
+	}
+	public void onFinished(int spot_no) {
+		// 動画の再生が終了した時の処理を記述できます。
+	}
 	public void onReward(int spot_no) {
+		// リワードが付与された時の処理を記述できます。
 		isRewarded = true;
 	}
-	public void onRewardCanceled(int spot_no) {}
-	public void onClose(int spot_no) {}
+	public void onRewardCanceled(int spot_no) {
+		// リワードが付与されなかった時の処理を記述できます。
+	}
+	public void onClose(int spot_no) {
+		// 動画が閉じられた時の処理を記述できます。
+	}
 };
 
 
@@ -283,7 +296,19 @@ protected void onCreate(Bundle savedInstanceState) {
 	// 上で定義したリスナーを登録します。
 	adstirVideoReward.setAdstirVideoRewardListener(listener);
 	// 広告を読み込みます。
-	adstirVideoReward.load();	
+	adstirVideoReward.load();
+
+	showButton = (Button) findViewById(show_button);
+    showButton.setEnabled(false);
+    showButton.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        // ボタンをタップした時に再生を開始します
+        if (adstirVideoReward.canShow()) {
+          adstirVideoReward.show();
+        }
+      }
+    });
 }
 
 // 広告の一時停止等
