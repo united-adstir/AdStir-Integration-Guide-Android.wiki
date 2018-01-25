@@ -64,6 +64,14 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep class rx.schedulers.TestScheduler { public <methods>; }
 -keep class rx.schedulers.Schedulers { public static ** test(); }
 
+# MOAT
+-dontwarn com.moat.**
+-keep class com.moat.** { public protected private *; }
+
+# Retrofit
+-dontwarn okio.**
+-dontwarn retrofit2.Platform$Java8
+
 # tapjoy
 -keep class com.tapjoy.** { *; }
 -keepattributes JavascriptInterface

@@ -21,14 +21,14 @@ Android4.1以上
 ネットワーク|Android version|容量(KB)\*
 ---|---|---
 AdCorsa|4.1〜|150
-AppLovin|4.1〜|400
-UnityAds|4.1〜|130
-Maio|4.1〜|80
-Vungle|4.1〜|1110
-TapJoy|4.3〜|770
-CAReward|4.1〜|460
-MoPub|4.1〜|850
-Nend|4.1〜|358
+AppLovin|4.1〜|150
+UnityAds|4.1〜|80
+Maio|4.1〜|30
+Vungle|4.1〜|940
+TapJoy|4.3〜|280
+CAReward|4.1〜|170
+MoPub|4.1〜|1100
+Nend|4.1〜|350
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。 
 
@@ -61,7 +61,7 @@ repositories {
 dependencies {
     ...
     // 利用するadstirのSDKバージョンを設定します
-    def adstir_version = "2.11.0"
+    def adstir_version = "2.11.1"
     compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
     // 全ての動画リワード広告と全画面インタースティシャル広告の提携ネットワークが導入されます
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
