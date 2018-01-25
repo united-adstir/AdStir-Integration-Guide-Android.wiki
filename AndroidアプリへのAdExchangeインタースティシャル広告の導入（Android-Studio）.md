@@ -14,13 +14,13 @@ Android 4.1 以上
 ネットワーク|Android version|容量(KB)\*
 ---|---|---
 AdCorsa|4.1〜|150
-AppLovin|4.2〜|400
-Maio|4.1〜|80
-Vungle|4.1〜|1110
-TapJoy|4.3〜|770
+AppLovin|4.1〜|150
+Maio|4.1〜|30
+Vungle|4.1〜|930
+TapJoy|4.3〜|280
 imobile|4.1〜|40
-MoPub|4.1〜|850
-Nend|4.1〜|358
+MoPub|4.1〜|1100
+Nend|4.1〜|350
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。
 
