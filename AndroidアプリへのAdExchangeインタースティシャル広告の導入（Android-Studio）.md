@@ -21,6 +21,7 @@ TapJoy|4.3〜|280
 imobile|4.1〜|40
 MoPub|4.1〜|1100
 Nend|4.1〜|350
+Mobvista|4.1〜|340
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。
 
@@ -49,12 +50,13 @@ repositories {
 dependencies {
     ...
     // 利用するadstirのSDKバージョンを設定します
-    def adstir_version = "2.11.1"
+    def adstir_version = "2.11.2"
     compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
     // 全ての提携ネットワークが導入されます
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
 
     // 以下のように、提携ネットワークをしてして導入することも可能です
+    // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-mobvista:${adstir_version}" // 2.11.2以上
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-adcorsa:${adstir_version}" // 2.10.2以上
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}"
     // compile "com.ad-stir.mediationadapter:adstir-mediationadapter-maio:${adstir_version}"

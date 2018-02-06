@@ -99,6 +99,17 @@ public static final ** CREATOR;
 -keep class net.nend.android.** { *; }
 -dontwarn net.nend.android.**
 
+# Mobvista
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.mobvista.** {*; }
+-keep interface com.mobvista.** {*; }
+-keep class android.support.v4.** { *; }
+-dontwarn com.mobvista.**
+-keep class **.R$* { public static final int mobvista*; }
+-keep class com.alphab.** {*; }
+-keep interface com.alphab.** {*; }
+
 ##### インタースティシャル広告を使用する場合には以下の設定も必要です。
 
 # imobile

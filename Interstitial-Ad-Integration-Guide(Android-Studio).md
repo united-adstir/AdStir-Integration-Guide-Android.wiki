@@ -17,6 +17,7 @@ Vungle|4.1〜|1,110
 TapJoy|4.3〜|770
 imobile|4.1〜|40
 MoPub|4.1〜|850
+Mobvista|4.1〜|340
 
 ## Setup
 

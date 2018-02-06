@@ -19,6 +19,7 @@ TapJoy|4.3〜|770
 CAReward|4.1〜|460
 MoPub|4.1〜|850
 Nend|4.1〜|358
+Mobvista|4.1〜|340
 
 ## Setup
 

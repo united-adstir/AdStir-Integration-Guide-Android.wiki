@@ -103,3 +103,26 @@ MoPubをご利用の場合は以下も記述してください。
 <activity android:name="com.mopub.mobileads.RewardedMraidActivity"
     android:configChanges="keyboardHidden|orientation|screenSize" />
 ```
+
+Mobvistaをご利用の場合は以下も記述してください。
+
+```xml
+<activity
+    android:name="com.mobvista.msdk.activity.MVCommonActivity"
+    android:configChanges="keyboard|orientation"
+    android:screenOrientation="portrait"
+    android:theme="@android:style/Theme.NoTitleBar" >
+</activity>
+
+<service android:name="com.mobvista.msdk.shell.MVService" >
+    <intent-filter>
+        <action android:name="com.mobvista.msdk.download.action" />
+    </intent-filter>
+</service>
+
+<activity
+    android:name="com.mobvista.msdk.reward.player.MVRewardVideoActivity"
+    android:configChanges="orientation|keyboardHidden|screenSize"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+/>
+```
