@@ -8,6 +8,29 @@
 
 Android 2.3.3 or later.
 
+## Native Ads Guideline
+
+### Sponsor notation
+
+Make sure to indicate that it is an Advertisement.
+Please send the displayed Advertisement notation at the time of request.
+
+GOOD Example:
+
+* "PR"
+* "Sponsored Advertisement"
+* "Sponsored"
+* "Advertisement"
+* "AD"
+
+BAD Example(Display misunderstanding Ads as contents):
+
+* "Recommended"
+* "Recommended Apps"
+* "Recommended Info"
+* "Featured"
+* "Suggrested"
+
 ## Setup
 
 ### Before integration
