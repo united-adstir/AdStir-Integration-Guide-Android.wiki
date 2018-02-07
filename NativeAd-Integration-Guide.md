@@ -23,9 +23,14 @@ Prease refer to [[here|MoPub-Ad-Intergration]].
 
 ## Integration
 
-1. ロード
-1. インプレッション
-1. 広告破棄
+Create a View to display Native Ads and get Native Ads in the next steps.
+
+1. Create AdstirNativeAd instances
+1. Setting sponsor notation prescribed in the guideline
+1. Set up a Listener to receive Native Ad response
+1. Mapping Native Ads
+1. Load Native Ads
+1. Destroy Native Ads
 
 ### 1. Create AdstirNativeAd instances
 
@@ -109,6 +114,18 @@ Start Native Ads request.
 
 ```java
 nativead.getAd();
+```
+
+### 6. Destroy Native Ads
+
+Destroy AdstirNativeAd with onDestroy().
+
+```java
+@Override
+protected void onDestroy() {
+    nativead.destroy();
+    super.onDestroy();
+}
 ```
 
 ### Implementation Sample
