@@ -31,6 +31,40 @@ BAD Example(Display misunderstanding Ads as contents):
 * "Featured"
 * "Suggrested"
 
+### Icon Image
+
+* It is free layout by scaling. Please do not display in size extremely low visibility.
+* Prohibit changing aspect ratio and trimming.
+* Circular and Rectangular icon images may be provided.
+
+### Title
+
+* 20 characters or more.(About 30 characters are recommended)
+
+### Description
+
+* 20 characters or more.(About 100 characters are recommended)
+
+### Banner Image
+
+* It is free layout by scaling. Please do not display in size extremely low visibility.
+* Prohibit changing aspect ratio and trimming.
+
+### Rating
+
+* Rating from 0 to 5.
+* It may differ from the number of ratings in the app store.
+
+### CTA(Call To Action) Button Text
+
+* "Install" "Buy" and other materials. It can not be edited.
+
+### Other provisions
+
+* DO NOT include other content in the click area.
+* Please make sure that each advertisement material is viewable.
+* Be sure to use the requested advertisement material.
+
 ## Setup
 
 ### Before integration
@@ -223,4 +257,4 @@ protected void onDestroy() {
 
 ## Class Reference
 
-See also [[API Reference|AdStirAds-API-Reference#動画視聴型インセンティブ広告]].
+See also [[API Reference|AdStirAds-API-Reference#ネイディブ広告]].
