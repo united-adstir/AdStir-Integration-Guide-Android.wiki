@@ -17,7 +17,32 @@ apply plugin: 'com.android.application'
     }
 ```
 
-## Download SDK
+## Add SDK
+
+Please add SDK to the project with reference to `Write to build.gradle` or `Add SDK manually`.
+
+### Write to build.gradle
+
+Add the following code to your application’s build.gradle.
+
+```
+repositories {
+    jcenter()
+    maven { url 'http://cdnp.ad-stir.com/m2' }
+}
+dependencies {
+    compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
+
+    // You will need to change the version number to the adstir SDK version
+    def adstir_version = "2.11.2"
+    compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+}
+```
+
+
+### Add SDK manually
+
+#### Download SDK
 1. Please log in to our dashboard and open `Get SDK/Code` page.
 ![Step 2-1](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_tutorial_01.png)
 
@@ -26,7 +51,16 @@ apply plugin: 'com.android.application'
 3. Check `Media ID` and `Ad Unit No.` in `SDK Parameter` section.
 ![Step2-3](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_tutorial_02_aar.png)
 
-### ProGuard rules
+#### Add SDK
+
+1. Unzip downloaded file
+1. Select menu `File` -> `New` -> `New Module` -> `Import JAR / AAR Package`
+1. Select library from package.
+1. Open `Project Structure` (`File` -> `Project Structure`)
+1. Select `app` tab, and add dependency for library that imported.
+
+
+## ProGuard rules
 If you are using ProGuard, please add following rules to `proguard-rules.pro` (or any other configuration file).
 
 ```

@@ -1,0 +1,186 @@
+
+## Important: About SDK Update
+
+**When update the SDK, strongly recommended update all files in SDK package.**
+
+
+## Supported OS version
+
+Android 2.3.3 or later.
+
+## Setup
+
+### Before integration
+
+Please see [[Initial-Setting|Initial-Setting(Android-Studio)]] to setup.
+
+
+### For MoPub Ads integration
+
+Before MoPub Ad integration, please contact your account manager or contact from [Contact Form](https://ad-stir.com/contact).
+
+Prease refer to [[here|MoPub-Ad-Intergration]].
+
+## Integration
+
+1. ロード
+1. インプレッション
+1. 広告破棄
+
+### 1. Create AdstirNativeAd instances
+
+Create AdstirNativeAd instances with using `Media ID` and `Ad Unit No` obtained from dashboard
+
+```java
+AdstirNativeAd nativead = new AdstirNativeAd(activity,"MEDIA ID",Ad Unit No);
+```
+
+### 2. Setting sponsor notation prescribed in the guideline
+
+```java
+nativead.setSponsoredText("PR");
+```
+
+### 3. Set up a Listener to receive Native Ad response
+
+Receive native ads with a listener.
+
+```java
+nativead.setListener(new AdstirNativeAdListener(){
+        public void onReceive(final AdstirNativeAdResponse response){
+            nativeAd = response;
+        }
+        public void onFailed(){
+            // Failed to get Native Ads;
+        }
+});
+```
+
+### 4. Mapping Native Ads
+
+Mapping Native Ads.
+Call the "impression()" when displaying Native Ads.
+
+```java
+// All AdstirNativeAdListener methods work on background threads.
+runOnUiThread(new Runnable(){
+    public void run(){
+        // title
+        TextView titleView = (TextView) findViewById(R.id.xxxx);
+        titleView.setText(response.getTitle());
+        // description
+        TextView descriptionView = (TextView) findViewById(R.id.xxxx);
+        descriptionView.setText(response.getDescription());
+        // icon
+        ImageView iconView = (ImageView) findViewById(R.id.xxxx);
+        response.bindIconToImageView(NativeActivity.this, iconView);
+        // image
+        ImageView imageView = (ImageView) findViewById(R.id.xxxx);
+        response.bindImageToImageView(NativeActivity.this, imageView);
+        imageView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                response.click();
+            }
+        });
+        // rate
+        TextView rateText = (TextView) findViewById(R.id.xxxx);
+        rateText.setText("rate : " + String.valueOf(response.getRating()));
+        // CTA
+        Button cta = (Button) findViewById(R.id.native_cta);
+        cta.setText(response.getCta());
+        cta.setOnClickListener( new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                response.click();
+            }
+        });
+    }
+});
+
+:
+:
+response.impression();
+```
+
+### 5. Load Native Ads
+
+Start Native Ads request.
+
+```java
+nativead.getAd();
+```
+
+### Implementation Sample
+
+```java
+private AdstirNativeAd nativead;
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.xxxx);
+
+    // Create AdstirNativeAd instances
+    nativead = new AdstirNativeAd(activity,"Media ID",Ad Unit No);
+    // Sponsor notation prescribed in the guideline
+    nativead.setSponsoredText("PR");
+    // Set up a Listener to receive Native Ad response
+    nativead.setListener(new AdstirNativeAdListener(){
+        public void onReceive(final AdstirNativeAdResponse response){
+        // All AdstirNativeAdListener methods work on background threads.
+            runOnUiThread(new Runnable(){
+                public void run(){
+                    // title
+                    TextView titleView = (TextView) findViewById(R.id.xxxx);
+                    titleView.setText(response.getTitle());
+                    // description
+                    TextView descriptionView = (TextView) findViewById(R.id.xxxx);
+                    descriptionView.setText(response.getDescription());
+                    // icon
+                    ImageView iconView = (ImageView) findViewById(R.id.xxxx);
+                    response.bindIconToImageView(NativeActivity.this, iconView);
+                    // image
+                    ImageView imageView = (ImageView) findViewById(R.id.xxxx);
+                    response.bindImageToImageView(NativeActivity.this, imageView);
+                    imageView.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            response.click();
+                        }
+                    });
+                    // rate
+                    TextView rateText = (TextView) findViewById(R.id.xxxx);
+                    rateText.setText("rate : " + String.valueOf(response.getRating()));
+                    // CTA
+                    Button cta = (Button) findViewById(R.id.native_cta);
+                    cta.setText(response.getCta());
+                    cta.setOnClickListener( new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            response.click();
+                        }
+                    });
+                }
+            });
+            // Call the "impression()" when displaying Native Ads.
+            response.impression();
+        }
+        public void onFailed(){
+            // Failed to get Native Ads;
+        }
+    });
+    // Start Native Ads request.
+    nativead.getAd();
+}
+
+@Override
+protected void onDestroy() {
+    nativead.destroy();
+    super.onDestroy();
+}
+```
+
+## Class Reference
+
+See also [[API Reference|AdStirAds-API-Reference#動画視聴型インセンティブ広告]].
