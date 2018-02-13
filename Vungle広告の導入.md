@@ -1,0 +1,102 @@
+## 対応OS
+
+Vungleは4.1以上の端末に配信されます。
+
+## 対応SDKの準備
+
+バンドル版の入手は、担当または[お問い合わせフォーム](https://ja.ad-stir.com/contact "お問い合わせフォーム")よりご連絡ください。
+
+## プロジェクトへSDKの追加
+
+初期設定でbuild.gradleへ記述してSDKを追加した場合は1.で、手動でSDKを追加した場合は2.でプロジェクトへSDKを追加します。
+
+### 1. build.gradleへ記述してSDKを追加した場合
+
+アプリケーションのモジュールディレクトリにある`build.gradle`を開き、`repositories`セクションを追加し、`dependencies`セクションへ以下のように追記します。
+バージョンは[[変更履歴|変更履歴]]よりご選択ください。
+
+```gradle
+apply plugin: 'com.android.application'
+    ...
+
+    repositories {
+        jcenter()
+        maven { url 'http://cdnp.ad-stir.com/m2' }
+    }
+    dependencies {
+        compile 'com.google.android.gms:play-services-ads:x.x.x'
+
+        // 利用するadstirのSDKバージョンを設定します
+        def adstir_version = "2.11.3"
+        compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}"
+    }
+```
+
+### 2. 手動でSDKを追加した場合
+1. File -> New -> New Module -> Import .JAR/.AAR Package より以下のファイルを追加します。
+   * `publisher-sdk-android-x.x.x.jar`
+   * `adapter-rxjava-x.x.x.jar`
+   * `converter-gson-x.x.x.jar`
+   * `dagger-x.x.jar`
+   * `eventbus-x.x.x.jar`
+   * `javax.inject-x.jar`
+   * `okhttp-x.x.x.jar`
+   * `okio-x.x.x.jar`
+   * `retrofit-x.x.x.jar`
+   * `rxandroid-x.x.x.jar`
+   * `rxjava-x.x.x.jar`
+   * `androidwebviewmediation-adapter-vungle.aar`
+2. File -> Project Structure -> app -> Dependencies より以下のファイルを追加します。
+   * `publisher-sdk-android-x.x.x`
+   * `adapter-rxjava-x.x.x`
+   * `converter-gson-x.x.x`
+   * `dagger-x.x`
+   * `eventbus-x.x.x`
+   * `javax.inject-x`
+   * `okhttp-x.x.x`
+   * `okio-x.x.x`
+   * `retrofit-x.x.x`
+   * `rxandroid-x.x.x`
+   * `rxjava-x.x.x`
+   * `androidwebviewmediation-adapter-vungle`
+
+### ProGuardの設定
+ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
+この記述が無い場合、adstirの機能を正常に利用することができません。
+
+```
+-dontwarn com.vungle.**
+-dontnote com.vungle.**
+-keep class com.vungle.** { *; }
+-keep class javax.inject.*
+
+# GreenRobot
+-dontwarn de.greenrobot.event.util.**
+
+# RxJava
+-dontwarn rx.internal.util.unsafe.**
+-keepclassmembers class rx.internal.util.unsafe.*ArrayQueue*Field* {
+   long producerIndex;
+   long consumerIndex;
+}
+-keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueProducerNodeRef {
+   rx.internal.util.atomic.LinkedQueueNode producerNode;
+}
+-keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueConsumerNodeRef {
+   rx.internal.util.atomic.LinkedQueueNode consumerNode;
+}
+-keep class rx.schedulers.Schedulers { public static <methods>; }
+-keep class rx.schedulers.ImmediateScheduler { public <methods>; }
+-keep class rx.schedulers.TestScheduler { public <methods>; }
+-keep class rx.schedulers.Schedulers { public static ** test(); }
+
+# MOAT
+-dontwarn com.moat.**
+-keep class com.moat.** { public protected private *; }
+
+# Retrofit
+-dontwarn okio.**
+-dontwarn retrofit2.Platform$Java8
+
+```
