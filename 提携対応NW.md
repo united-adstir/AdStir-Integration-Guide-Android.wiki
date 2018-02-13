@@ -1,0 +1,60 @@
+# 提携対応ネットワークについて
+
+各広告には下記のネットワークが対応しています。
+
+ネットワーク|最低動作<br>OSversion|容量(KB)\*| バナー | スワイプ<br>インタースティシャル | ネイティブ | 動画リワード | 全画面<br>インタースティシャル
+---|---|---|---|---|---|---|---
+AdCorsa|4.1〜|150 | - | - | - | ○ | ○
+AppLovin|4.1〜|150| - | - | - | ○ | ○
+UnityAds|4.1〜|80 | - | - | - | ○ | -
+Maio|4.1〜|30 | - | - | - | ○ | ○
+Vungle|4.1〜|940 | - | - | - | ○ | ○
+TapJoy|4.3〜|280 | - | - | - | ○ | ○
+CAReward|4.1〜|170| - | - | - | ○ | -
+MoPub|4.1〜|1100| ○ | ○ | ○ | ○ | ○
+Nend|4.1〜|350 | - | - | - | ○ | ○
+Mobvista|4.1〜|340 | - | - | - | ○ | ○
+imobile|4.1〜|40 | - | - | - | - | ○
+Zucks| 4.4〜| 30 | - | ○ | - | - | -
+
+\* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。
+
+\* Android versionに記載されているバージョン未満の端末の場合、別のネットワークが選択されます。
+
+## 各広告ネットワークの導入
+
+以下のリンクから、導入を行なってください。
+動画リワード/全画面インタースティシャルをご利用される場合は、こちらの設定を行うことで、動画リワード/全画面インタースティシャルで利用する広告ネットワークが導入されます。
+
+* [[AdCorsa広告の導入|AdCorsa広告の導入]]
+* [[AppLovin広告の導入|AppLovin広告の導入]]
+* [[CAReward広告の導入|CAReawrd広告の導入]]
+* [[imobile広告の導入|imobile広告の導入]]
+* [[Maio広告の導入|Maio広告の導入]]
+* [[Mobvista広告の導入|Mobvista広告の導入]]
+* [[MoPub広告の導入|MoPub広告の導入]]
+* [[Nend広告の導入|Nend広告の導入]]
+* [[TapJoy広告の導入|TapJoy広告の導入]]
+* [[UnityAds広告の導入|UnityAds広告の導入]]
+* [[Vungle広告の導入|Vungle広告の導入]]
+* [[Zucks広告の導入|Zucks広告の導入]]
+
+### 動画広告をまとめて導入する
+
+app/build.gradle に以下のように記述することで動画リワード/全画面インタースティシャルで利用できるネットワークがプロジェクトに組み込まれます。
+
+```gradle
+repositories {
+  maven { url 'http://cdnp.ad-stir.com/m2' }
+  jcenter()
+}
+
+dependencies {
+    ...
+    // 利用するadstirのSDKバージョンを設定します
+    def adstir_version = "2.11.3"
+    compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    // 全ての動画リワード広告と全画面インタースティシャル広告の提携ネットワークが導入されます
+    compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
+}
+```
