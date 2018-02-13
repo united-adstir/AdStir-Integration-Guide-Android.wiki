@@ -1,10 +1,11 @@
 # FAQ
 
-* [[ログに The adcolony API is not available while Adcolony is disabled. と表示される|FAQ#ログに The adcolony API is not available while Adcolony is disabled. と表示される]]
+* [[ログに The adcolony API is not available while Adcolony is disabled. と表示される|FAQ#ログに-the-adcolony-api-is-not-available-while-adcolony-is-disabled-と表示される]]
 * [[レポートに表示回数が反映されません|FAQ#レポートに表示回数が反映されません]]
-* [[java.lang.ClassNotFoundExceptionが発生します|FAQ#java.lang.ClassNotFoundExceptionが発生します]]
+* [[java.lang.ClassNotFoundExceptionが発生します|FAQ#javalangclassnotfoundexceptionが発生します]]
+* [[Unable to find AppLovin SDK key. というエラーが出る|FAQ#unable-to-find-applovin-sdk-key-というエラーが出る]]
 * [[adstirが利用して入るライブラリと、プロジェクト内で使用して入るライブラリのバージョンが異なり、ビルドできません|FAQ#adstirが利用して入るライブラリと、プロジェクト内で使用して入るライブラリのバージョンが異なり、ビルドできません]]
-* [[SDKのバージョンの確認方法を教えてください|FAQ#SDKのバージョンの確認方法を教えてください]]
+* [[SDKのバージョンの確認方法を教えてください|FAQ#sdkのバージョンの確認方法を教えてください]]
 * [[ネイティブ広告でアイコンもしくはバナーが表示されません|FAQ#ネイティブ広告でアイコンもしくはバナーが表示されません]]
 
 *** 
