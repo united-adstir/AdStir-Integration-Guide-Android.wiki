@@ -1,4 +1,5 @@
-# FAQ
+よくあるご質問です。
+こちらでも解決しない場合は、お気軽に[お問い合わせ](https://ja.ad-stir.com/contact "お問い合わせ")ください。
 
 * [[ログに The adcolony API is not available while Adcolony is disabled. と表示される|FAQ#ログに-the-adcolony-api-is-not-available-while-adcolony-is-disabled-と表示される]]
 * [[レポートに表示回数が反映されません|FAQ#レポートに表示回数が反映されません]]
@@ -57,5 +58,3 @@ MraidWebView.getSDKVersion();
 
 使用しているメソッドをお間違えでないか確認してください。
 アイコン画像は`bindIconToImageView`、バナー画像は`bindImageToImageView`でImageViewに結びつけることができます。
-
-それでも解決しない場合は、お気軽に[お問い合わせ](https://ja.ad-stir.com/contact "お問い合わせ")ください。
