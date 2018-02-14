@@ -16,6 +16,8 @@ Nend|4.1〜|350 | - | - | - | ○ | ○
 Mobvista|4.1〜|340 | - | - | - | ○ | ○
 imobile|4.1〜|40 | - | - | - | - | ○
 Zucks| 4.4〜| 30 | - | ○ | - | - | -
+AmazonAds| 2.3.3〜|  | ○ | - | - | - | -
+Appnext| 4.0〜|  | ○ | - | - | - | -
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。
 
@@ -38,11 +40,25 @@ Zucks| 4.4〜| 30 | - | ○ | - | - | -
 * [[UnityAds広告の導入|UnityAds広告の導入]]
 * [[Vungle広告の導入|Vungle広告の導入]]
 * [[Zucks広告の導入|Zucks広告の導入]]
+* [[AmazonAds広告の導入|AmazonAds広告の導入]]
+* [[Appnext広告の導入|Appnext広告の導入]]
+
 
 ### 動画広告をまとめて導入する
 
-app/build.gradle に以下のように記述することで動画リワード/全画面インタースティシャルで利用できるネットワークがプロジェクトに組み込まれます。
-バージョンは[[変更履歴|変更履歴]]よりご選択ください。
+app/build.gradle に以下のように記述することで動画リワード/全画面インタースティシャルで利用できる以下のネットワークがプロジェクトに組み込まれます。バージョンは[[変更履歴|変更履歴]]よりご選択ください。
+
+* AdCorsa
+* AppLovin
+* UnityAds
+* Maio
+* Vungle
+* TapJoy
+* CAReward
+* MoPub
+* Nend
+* Mobvista
+* imobile
 
 ```gradle
 repositories {
