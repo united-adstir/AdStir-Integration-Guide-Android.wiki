@@ -39,7 +39,7 @@ apply plugin: 'com.android.application'
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`adcolony.jar`,`androidwebviewmediation-adapter-adcolony.aar`を追加します。
 2. File -> Project Structure -> app -> Dependencies より`adcolony`,`androidwebviewmediation-adapter-adcolony`を追加します。
 3. armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
-![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](wiki/images/jni_libs.png)
+![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](images/jni_libs.png)
 
 ### ProGuardの設定
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
