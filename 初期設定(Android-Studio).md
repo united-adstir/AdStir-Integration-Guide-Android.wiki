@@ -1,3 +1,9 @@
+以下の手順で初期設定を行います。
+
+1. [[Google Play serviceのセットアップ|初期設定(Android Studio)#google-play-serviceのセットアップ]]
+1. [[プロジェクトへSDKの導入|初期設定(Android Studio)#プロジェクトへsdkの導入]]
+1. [[ProGuardの設定|初期設定(Android Studio)#proguardの設定]]
+
 ## Google Play serviceのセットアップ
 本SDKでは、[Google Play services](https://developer.android.com/google/play-services/index.html)の機能を使用しているため、セットアップが必要です。
 
@@ -26,7 +32,7 @@ apply plugin: 'com.android.application'
 
 ## プロジェクトへSDKの導入
 
-`build.gradleへ記述してSDKを追加`もしくは`手動でSDKを追加`からプロジェクトへSDKを追加してください。
+[[build.gradleへ記述してSDKを追加|初期設定(Android Studio)#buildgradleへ記述してsdkを追加]]もしくは[[手動でSDKを追加|初期設定(Android Studio)#手動でsdkを追加]]からプロジェクトへSDKを追加してください。
 
 ### build.gradleへ記述してSDKを追加
 
@@ -49,6 +55,10 @@ apply plugin: 'com.android.application'
     }
 ```
 
+次は[[ProGuardの設定|初期設定(Android Studio)#proguardの設定]]を行なってください。
+
+***
+
 ### 手動でSDKを追加
 
 #### SDKの準備
@@ -67,13 +77,10 @@ apply plugin: 'com.android.application'
 1. 「File -> Project Structure -> app -> Dependencies」に、2.でインポートしたモジュールを追加してください。
 ![Step 3-2](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/images/Adstir_sdk_install_02.png)
 
-#### AndroidManifest.xmlの設定
-AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[動画視聴型広告使用時のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEAndroidManifest.xml)を参考に実装をお願いいたします。
-
 ## ProGuardの設定
 
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。
-この記述が無い場合、AdStirの機能を正常に利用することができません。
+この記述が無い場合、addtirの機能を正常に利用することができません。
 また、動画視聴型広告を導入される場合は、[動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A#careward%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%95%E3%82%8C%E3%82%8B%E9%9A%9B%E3%81%AB%E3%81%AF%E4%BB%A5%E4%B8%8B%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%92%E5%BF%85%E3%81%9A%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)よりCARewardの設定を必ず追記してください。
 
 ```proguard
