@@ -64,7 +64,7 @@ AdstirVideoAds.init(this, "MEDIA-xxxxxx", spotIds);
 `AdstirVideoReward`のインスタンスを生成します。
 ```java
 // スポットIDごとにインスタンスを生成します。ここでは1についてのみ生成します。
-AdstirVideoReward adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx", 2);
+AdstirVideoReward adstirVideoReward = new AdstirVideoReward(this, "MEDIA-xxxxxx", 1);
 ```
 
 ### 4.リスナーの生成
