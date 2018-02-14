@@ -8,25 +8,14 @@ Android 2.3.3 以降
 - 320x100
 - 300x250
 
+## 対応提携ネットワークについて
+
+提携対応ネットワークについては[[こちら|提携対応NW]]をご覧ください。
+
 ## 初期設定
-Google Play Servicesの設定、およびSDKの取得については[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご覧ください。
 
-また、AAR版を使う場合には自動的にマージされるため設定は必要ありませんが、JAR版を使用される場合には、こちらの[バナー広告のAndroidManifest.xml](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E3%83%90%E3%83%8A%E3%83%BC%E5%BA%83%E5%91%8A%E3%81%AEAndroidManifest%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参考に実装をお願いいたします。
-
-
-### Amazonモバイル広告を利用される場合
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`amazon-ads-[version].jar`,`androidwebviewmediation-adapter-amazon.aar`を追加します。
-1. File -> Project Structure -> app -> Dependencies より`amazon-ads-[version]`,`androidwebviewmediation-adapter-amazon`を追加します。
-
-ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
-```
--dontwarn com.amazon.**
--keep class com.amazon.** {*;}
-```
-
-
-### MoPubを利用される場合
-[[こちら|MoPub広告の導入]]をご覧ください。
+[[初期設定|初期設定(Android Studio)]]をご覧になり、adstir SDKをプロジェクトへ導入してください。
+__提携対応ネットワークを導入する場合は[[こちら|提携対応NW#各広告ネットワークの導入]]を参考に提携対応ネットワークを導入してください。__
 
 ## 広告の設置
 実装方法の詳細については[こちら](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start)を参照してください。
@@ -107,42 +96,8 @@ public class MainActivity extends AppCompatActivity {
         mPublisherAdView.loadAd(adRequest);
     }
 }
-
 ```
 
-## よくある質問
+## よくあるご質問
 
-### 初回読み込み時だけ広告が表示されない(Cocos2d-x)
-
-以下のようにsetAdListenerを設定し、onAdLoaded(広告読み込み完了)時にView.GONE、View.VISIBLEを切り替えることで、表示されるようになります。
-
-```java
-mPublisherAdView.setAdListener(new AdListener() {
-    @Override
-    public void onAdLoaded() {
-        super.onAdLoaded();
-        mPublisherAdView.setVisibility(View.GONE);
-        mPublisherAdView.setVisibility(View.VISIBLE);
-        mPublisherAdView.setAdListener(null);
-    }
-});
-mPublisherAdView.loadAd(adRequest);
-```
-
-### 広告が表示されない
-
-ログをご確認ください。以下のようなログが出力されていた場合、adstir SDKが上手く導入されていない可能性がございますので、[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご確認していただき、adstir SDKが導入されているかをご確認ください。
-
-```
-Could not instantiate custom event adapter: com.ad_stir.webview.AdstirWebViewMediationAdapter. com.ad_stir.webview.AdstirWebViewMediationAdapter
-```
-
-## 更新履歴
-
-### 2017年8月9日
-
- * MoPubをご利用時の設定を追記しました。
-
-### 2016年10月18日
-
- * よくある質問を追加しました。
+[[FAQ|FAQ]]をご覧ください。

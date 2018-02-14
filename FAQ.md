@@ -8,6 +8,8 @@
 * [[adstirが利用して入るライブラリと、プロジェクト内で使用して入るライブラリのバージョンが異なり、ビルドできません|FAQ#adstirが利用して入るライブラリと、プロジェクト内で使用して入るライブラリのバージョンが異なり、ビルドできません]]
 * [[SDKのバージョンの確認方法を教えてください|FAQ#sdkのバージョンの確認方法を教えてください]]
 * [[ネイティブ広告でアイコンもしくはバナーが表示されません|FAQ#ネイティブ広告でアイコンもしくはバナーが表示されません]]
+* [[Cocos2d-xでAdExchangeバナー広告の初回読み込み時だけ広告が表示されない|FAQ#cocos2d-xでadexchangeバナー広告の初回読み込み時だけ広告が表示されない]]
+* [[AdExchangeで広告が表示されない|FAQ#adexchangeで広告が表示されない]]
 
 *** 
 
@@ -58,3 +60,28 @@ MraidWebView.getSDKVersion();
 
 使用しているメソッドをお間違えでないか確認してください。
 アイコン画像は`bindIconToImageView`、バナー画像は`bindImageToImageView`でImageViewに結びつけることができます。
+
+## Cocos2d-xでAdExchangeバナー広告の初回読み込み時だけ広告が表示されない
+
+以下のようにsetAdListenerを設定し、onAdLoaded(広告読み込み完了)時にView.GONE、View.VISIBLEを切り替えることで、表示されるようになります。
+
+```java
+mPublisherAdView.setAdListener(new AdListener() {
+    @Override
+    public void onAdLoaded() {
+        super.onAdLoaded();
+        mPublisherAdView.setVisibility(View.GONE);
+        mPublisherAdView.setVisibility(View.VISIBLE);
+        mPublisherAdView.setAdListener(null);
+    }
+});
+mPublisherAdView.loadAd(adRequest);
+```
+
+### AdExchangeで広告が表示されない
+
+ログをご確認ください。以下のようなログが出力されていた場合、adstir SDKが上手く導入されていない可能性がございますので、[初期設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A(Android-Studio))をご確認していただき、adstir SDKが導入されているかをご確認ください。
+
+```
+Could not instantiate custom event adapter: com.ad_stir.webview.AdstirWebViewMediationAdapter. com.ad_stir.webview.AdstirWebViewMediationAdapter
+```
