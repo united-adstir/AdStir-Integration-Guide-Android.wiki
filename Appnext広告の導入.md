@@ -27,7 +27,7 @@ apply plugin: 'com.android.application'
         compile 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
-        def adstir_version = "2.11.3"
+        def adstir_version = "x.x.x"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
         compile "com.ad-stir.mediationadapter:adstir-mediationadapter-appnext:${adstir_version}"
     }

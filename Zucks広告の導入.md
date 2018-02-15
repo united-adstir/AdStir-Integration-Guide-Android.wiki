@@ -9,6 +9,7 @@
 ### 1. build.gradleへ記述してSDKを追加した場合
 
 アプリケーションのモジュールディレクトリにある`build.gradle`を開き、`repositories`セクションを追加し、`dependencies`セクションへ以下のように追記します。
+バージョンは[[変更履歴|変更履歴]]よりご選択ください。
 
 ```gradle
 apply plugin: 'com.android.application'
@@ -22,7 +23,7 @@ apply plugin: 'com.android.application'
         compile 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
-        def adstir_version = "2.11.2"
+        def adstir_version = "x.x.x"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
 
         // Zucksをご利用される場合は以下を追加してください。
