@@ -34,8 +34,8 @@ apply plugin: 'com.android.application'
 ```
 
 ### 2. 手動でSDKを追加した場合
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`applovin-sdk-x.x.x.jar`,`androidwebviewmediation-adapter-mopub.aar`を追加します。
-2. File -> Project Structure -> app -> Dependencies より`applovin-sdk-x.x.x`,`androidwebviewmediation-adapter-adcorsa`を追加します。
+1. File -> New -> New Module -> Import .JAR/.AAR Package より`applovin-sdk-x.x.x.jar`,`androidwebviewmediation-adapter-applovin.aar`を追加します。
+2. File -> Project Structure -> app -> Dependencies より`applovin-sdk-x.x.x`,`androidwebviewmediation-adapter-applovin`を追加します。
 
 ### ProGuardの設定
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  

@@ -34,8 +34,8 @@ apply plugin: 'com.android.application'
 ```
 
 ### 2. 手動でSDKを追加した場合
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`maio.jar`,`androidwebviewmediation-adapter-nend.aar`を追加します。
-2. File -> Project Structure -> app -> Dependencies より`maio`,`androidwebviewmediation-adapter-nend`を追加します。
+1. File -> New -> New Module -> Import .JAR/.AAR Package より`maio.jar`,`androidwebviewmediation-adapter-maio.aar`を追加します。
+2. File -> Project Structure -> app -> Dependencies より`maio`,`androidwebviewmediation-adapter-maio`を追加します。
 
 ### ProGuardの設定
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
