@@ -29,7 +29,7 @@ apply plugin: 'com.android.application'
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "x.x.x"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-adrorsa:${adstir_version}"
+        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-adcorsa:${adstir_version}"
     }
 ```
 
