@@ -25,8 +25,6 @@ apply plugin: 'com.android.application'
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "x.x.x"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-
-        // Zucksをご利用される場合は以下を追加してください。
         compile "com.ad-stir.mediationadapter:adstir-mediationadapter-mobvista:${adstir_version}"
     }
 ```
