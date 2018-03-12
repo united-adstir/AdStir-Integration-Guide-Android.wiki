@@ -30,6 +30,15 @@ apply plugin: 'com.android.application'
         def adstir_version = "x.x.x"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
         compile "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
+
+        // ご利用されているSupport Libraryのバージョンを記述してください
+        // 28系では動作しない可能性があります。
+        def support_library_version = "x.x.x"
+        configurations.all {
+            resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
+            resolutionStrategy.force "com.android.support:support-v4:${support_library_version}"
+            resolutionStrategy.force "com.android.support:support-annotations:${support_library_version}"
+        }
     }
 ```
 
