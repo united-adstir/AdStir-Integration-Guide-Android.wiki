@@ -34,7 +34,6 @@ apply plugin: 'com.android.application'
         compile "com.ad-stir.mediationadapter:adstir-mediationadapter-nend:${adstir_version}"
 
         // ご利用されているSupport Libraryのバージョンを記述してください
-        // 28系は非推奨です。
         def support_library_version = "x.x.x"
         configurations.all {
             resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"

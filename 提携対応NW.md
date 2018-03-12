@@ -48,8 +48,6 @@ Appnext| 4.0〜| 170 | ○ | - | - | - | -
 
 app/build.gradle に以下のように記述することで動画リワード/全画面インタースティシャルで利用できる以下のネットワークがプロジェクトに組み込まれます。バージョンは[[変更履歴|変更履歴]]よりご選択ください。
 
-Android Support Library 28系は非推奨です。
-
 * AdCorsa
 * AppLovin
 * UnityAds
@@ -77,7 +75,6 @@ dependencies {
     compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
 
     // ご利用されているSupport Libraryのバージョンを記述してください
-    // 28系は非推奨です。
     def support_library_version = "x.x.x"
     configurations.all {
         resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
