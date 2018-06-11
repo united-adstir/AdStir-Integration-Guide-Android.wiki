@@ -41,7 +41,7 @@ AppLovinのSDKが出力している「AndroidManifest.xmlにAppLovinで発行し
 ## adstirが利用して入るライブラリと、プロジェクト内で使用して入るライブラリのバージョンが異なり、ビルドできません
 
 ```gradle
-compile("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}") {
+implementation("com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}") {
     exclude group: 'グループ名', module: 'モジュール名'
 }
 ```

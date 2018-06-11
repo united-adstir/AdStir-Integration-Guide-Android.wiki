@@ -20,12 +20,12 @@ repositories {
     maven { url 'http://cdnp.ad-stir.com/m2' }
 }
 dependencies {
-    compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
+    implementation 'com.google.android.gms:play-services-ads-lite:x.x.x'
 
     // You will need to change the version number to the adstir SDK version
-    def adstir_version = "2.11.2"
-    compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-    compile "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
+    def adstir_version = "2.12.0"
+    implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
 }
 ```
 
@@ -47,10 +47,10 @@ repositories {
 dependencies {
   ...
 
-  compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:x.x.x'
+  implementation 'com.mopub.volley:mopub-volley:1.1.0'
+  implementation 'com.android.support:recyclerview-v7:x.x.x'
   // compile 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk Less than 2.10.3
-  compile 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3 or higher
+  implementation 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3 or higher
 }
 
 ```

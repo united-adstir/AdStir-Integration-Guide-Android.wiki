@@ -1,6 +1,7 @@
 ## 対応OS
 
-MoPubはAndroid 4.1以上の端末に配信されます。
+MoPubはadstir SDK 2.12.0以降をお使いの場合はAndroid 4.4以上の端末に配信されます。
+adstir SDK 2.12.0未満をお使いの場合はAndroid 4.1以上の端末に配信されます。
 
 ## MoPub対応SDKの準備
 
@@ -24,12 +25,12 @@ apply plugin: 'com.android.application'
         maven { url 'http://cdnp.ad-stir.com/m2' }
     }
     dependencies {
-        compile 'com.google.android.gms:play-services-ads:x.x.x'
+        implementation 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "x.x.x"
-        compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
+        implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+        implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
 
         // ご利用されているSupport Libraryのバージョンを記述してください
         def support_library_version = "x.x.x"
@@ -59,10 +60,11 @@ dependencies {
   ...
 
   // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
-  compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:x.x.x'
-  // compile 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk 2.10.3未満
-  compile 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
+  // implementation 'com.mopub.volley:mopub-volley:1.1.0' // adstir sdk 2.11.4未満
+  implementation 'com.mopub.volley:mopub-volley:2.0.0'
+  implementation 'com.android.support:recyclerview-v7:x.x.x'
+  // implementation 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk 2.10.3未満
+  implementation 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
 }
 ```
 
@@ -71,6 +73,41 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 この記述が無い場合、adstirの機能を正常に利用することができません。
 
 ```
--dontwarn com.mopub.**
--keep class com.mopub.** {*;}
+# Keep public classes and methods.
+-keepclassmembers class com.mopub.** { public *; }
+-keep public class com.mopub.**
+-keep public class android.webkit.JavascriptInterface {}
+
+# Explicitly keep any custom event classes in any package.
+-keep class * extends com.mopub.mobileads.CustomEventBanner {}
+-keep class * extends com.mopub.mobileads.CustomEventInterstitial {}
+-keep class * extends com.mopub.nativeads.CustomEventNative {}
+-keep class * extends com.mopub.nativeads.CustomEventRewardedAd {}
+
+# Keep methods that are accessed via reflection
+-keepclassmembers class ** { @com.mopub.common.util.ReflectionTarget *; }
+
+# Support for Android Advertiser ID.
+-keep class com.google.android.gms.common.GooglePlayServicesUtil {*;}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {*;}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info {*;}
+
+# Support for Google Play Services
+# http://developer.android.com/google/play-services/setup.html
+-keep class * extends java.util.ListResourceBundle {
+    protected Object[][] getContents();
+}
+
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+    public static final *** NULL;
+}
+
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+    @com.google.android.gms.common.annotation.KeepName *;
+}
+
+-keepnames class * implements android.os.Parcelable {
+    public static final ** CREATOR;
+}
 ```

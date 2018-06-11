@@ -1,4 +1,4 @@
-## MoPub対応SDKの準備
+## Zucks対応SDKの準備
 
 バンドル版の入手は、担当または[お問い合わせフォーム](https://ja.ad-stir.com/contact "お問い合わせフォーム")よりご連絡ください。
 
@@ -20,14 +20,14 @@ apply plugin: 'com.android.application'
         maven { url 'http://cdnp.ad-stir.com/m2' }
     }
     dependencies {
-        compile 'com.google.android.gms:play-services-ads:x.x.x'
+        implementation 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "x.x.x"
-        compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+        implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
 
         // Zucksをご利用される場合は以下を追加してください。
-        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-zucks:${adstir_version}"
+        implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-zucks:${adstir_version}"
     }
 ```
 

@@ -4,7 +4,11 @@
 
 # Supported OS version
 
-Android 2.3.3 or later.
+Android 4.4 or later.
+
+# Partner ad netowrks
+
+Please see the page of [[here|Partner_Ad_Networks]]
 
 ## Setup
 
@@ -55,9 +59,9 @@ repositories {
 
 dependencies {
   ...
-  compile 'com.mopub.volley:mopub-volley:1.1.0'
-  compile 'com.android.support:recyclerview-v7:23.1.1'
-  compile 'com.google.android.exoplayer:exoplayer:r1.5.6'
+  implementation 'com.mopub.volley:mopub-volley:1.1.0'
+  implementation 'com.android.support:recyclerview-v7:23.1.1'
+  implementation 'com.google.android.exoplayer:exoplayer:r1.5.6'
 }
 ```
 

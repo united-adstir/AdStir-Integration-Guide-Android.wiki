@@ -24,12 +24,12 @@ apply plugin: 'com.android.application'
         maven { url 'http://cdnp.ad-stir.com/m2' }
     }
     dependencies {
-        compile 'com.google.android.gms:play-services-ads:x.x.x'
+        implementation 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "x.x.x"
-        compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}"
+        implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+        implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-applovin:${adstir_version}"
     }
 ```
 

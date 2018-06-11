@@ -13,7 +13,7 @@ apply plugin: 'com.android.application'
     ...
 
     dependencies {
-        compile 'com.google.android.gms:play-services:10.0.1'
+        implementation 'com.google.android.gms:play-services:10.0.1'
     }
 ```
 
@@ -31,11 +31,11 @@ repositories {
     maven { url 'http://cdnp.ad-stir.com/m2' }
 }
 dependencies {
-    compile 'com.google.android.gms:play-services-ads-lite:x.x.x'
+    implementation 'com.google.android.gms:play-services-ads-lite:x.x.x'
 
     // You will need to change the version number to the adstir SDK version
-    def adstir_version = "2.11.2"
-    compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    def adstir_version = "2.12.0"
+    implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
 }
 ```
 

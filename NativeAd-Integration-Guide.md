@@ -6,7 +6,11 @@
 
 ## Supported OS version
 
-Android 2.3.3 or later.
+Android 4.4 or later.
+
+## Partner ad netowrks
+
+Please see the page of [[here|Partner_Ad_Networks]]
 
 ## Native Ads Guideline
 
@@ -70,7 +74,6 @@ BAD Example(Display misunderstanding Ads as contents):
 ### Before integration
 
 Please see [[Initial-Setting|Initial-Setting(Android-Studio)]] to setup.
-
 
 ### For MoPub Ads integration
 

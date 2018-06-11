@@ -1,6 +1,7 @@
 ## 対応OS
 
-Vungleは4.4以上の端末に配信されます。
+Vungleはadstir SDK 2.12.0以降をお使いの場合はAndroid 4.4以上の端末に配信されます。
+adstir SDK 2.12.0未満をお使いの場合はAndroid 4.1以上の端末に配信されます。
 
 ## 対応SDKの準備
 
@@ -24,41 +25,39 @@ apply plugin: 'com.android.application'
         maven { url 'http://cdnp.ad-stir.com/m2' }
     }
     dependencies {
-        compile 'com.google.android.gms:play-services-ads:x.x.x'
+        implementation 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "x.x.x"
-        compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}"
+        implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+        implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-vungle:${adstir_version}"
     }
 ```
 
 ### 2. 手動でSDKを追加した場合
 1. File -> New -> New Module -> Import .JAR/.AAR Package より以下のファイルを追加します。
-   * `publisher-sdk-android-x.x.x.jar`
-   * `adapter-rxjava-x.x.x.jar`
-   * `converter-gson-x.x.x.jar`
-   * `dagger-x.x.jar`
-   * `eventbus-x.x.x.jar`
-   * `javax.inject-x.jar`
+   * `vungle-android-sdk-x.x.x.jar`
+   * `VNG-moat-mobile-app-kit-x.x.x.jar`
+   * `cat-x.x.x.jar`
+   * `conerter-gson-x.x.jar`
+   * `fetch-x.x.x.jar`
+   * `gson-x.x.jar`
+   * `logging-interceptor-x.x.x.jar`
    * `okhttp-x.x.x.jar`
    * `okio-x.x.x.jar`
    * `retrofit-x.x.x.jar`
-   * `rxandroid-x.x.x.jar`
-   * `rxjava-x.x.x.jar`
    * `androidwebviewmediation-adapter-vungle.aar`
 2. File -> Project Structure -> app -> Dependencies より以下のファイルを追加します。
-   * `publisher-sdk-android-x.x.x`
-   * `adapter-rxjava-x.x.x`
-   * `converter-gson-x.x.x`
-   * `dagger-x.x`
-   * `eventbus-x.x.x`
-   * `javax.inject-x`
+   * `vungle-android-sdk-x.x.x`
+   * `VNG-moat-mobile-app-kit-x.x.x`
+   * `cat-x.x.x`
+   * `conerter-gson-x.x`
+   * `fetch-x.x.x`
+   * `gson-x.x`
+   * `logging-interceptor-x.x.x`
    * `okhttp-x.x.x`
    * `okio-x.x.x`
    * `retrofit-x.x.x`
-   * `rxandroid-x.x.x`
-   * `rxjava-x.x.x`
    * `androidwebviewmediation-adapter-vungle`
 
 ### ProGuardの設定
@@ -66,37 +65,25 @@ ProGuardを使用しているアプリにはproguard-rules.proに、下記の内
 この記述が無い場合、adstirの機能を正常に利用することができません。
 
 ```
--dontwarn com.vungle.**
--dontnote com.vungle.**
--keep class com.vungle.** { *; }
--keep class javax.inject.*
+# Vungle
+-keep class com.vungle.warren.** { *; }
 
-# GreenRobot
--dontwarn de.greenrobot.event.util.**
+# Evernote
+-dontwarn com.evernote.android.job.gcm.**
+-dontwarn com.evernote.android.job.GcmAvailableHelper
 
-# RxJava
--dontwarn rx.internal.util.unsafe.**
--keepclassmembers class rx.internal.util.unsafe.*ArrayQueue*Field* {
-   long producerIndex;
-   long consumerIndex;
-}
--keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueProducerNodeRef {
-   rx.internal.util.atomic.LinkedQueueNode producerNode;
-}
--keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueConsumerNodeRef {
-   rx.internal.util.atomic.LinkedQueueNode consumerNode;
-}
--keep class rx.schedulers.Schedulers { public static <methods>; }
--keep class rx.schedulers.ImmediateScheduler { public <methods>; }
--keep class rx.schedulers.TestScheduler { public <methods>; }
--keep class rx.schedulers.Schedulers { public static ** test(); }
+-dontwarn com.google.android.gms.ads.identifier.**
 
-# MOAT
+-keep public class com.evernote.android.job.v21.PlatformJobService
+-keep public class com.evernote.android.job.v14.PlatformAlarmService
+-keep public class com.evernote.android.job.v14.PlatformAlarmReceiver
+-keep public class com.evernote.android.job.JobBootReceiver
+-keep public class com.evernote.android.job.JobRescheduleService
+
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+-keep class com.google.android.gms.internal.** { *; }
+
+# Moat SDK
+-keep class com.moat.** { *; }
 -dontwarn com.moat.**
--keep class com.moat.** { public protected private *; }
-
-# Retrofit
--dontwarn okio.**
--dontwarn retrofit2.Platform$Java8
-
 ```

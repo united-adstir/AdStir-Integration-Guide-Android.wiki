@@ -1,6 +1,7 @@
 ## 対応OS
 
-Nendは4.1以上の端末に配信されます。
+Nendはadstir SDK 2.12.0以降をお使いの場合はAndroid 4.4以上の端末に配信されます。
+adstir SDK 2.12.0未満をお使いの場合はAndroid 4.1以上の端末に配信されます。
 
 ## 対応SDKの準備
 
@@ -26,12 +27,12 @@ apply plugin: 'com.android.application'
         maven { url 'http://cdnp.ad-stir.com/m2' }
     }
     dependencies {
-        compile 'com.google.android.gms:play-services-ads:x.x.x'
+        implementation 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "x.x.x"
-        compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-nend:${adstir_version}"
+        implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+        implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-nend:${adstir_version}"
 
         // ご利用されているSupport Libraryのバージョンを記述してください
         def support_library_version = "x.x.x"
@@ -59,9 +60,9 @@ repositories {
 
 dependencies {
   ...
-  compile 'com.android.support:recyclerview-v7:x.x.x'
-  compile 'com.android.support:cardview-v7:x.x.x'
-  compile 'com.android.support:percent:x.x.x'
+  implementation 'com.android.support:recyclerview-v7:x.x.x'
+  implementation 'com.android.support:cardview-v7:x.x.x'
+  implementation 'com.android.support:percent:x.x.x'
 }
 ```
 

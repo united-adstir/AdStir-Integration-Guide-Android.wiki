@@ -1,6 +1,7 @@
 ## 対応OS
 
-AdCorsaはAndroid 4.1以上の端末に配信されます。
+AdCorsaはadstir SDK 2.12.0以降をお使いの場合はAndroid 4.4以上の端末に配信されます。
+adstir SDK 2.12.0未満をお使いの場合はAndroid 4.1以上の端末に配信されます。
 
 ## AdCorsa対応SDKの準備
 
@@ -24,12 +25,12 @@ apply plugin: 'com.android.application'
         maven { url 'http://cdnp.ad-stir.com/m2' }
     }
     dependencies {
-        compile 'com.google.android.gms:play-services-ads:x.x.x'
+        implementation 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
         def adstir_version = "x.x.x"
-        compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-        compile "com.ad-stir.mediationadapter:adstir-mediationadapter-adcorsa:${adstir_version}"
+        implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+        implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-adcorsa:${adstir_version}"
     }
 ```
 

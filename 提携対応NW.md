@@ -1,23 +1,24 @@
 # 提携対応ネットワークについて
 
 各広告には下記のネットワークが対応しています。
+adstir SDK 2.11.4以前のバージョンをお使いの場合は[[こちら|提携対応ネットワーク(2.11.4以前)]]をご覧ください。
 
 ネットワーク|最低動作<br>OSversion|容量(KB)\*| バナー | スワイプ<br>インタースティシャル | ネイティブ | 動画リワード | 全画面<br>インタースティシャル
 ---|---|---|---|---|---|---|---
-AdCorsa|4.1〜|150 | - | - | - | ○ | ○
-AppLovin|4.4〜|150| - | - | - | ○ | ○
-UnityAds|4.1〜|80 | - | - | - | ○ | -
-Maio|4.1〜|30 | - | - | - | ○ | ○
-Vungle|4.4〜|940 | - | - | - | ○ | ○
-TapJoy|4.3〜|280 | - | - | - | ○ | ○
-CAReward|4.1〜|170| - | - | - | ○ | -
-MoPub|4.1〜|1100| ○ | ○ | ○ | ○ | ○
-Nend|4.1〜|350 | - | - | - | ○ | ○
-Mobvista|4.1〜|340 | - | - | - | ○ | ○
-imobile|4.1〜|40 | - | - | - | - | ○
-Zucks| 4.4〜| 30 | - | ○ | - | - | -
-AmazonAds| 2.3.3〜| 150 | ○ | - | - | - | -
-Appnext| 4.0〜| 170 | ○ | - | - | - | -
+AdCorsa|4.4〜|170 | - | - | - | ○ | ○
+AppLovin|4.4〜|190| - | - | - | ○ | ○
+UnityAds|4.4〜|100 | - | - | - | ○ | -
+Maio|4.4〜|40 | - | - | - | ○ | ○
+Vungle|4.4〜|540 | - | - | - | ○ | ○
+TapJoy|4.4〜|280 | - | - | - | ○ | ○
+CAReward|4.4〜|170| - | - | - | ○ | -
+MoPub|4.4〜|1160| ○ | ○ | ○ | ○ | ○
+Nend|4.4〜|380 | - | - | - | ○ | ○
+Mobvista|4.4〜|380 | - | - | - | ○ | ○
+imobile|4.4〜|40 | - | - | - | - | ○
+Zucks| 4.4〜| 40 | - | ○ | - | - | -
+AmazonAds| 4.4〜| 150 | ○ | - | - | - | -
+Appnext| 4.4〜| 170 | ○ | - | - | - | -
 
 \* 容量は、提携ネットワークのSDKと、メディエーションアダプタを追加したときに増加する概算容量です。
 
@@ -70,9 +71,12 @@ dependencies {
     ...
     // 利用するadstirのSDKバージョンを設定します
     def adstir_version = "x.x.x"
-    compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
     // 全ての動画リワード広告と全画面インタースティシャル広告の提携ネットワークが導入されます
-    compile "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
+    implementation "com.ad-stir.mediationadapter:adstir-mediationadapter:${adstir_version}"
+
+    implementation 'com.google.android.gms:play-services-ads:+'
+    implementation 'com.google.android.gms:play-services-base:+'
 
     // ご利用されているSupport Libraryのバージョンを記述してください
     def support_library_version = "x.x.x"

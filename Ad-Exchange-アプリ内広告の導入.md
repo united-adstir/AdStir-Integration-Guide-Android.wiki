@@ -1,6 +1,7 @@
 ## 対応OS
 
-Android 2.3.3 以降
+Android 4.4 以降
+**adstir SDK 2.12.0よりadstirの広告はAndroid 4.4以上の端末にのみ配信されます。**
 
 ## 対応している広告サイズ
 

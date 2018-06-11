@@ -4,20 +4,11 @@
 
 ## Supported OS version
 
-Android 4.1 or later.
+Android 4.4 or later.
 
 ## Partner ad netowrks
 
-Ad Network|Android version|file size(KB)\*
----|---|---
-AdCorsa|4.1〜|150
-AppLovin|4.2〜|400
-Maio|4.1〜|80
-Vungle|4.1〜|1,110
-TapJoy|4.3〜|770
-imobile|4.1〜|40
-MoPub|4.1〜|850
-Mobvista|4.1〜|340
+Please see the page of [[here|Partner_Ad_Networks]]
 
 ## Setup
 

@@ -4,7 +4,7 @@
 
 ## Supported OS version
 
-Android 4.0 or later.
+Android 4.4 or later.
 
 ## Setup
 
@@ -31,9 +31,9 @@ apply plugin: 'com.android.application'
     ...
 
     dependencies {
-        compile 'com.google.android.gms:play-services:10.0.1'
-        compile 'com.google.android.gms:play-services-basement:10.0.1' // <- append
-        compile 'com.google.android.gms:play-services-location:10.0.1' // <- append
+        implementation 'com.google.android.gms:play-services:10.0.1'
+        implementation 'com.google.android.gms:play-services-basement:10.0.1' // <- append
+        implementation 'com.google.android.gms:play-services-location:10.0.1' // <- append
     }
 ```
 
