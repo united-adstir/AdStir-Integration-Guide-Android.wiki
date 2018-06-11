@@ -26,7 +26,7 @@ Compile SDK Version は API18以上に設定してください。
 
 ### ProGuardの設定
 
-ProGuardを使用しているアプリには[[導入した提携ネットワーク|対応提携NW#各広告ネットワークの導入]]の各ProGuardもしくは、
+ProGuardを使用しているアプリには[[導入した対応提携ネットワーク|対応提携NW#各広告ネットワークの導入]]の各ProGuardもしくは、
 [動画視聴型広告使用時のProguard設定](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E5%BA%83%E5%91%8A%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AEProguard%E8%A8%AD%E5%AE%9A)の追加をお願いいたします。
 
 # 広告の設定
