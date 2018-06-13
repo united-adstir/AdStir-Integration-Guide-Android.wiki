@@ -12,6 +12,13 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 # google
 -keep class com.google.android.gms.ads.** { *; }
 -keep class android.support.customtabs.** { *; }
+-keep class com.google.android.gms.** { *; }
+#-keep class com.google.android.gms.ads.identifier.**
+
+# adcolony
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
 
 # applovin
 -dontwarn com.applovin.**
@@ -32,39 +39,34 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
 
+######## vungle start ###########
 # Vungle
--dontwarn com.vungle.**
--dontnote com.vungle.**
--keep class com.vungle.** { *; }
--keep class javax.inject.*
+-keep class com.vungle.warren.** { *; }
 
-# GreenRobot
--dontwarn de.greenrobot.event.util.**
+# Evernote
+-dontwarn com.evernote.android.job.gcm.**
+-dontwarn com.evernote.android.job.GcmAvailableHelper
 
-# RxJava
--dontwarn rx.internal.util.unsafe.**
--keepclassmembers class rx.internal.util.unsafe.*ArrayQueue*Field* {
-   long producerIndex;
-   long consumerIndex;
-}
--keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueProducerNodeRef {
-   rx.internal.util.atomic.LinkedQueueNode producerNode;
-}
--keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueConsumerNodeRef {
-   rx.internal.util.atomic.LinkedQueueNode consumerNode;
-}
--keep class rx.schedulers.Schedulers { public static <methods>; }
--keep class rx.schedulers.ImmediateScheduler { public <methods>; }
--keep class rx.schedulers.TestScheduler { public <methods>; }
--keep class rx.schedulers.Schedulers { public static ** test(); }
+-dontwarn com.google.android.gms.ads.identifier.**
 
-# MOAT
+-keep public class com.evernote.android.job.v21.PlatformJobService
+-keep public class com.evernote.android.job.v14.PlatformAlarmService
+-keep public class com.evernote.android.job.v14.PlatformAlarmReceiver
+-keep public class com.evernote.android.job.JobBootReceiver
+-keep public class com.evernote.android.job.JobRescheduleService
+
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+-keep class com.google.android.gms.internal.** { *; }
+
+# Moat SDK
+-keep class com.moat.** { *; }
 -dontwarn com.moat.**
--keep class com.moat.** { public protected private *; }
 
 # Retrofit
 -dontwarn okio.**
 -dontwarn retrofit2.Platform$Java8
+
+######## vungle end ###########
 
 # tapjoy
 -keep class com.tapjoy.** { *; }
@@ -93,10 +95,6 @@ public static final ** CREATOR;
 
 -keep class com.google.android.gms.** { *; }
 -dontwarn com.google.android.gms.**
-
--keeppackagenames com.united.adstirsample
--keepdirectories com/united/adstirsample
--keep class com.united.adstirsample.R
 
 # imobile
 -keep class jp.co.imobile.android.** {*;}
@@ -133,38 +131,9 @@ public static final ** CREATOR;
 -dontwarn com.appnext.**
 
 # MoPub
-# Explicitly keep any custom event classes in any package.
--keep class * extends com.mopub.mobileads.CustomEventBanner {}
--keep class * extends com.mopub.mobileads.CustomEventInterstitial {}
--keep class * extends com.mopub.nativeads.CustomEventNative {}
--keep class * extends com.mopub.nativeads.CustomEventRewardedAd {}
-
-# Keep methods that are accessed via reflection
--keepclassmembers class ** { @com.mopub.common.util.ReflectionTarget *; }
-
-# Support for Android Advertiser ID.
--keep class com.google.android.gms.common.GooglePlayServicesUtil {*;}
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {*;}
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info {*;}
-
-# Support for Google Play Services
-# http://developer.android.com/google/play-services/setup.html
--keep class * extends java.util.ListResourceBundle {
-    protected Object[][] getContents();
-}
-
--keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
-    public static final *** NULL;
-}
-
--keepnames @com.google.android.gms.common.annotation.KeepName class *
--keepclassmembernames class * {
-    @com.google.android.gms.common.annotation.KeepName *;
-}
-
--keepnames class * implements android.os.Parcelable {
-    public static final ** CREATOR;
-}
+-keepclassmembers class com.mopub.** { public *; }
+-keep public class com.mopub.**
+-keep public class android.webkit.JavascriptInterface {}
 
 # Mobvista
 -keepattributes Signature
@@ -176,20 +145,6 @@ public static final ** CREATOR;
 -keep class **.R$* { public static final int mobvista*; }
 -keep class com.alphab.** {*; }
 -keep interface com.alphab.** {*; }
-
-```
-
-### CARewardを使用される際には以下の設定を必ず追加してください。
-
-```
-# careward
--keepattributes Exceptions,InnerClasses, *Annotation*, Signature, JavascriptInterface, EnclosingMethod
-
--keep class jp.co.mediasdk.** { *; }
--dontwarn jp.co.mediasdk.**
-
--keep class com.google.android.gms.** { *; }
--dontwarn com.google.android.gms.**
 
 ##### 導入するアプリのパッケージ名を設定してください。
 -keeppackagenames com.united.adstirsample
