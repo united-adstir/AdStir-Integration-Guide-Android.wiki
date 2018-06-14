@@ -62,9 +62,17 @@ dependencies {
   ...
   implementation 'com.android.support:recyclerview-v7:x.x.x'
   implementation 'com.android.support:cardview-v7:x.x.x'
-  implementation 'com.android.support:percent:x.x.x'
+  implementation 'com.android.support.constraint:constraint-layout:x.x.x'
 }
 ```
+
+Nendをご利用する場合は以下のライブラリを組み込む必要がございます。
+
+* RecyclerView
+* CardView
+* ConstraintLayout
+
+上記のようにdependenciesに記述することでこれらのライブラリが組み込まれます。
 
 ### ProGuardの設定
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
