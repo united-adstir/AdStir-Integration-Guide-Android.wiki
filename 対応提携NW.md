@@ -83,7 +83,7 @@ dependencies {
     configurations.all {
         resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
         resolutionStrategy.force "com.android.support:cardview-v7:${support_library_version}"
-        resolutionStrategy.force "com.android.support:percent:${support_library_version}"
+        resolutionStrategy.force "com.android.support.constraint:constraint-layout:${support_library_version}"
         resolutionStrategy.force "com.android.support:support-v4:${support_library_version}"
         resolutionStrategy.force "com.android.support:support-annotations:${support_library_version}"
     }
