@@ -80,12 +80,13 @@ dependencies {
 
     // ご利用されているSupport Libraryのバージョンを記述してください
     def support_library_version = "x.x.x"
+    def constraint_layout_version = "x.x.x"
     configurations.all {
         resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
         resolutionStrategy.force "com.android.support:cardview-v7:${support_library_version}"
-        resolutionStrategy.force "com.android.support.constraint:constraint-layout:${support_library_version}"
         resolutionStrategy.force "com.android.support:support-v4:${support_library_version}"
         resolutionStrategy.force "com.android.support:support-annotations:${support_library_version}"
+        resolutionStrategy.force "com.android.support.constraint:constraint-layout:${constraint_layout_version}"
     }
 }
 ```
