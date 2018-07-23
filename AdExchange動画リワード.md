@@ -97,4 +97,4 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
-詳細は[googleのドキュメント](https://developers.google.com/mobile-ads-sdk/docs/adx/android/rewarded-video)をご覧ください。
+詳細は[googleのドキュメント](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/rewarded-video)をご覧ください。
