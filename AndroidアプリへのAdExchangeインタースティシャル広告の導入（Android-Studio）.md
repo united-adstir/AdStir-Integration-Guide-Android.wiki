@@ -8,6 +8,13 @@
 Android 4.4 以上
 **adstir SDK 2.12.0よりadstirの広告はAndroid 4.4以上の端末にのみ配信されます。**
 
+### AdExchange動画リワード広告と動画リワード広告、インタースティシャル広告を併用している皆さなへ
+
+[こちら](https://github.com/united-adstir/AdStir-Integration-Guide-iOS/wiki/DFP%E3%81%AE%E6%9E%A0No%E3%81%AE%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95)より、Ad Unit IDに紐づくadstirの枠Noを
+取得し、
+[動画広告の初期化時](https://github.com/united-adstir/AdStir-Integration-Guide-Android/wiki/Android%E3%82%A2%E3%83%97%E3%83%AA%E3%81%B8%E3%81%AE%E5%8B%95%E7%94%BB%E8%A6%96%E8%81%B4%E5%9E%8B%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%96%E5%BA%83%E5%91%8A%E3%81%AE%E5%B0%8E%E5%85%A5%EF%BC%88Android-Studio%EF%BC%89#2%E5%8B%95%E7%94%BB%E5%BA%83%E5%91%8A%E3%81%AE%E5%88%9D%E6%9C%9F%E5%8C%96%E3%82%92%E8%A1%8C%E3%81%86)に
+同時に初期化をするようにお願いします。
+
 ## 対応提携ネットワークについて
 
 対応提携ネットワークについては[[こちら|対応提携NW]]をご覧ください。
