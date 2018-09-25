@@ -33,7 +33,7 @@ apply plugin: 'com.android.application'
         implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
 
         // ご利用されているSupport Libraryのバージョンを記述してください
-        def support_library_version = "x.x.x"
+        def support_library_version = "27.x.x"
         configurations.all {
             resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
             resolutionStrategy.force "com.android.support:support-v4:${support_library_version}"
@@ -43,6 +43,7 @@ apply plugin: 'com.android.application'
 ```
 
 ### 2. 手動でSDKを追加した場合
+
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`mopub-sdk.aar`,`androidwebviewmediation-adapter-mopub.aar`を追加します。
 2. File -> Project Structure -> app -> Dependencies より`mopub-sdk`,`androidwebviewmediation-adapter-mopub`を追加します。
 
@@ -64,11 +65,15 @@ dependencies {
   implementation 'com.mopub.volley:mopub-volley:2.0.0'
   implementation 'com.android.support:recyclerview-v7:x.x.x'
   // implementation 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk 2.10.3未満
-  implementation 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
+  // implementation 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
+  implementation 'com.google.android.exoplayer:exoplayer:r2.8.2' // adstir sdk 2.13.0以降
+
+  implementation 'com.android.support:recyclerview-v7:27.x.x' // adstir sdk 2.13.0以降
 }
 ```
 
 ### ProGuardの設定
+
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
 この記述が無い場合、adstirの機能を正常に利用することができません。
 

@@ -75,14 +75,6 @@ If you are using ProGuard, please add following rules to `proguard-rules.pro` (o
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
 
-# vungle
--dontwarn com.vungle.**
--keep class com.vungle.** { *; }
--keep class javax.inject.*
--keepattributes *Annotation*
--keepattributes Signature
--keep class dagger.*
-
 # tapjoy
 -keep class com.tapjoy.** { *; }
 -keepattributes JavascriptInterface

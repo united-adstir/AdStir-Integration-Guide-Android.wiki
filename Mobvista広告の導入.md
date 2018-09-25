@@ -35,23 +35,41 @@ apply plugin: 'com.android.application'
 ```
 
 ### 2. 手動でSDKを追加した場合
+
 1. File -> New -> New Module -> Import .JAR/.AAR Package より以下のファイルを追加します。
-    * `mobvista_alphab.aar`
-    * `mobvista_common.aar`
-    * `mobvista_mvdownloads.aar`
-    * `mobvista_mvjscommon.aar`
-    * `mobvista_playercommon.aar`
-    * `mobvista_reward.aar`
-    * `mobvista_videocommon.aar`
-    * `mobvista_videojs.aar`
+    * `mintegral_alphab.aar`
+    * `mintegral_common.aar`
+    * `mintegral_mvjscommon.aar`
+    * `mintegral_playercommon.aar`
+    * `mintegral_reward.aar`
+    * `mintegral_videocommon.aar`
+    * `mintegral_videojs.aar`
     * `androidwebviewmediation-adapter-mobvista.aar`
 1. File -> Project Structure -> app -> Dependencies より以下を追加します。
-    * `mobvista_alphab`
-    * `mobvista_common`
-    * `mobvista_mvdownloads`
-    * `mobvista_mvjscommon`
-    * `mobvista_playercommon`
-    * `mobvista_reward`
-    * `mobvista_videocommon`
-    * `mobvista_videojs`
+    * `mintegral_alphab`
+    * `mintegral_common`
+    * `mintegral_mvjscommon`
+    * `mintegral_playercommon`
+    * `mintegral_reward`
+    * `mintegral_videocommon`
+    * `mintegral_videojs`
     * `androidwebviewmediation-adapter-mobvista`
+
+\* adstir SDK 2.13.0よりmobvista_* から `mintegral_*`に変更になっております。
+
+### ProGurdの設定
+
+ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
+この記述が無い場合、adstirの機能を正常に利用することができません。
+
+```
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.mintegral.** {*; }  
+-keep interface com.mintegral.** {*; }  
+-keep class android.support.v4.** { *; }  
+-dontwarn com.mintegral.**
+-keep class **.R$* { public static final int mintegral*; }
+-keep class com.alphab.** {*; }
+-keep interface com.alphab.** {*; }
+```

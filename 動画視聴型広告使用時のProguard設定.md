@@ -39,35 +39,6 @@ ProGuardを使用しているアプリには以下の設定の追加をお願い
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
 
-######## vungle start ###########
-# Vungle
--keep class com.vungle.warren.** { *; }
-
-# Evernote
--dontwarn com.evernote.android.job.gcm.**
--dontwarn com.evernote.android.job.GcmAvailableHelper
-
--dontwarn com.google.android.gms.ads.identifier.**
-
--keep public class com.evernote.android.job.v21.PlatformJobService
--keep public class com.evernote.android.job.v14.PlatformAlarmService
--keep public class com.evernote.android.job.v14.PlatformAlarmReceiver
--keep public class com.evernote.android.job.JobBootReceiver
--keep public class com.evernote.android.job.JobRescheduleService
-
--dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
--keep class com.google.android.gms.internal.** { *; }
-
-# Moat SDK
--keep class com.moat.** { *; }
--dontwarn com.moat.**
-
-# Retrofit
--dontwarn okio.**
--dontwarn retrofit2.Platform$Java8
-
-######## vungle end ###########
-
 # tapjoy
 -keep class com.tapjoy.** { *; }
 -keepattributes JavascriptInterface
@@ -86,15 +57,6 @@ public static final ** CREATOR;
 }
 -keep class com.google.android.gms.ads.identifier.** { *; }
 -dontwarn com.tapjoy.internal.**
-
-# careward
--keepattributes Exceptions,InnerClasses, *Annotation*, Signature, JavascriptInterface, EnclosingMethod
-
--keep class jp.co.mediasdk.** { *; }
--dontwarn jp.co.mediasdk.**
-
--keep class com.google.android.gms.** { *; }
--dontwarn com.google.android.gms.**
 
 # imobile
 -keep class jp.co.imobile.android.** {*;}
@@ -138,11 +100,11 @@ public static final ** CREATOR;
 # Mobvista
 -keepattributes Signature
 -keepattributes *Annotation*
--keep class com.mobvista.** {*; }
--keep interface com.mobvista.** {*; }
+-keep class com.mintegral.** {*; }
+-keep interface com.mintegral.** {*; }
 -keep class android.support.v4.** { *; }
--dontwarn com.mobvista.**
--keep class **.R$* { public static final int mobvista*; }
+-dontwarn com.mintegral.**
+-keep class **.R$* { public static final int mintegral*; }
 -keep class com.alphab.** {*; }
 -keep interface com.alphab.** {*; }
 

@@ -38,7 +38,6 @@ apply plugin: 'com.android.application'
         def support_library_version = "x.x.x"
         def constraint_layout_version = "x.x.x"
         configurations.all {
-            resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
             resolutionStrategy.force "com.android.support:cardview-v7:${support_library_version}"
             resolutionStrategy.force "com.android.support.constraint:constraint-layout:${constraint_layout_version}"
         }
@@ -46,6 +45,7 @@ apply plugin: 'com.android.application'
 ```
 
 ### 2. 手動でSDKを追加した場合
+
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`nendSDK-x.x.x.jar`,`androidwebviewmediation-adapter-nend.aar`を追加します。
 2. File -> Project Structure -> app -> Dependencies より`nendSDK-x.x.x`,`androidwebviewmediation-adapter-nend`を追加します。
 
@@ -61,7 +61,6 @@ repositories {
 
 dependencies {
   ...
-  implementation 'com.android.support:recyclerview-v7:x.x.x'
   implementation 'com.android.support:cardview-v7:x.x.x'
   implementation 'com.android.support.constraint:constraint-layout:x.x.x'
 }
@@ -76,6 +75,7 @@ Nendをご利用する場合は以下のライブラリを組み込む必要が�
 上記のようにdependenciesに記述することでこれらのライブラリが組み込まれます。
 
 ### ProGuardの設定
+
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
 この記述が無い場合、adstirの機能を正常に利用することができません。
 
