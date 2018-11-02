@@ -1,12 +1,12 @@
 ## 対応OS
 
-AdColonyはAndroid 4.1以上の端末に配信されます。
+AdColonyはAndroid 4.4以上の端末に配信されます。
 
 ## AdCorsa対応SDKの準備
 
 バンドル版の入手は、担当または[お問い合わせフォーム](https://ja.ad-stir.com/contact "お問い合わせフォーム")よりご連絡ください。
 
-`AdColonyはadstir SDK 2.10.1までのバージョンで利用できます。`
+`AdColonyはadstir SDK 2.10.1までのバージョンと、2.13.1以降のバージョンで利用できます。`
 
 ## プロジェクトへSDKの追加
 
@@ -29,17 +29,15 @@ apply plugin: 'com.android.application'
         compile 'com.google.android.gms:play-services-ads:x.x.x'
 
         // 利用するadstirのSDKバージョンを設定します
-        def adstir_version = "2.10.1"
+        def adstir_version = "x.x.x"
         compile "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
         compile "com.ad-stir.mediationadapter:adstir-mediationadapter-adcolony:${adstir_version}"
     }
 ```
 
 ### 2. 手動でSDKを追加した場合
-1. File -> New -> New Module -> Import .JAR/.AAR Package より`adcolony.jar`,`androidwebviewmediation-adapter-adcolony.aar`を追加します。
-2. File -> Project Structure -> app -> Dependencies より`adcolony`,`androidwebviewmediation-adapter-adcolony`を追加します。
-3. armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダは　Project Root -> app -> src -> main -> jniLibs に配置してください。
-![armeabi, armeabi-v7a, arm64-v8a, x86, x86_64フォルダの配置](images/jni_libs.png)
+1. File -> New -> New Module -> Import .JAR/.AAR Package より`adcolony-x.x.x.aar`,`androidwebviewmediation-adapter-adcolony.aar`を追加します。
+2. File -> Project Structure -> app -> Dependencies より`adcolony-x.x.x`,`androidwebviewmediation-adapter-adcolony`を追加します。
 
 ### ProGuardの設定
 ProGuardを使用しているアプリにはproguard-rules.proに、下記の内容を追加してください。  
