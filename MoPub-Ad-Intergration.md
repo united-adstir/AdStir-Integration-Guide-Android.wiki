@@ -53,6 +53,7 @@ dependencies {
   // implementation 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk Less than 2.10.3
   // implementation 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3 or higher
   implementation 'com.google.android.exoplayer:exoplayer:r2.8.2' // adstir sdk 2.13.0 or higher
+  implementation 'com.google.android.exoplayer:exoplayer:2.8.3' // adstir sdk 2.13.4 or higher
 }
 
 ```
