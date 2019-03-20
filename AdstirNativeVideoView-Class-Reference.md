@@ -3,6 +3,7 @@
 # Class Methods
 
 * [[load|AdstirNativeVideoView-Class-Reference#load]]
+* [[setAdstirNativeVideoListener|AdstirNativeVideoView-Class-Reference#setadstirnativevideolistener]]
 * [[release|AdstirNativeVideoView-Class-Reference#release]]
 
 ***
