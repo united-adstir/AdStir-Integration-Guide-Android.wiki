@@ -14,6 +14,7 @@
 * [[getIconAsBytes|AdstirNativeAdResponse-Class-Reference#geticonasbytes]]
 * [[setOnLoadIconListener|AdstirNativeAdResponse-Class-Reference#setonloadiconlistener]]
 * [[getRating|AdstirNativeAdResponse-Class-Reference#getrating]]
+* [[getVideo|AdstirNativeAdResponse-Class-Reference#getvideo]]
 * [[click|AdstirNativeAdResponse-Class-Reference#click]]
 * [[impression|AdstirNativeAdResponse-Class-Reference#impression]]
 
@@ -146,6 +147,17 @@ public double getRating()
 ### Returns
 * _double_
     * レーティング
+
+*** 
+
+## getVideo
+AdstirNativeVideoオブジェクトを返却します。
+```java
+public AdstirNativeVideo getVideo()
+```
+### Returns
+* _AdstirNativeVideo_
+    * AdstirNativeVideoオブジェクト
 
 ***  
 

@@ -9,7 +9,9 @@
 * [[setImage|AdstirNativeAd-Class-Reference#setimage]]
 * [[setIcon|AdstirNativeAd-Class-Reference#seticon]]
 * [[setRating|AdstirNativeAd-Class-Reference#setrating]]
+* [[setRating|AdstirNativeAd-Class-Reference#setrating]]
 * [[setListener|AdstirNativeAd-Class-Reference#setlistener]]
+* [[denyVideoOnMobileConnection|AdstirNativeAd-Class-Reference#denyvideoonmobileconnection]]
 * [[getAd|AdstirNativeAd-Class-Reference#getad]]
 * [[destroy|AdstirNativeAd-Class-Reference#destroy]]
 
@@ -124,6 +126,17 @@ public void setListener(AdstirNativeAdListener listener)
 ### Parameters
 * _listener_
     * リスナー
+
+***  
+
+## denyVideoOnMobileConnection
+モバイル回線を使用している際に動画広告を拒否するかを設定します。
+```java
+public void denyVideoOnMobileConnection(boolean b)
+```
+### Parameters
+* _b_
+    * trueの際に、モバイル回線の場合には動画広告を拒否します。
 
 ***  
 
