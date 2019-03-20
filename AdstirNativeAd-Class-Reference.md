@@ -9,7 +9,6 @@
 * [[setImage|AdstirNativeAd-Class-Reference#setimage]]
 * [[setIcon|AdstirNativeAd-Class-Reference#seticon]]
 * [[setRating|AdstirNativeAd-Class-Reference#setrating]]
-* [[setRating|AdstirNativeAd-Class-Reference#setrating]]
 * [[setListener|AdstirNativeAd-Class-Reference#setlistener]]
 * [[denyVideoOnMobileConnection|AdstirNativeAd-Class-Reference#denyvideoonmobileconnection]]
 * [[getAd|AdstirNativeAd-Class-Reference#getad]]
