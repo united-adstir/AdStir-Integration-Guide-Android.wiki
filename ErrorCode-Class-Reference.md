@@ -1,4 +1,4 @@
-AdstirNativeVideoListenerから通知されるエラーコードのクラスです。エラーコードについてはネイティブ動画エラーコードをご覧ください。
+AdstirNativeVideoListenerから通知されるエラーコードのクラスです。エラーコードについて[[はネイティブ動画エラーコード|ネイティブ動画エラーコード]]をご覧ください。
 
 # Methods
 * [[getIntCode|ErrorCode-Class-Reference#getintcode]]
