@@ -16,7 +16,7 @@ public void load(AdstirNativeVideo adstirNativeVideo)
 
 ### Parameters
 * _adstirNativeVideo_
-    *  
+    *  動画の再生を行うAdstirNativeVideoのインスタンス
 
 ***  
 
