@@ -32,6 +32,24 @@ AdMobの管理画面では以下のように設定します。
 adstirのネイティブ広告レスポンスは`NativeAppInstallAd`でのみ返されます。
 AdLoaderのインスタンスを生成する際に、`forAppInstallAd()`の設定をお願いします。
 
+### インタースティシャル広告
+
+* Lavel : adstir_interstitial(例)
+* Class Name : com.ad_stir.interstitial.AdstirInterstitialMediationAdapter
+* Parameter : {"mediaId":"adstirメディアID","spotNo":adstir枠No,"spotNos":[adstir枠No,adstir枠No2]}
+   * spotNosにはアプリで利用する動画リワード/全画面インタースティシャル広告の枠Noを全てカンマ区切りで設定してください。
+   * 例)動画リワード広告の枠Noが1と2、全画面インタースティシャル広告の枠Noが3と４で、全画面インタースティシャル広告の枠No3を設定する場合
+     * {"mediaId":"MEDIA-XXXXX","spotNo":3,"spotNos":[1,2,3,4]}
+
+### 動画リワード広告
+
+* Lavel : adstir_videoreward(例)
+* Class Name : com.ad_stir.videoreward.AdstirVideoRewardMediationAdapter
+* Parameter : {"mediaId":"adstirメディアID","spotNo":adstir枠No,"spotNos":[adstir枠No,adstir枠No2]}
+   * spotNosにはアプリで利用する動画リワード/全画面インタースティシャル広告の枠Noを全てカンマ区切りで設定してください。
+   * 例)動画リワード広告の枠Noが1と2、全画面インタースティシャル広告の枠Noが3と４で、動画リワード広告の枠No1を設定する場合
+     * {"mediaId":"MEDIA-XXXXX","spotNo":1,"spotNos":[1,2,3,4]}
+
 ## 広告の掲載
 
 AdMobのスタートガイドに従って、導入してください。
