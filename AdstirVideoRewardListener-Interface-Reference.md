@@ -3,7 +3,8 @@
 # Instance Methods
 * [[onLoad|AdstirVideoRewardListener-Interface-Reference#onload]]
 * [[onFailed|AdstirVideoRewardListener-Interface-Reference#onfailed]]
-* [[onStart|AdstirVideoRewardListener-Interface-Reference#onstart]]
+* [[onStartFailed|AdstirVideoRewardListener-Interface-Reference#onstartfailed]]
+* [[onClose|AdstirVideoRewardListener-Interface-Reference#onclose]]
 * [[onFinished|AdstirVideoRewardListener-Interface-Reference#onfinished]]
 * [[onReward|AdstirVideoRewardListener-Interface-Reference#onreward]]
 * [[onRewardCanceled|AdstirVideoRewardListener-Interface-Reference#onrewardcanceled]]
@@ -47,6 +48,20 @@ public void onStart(int spot_no)
 ### Parameters
 * _spot\_no_
     * 枠No
+
+***
+
+## onStartFailed
+動画再生失敗時に呼び出されます。
+
+```java
+public void onStartFailed(int spot_no)
+```
+
+### Parameters
+* _spot\_no_
+    * 枠No
+
 
 *** 
 
