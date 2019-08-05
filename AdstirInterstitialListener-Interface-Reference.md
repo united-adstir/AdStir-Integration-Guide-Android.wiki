@@ -4,6 +4,7 @@
 * [[onLoad|AdstirInterstitialListener-Interface-Reference#onload]]
 * [[onFailed|AdstirInterstitialListener-Interface-Reference#onfailed]]
 * [[onStart|AdstirInterstitialListener-Interface-Reference#onstart]]
+* [[onStartFailed|AdstirInterstitialListener-Interface-Reference#onstartfailed]]
 * [[onFinished|AdstirInterstitialListener-Interface-Reference#onfinished]]
 * [[onClose|AdstirInterstitialListener-Interface-Reference#onclose]]
 
@@ -40,6 +41,19 @@ public void onFailed(int spot_no)
 
 ```java
 public void onStart(int spot_no)
+```
+
+### Parameters
+* _spot\_no_
+    * 枠No
+
+*** 
+
+## onStartFailed
+動画再生失敗時に呼び出されます。
+
+```java
+public void onStartFailed(int spot_no)
 ```
 
 ### Parameters
