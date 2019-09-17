@@ -32,6 +32,12 @@ AdMobの管理画面では以下のように設定します。
 adstirのネイティブ広告レスポンスは`NativeAppInstallAd`でのみ返されます。
 AdLoaderのインスタンスを生成する際に、`forAppInstallAd()`の設定をお願いします。
 
+### ネイティブカスタム広告
+
+* Label : adstir_native_custom(例)
+* Class Name : com.ad_stir.nativead.AdstirUnifiedNaitveMapper
+* Parameter : adstirメディアID,adstir枠No （例: MEDIA-XXXXX,1）
+
 ### インタースティシャル広告
 
 * Lavel : adstir_interstitial(例)
