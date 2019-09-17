@@ -35,7 +35,7 @@ AdLoaderのインスタンスを生成する際に、`forAppInstallAd()`の設�
 ### ネイティブカスタム広告
 
 * Label : adstir_native_custom(例)
-* Class Name : com.ad_stir.nativead.AdstirUnifiedNaitveMapper
+* Class Name : com.ad_stir.nativead.AdstirUnifiedNaitveAdMapper
 * Parameter : adstirメディアID,adstir枠No （例: MEDIA-XXXXX,1）
 
 ### インタースティシャル広告
