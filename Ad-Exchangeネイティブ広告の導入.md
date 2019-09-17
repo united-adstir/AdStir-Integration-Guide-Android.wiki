@@ -70,12 +70,7 @@ public class MainActivity extends AppCompatActivity {
                 }).build();
 
         customEventNativeLoader.loadAd(new AdRequest.Builder().build());
-        Button refreshCustomEvent = (Button) findViewById(R.id.btn_refresh);
-        refreshCustomEvent.setOnClickListener((View v) -> {
-
-            customEventNativeLoader.loadAd(new AdRequest.Builder().build());
-        });
-
+        
     }
                     
     private void populateUnifiedNativeAdView(UnifiedNativeAd nativeAd, UnifiedNativeAdView adView) {
