@@ -3,6 +3,7 @@
 Android 4.4 以上
 
 * VideoController.VideoLifecycleCallbacks クラスを使って、動画アセットのライフサイクルでイベントが発生したときに通知を受け取ることができない仕様となっております。
+* androidSdkVersion 15　を使用する場合は、Unified Native Ad API を追加してください。
 
 ## 対応提携ネットワークについて
 
