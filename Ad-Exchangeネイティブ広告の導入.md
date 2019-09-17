@@ -99,4 +99,4 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
-詳細は[googleのドキュメント](https://developers.google.com/admob/android/native-custom-events?hl=ja#samplecustomevent_excerpt)をご覧ください。
+詳細は[googleのドキュメント](https://developers.google.com/ad-manager/mobile-ads-sdk/android/native/start?hl=ja)をご覧ください。
