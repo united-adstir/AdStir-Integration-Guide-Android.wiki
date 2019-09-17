@@ -24,19 +24,14 @@ AdMobの管理画面では以下のように設定します。
 ### ネイティブ広告
 
 * Label : adstir_native(例)
-* Class Name : com.ad_stir.nativead.AdstirNaitveAd
+* Class Name : com.ad_stir.nativead.AdstirNativeAd
 * Parameter : adstirメディアID,adstir枠No （例: MEDIA-XXXXX,1）
 
 #### ネイティブ広告の注意点
 
 adstirのネイティブ広告レスポンスは`UnifiedNativeAd`でのみ返されます。
-AdLoaderのインスタンスを生成する際に、`onUnifiedNativeAdLoaded`の設定をお願いします。
+AdLoaderのインスタンスを生成する際に、forUnifiedNativeAd()を呼び出してください。
 
-### ネイティブカスタム広告
-
-* Label : adstir_native_custom(例)
-* Class Name : com.ad_stir.nativead.AdstirUnifiedNaitveAdMapper
-* Parameter : adstirユニットID
 
 ### インタースティシャル広告
 
