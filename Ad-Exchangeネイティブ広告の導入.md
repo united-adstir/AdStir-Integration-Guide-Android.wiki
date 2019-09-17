@@ -1,7 +1,8 @@
 ## 対応OS 
 
-Android 5.0 以上
+Android 4.4 以上
 
+* VideoController.VideoLifecycleCallbacks クラスを使って、動画アセットのライフサイクルでイベントが発生したときに通知を受け取ることができない仕様となっております。
 
 ## 対応提携ネットワークについて
 
@@ -33,14 +34,12 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.formats.MediaView;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
 import com.google.android.gms.ads.formats.UnifiedNativeAdView;
-import com.google.android.gms.ads.mediation.UnifiedNativeAdMapper;
 
 public class MainActivity extends AppCompatActivity {
     private AdLoader customEventNativeLoader;
     //各自idを設定する
     private String customevent_native_ad_unit_id = "";
 
-    UnifiedNativeAdMapper unifiedNativeAdMapper;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,7 +55,6 @@ public class MainActivity extends AppCompatActivity {
                         UnifiedNativeAdView adView = (UnifiedNativeAdView) getLayoutInflater()
                                 .inflate(R.layout.ad_unified, null);
 
-                        unifiedNativeAdMapper =  new UnifiedNativeAdMapper();
                         populateUnifiedNativeAdView(unifiedNativeAd, adView);
                         frameLayout.removeAllViews();
                         frameLayout.addView(adView);
