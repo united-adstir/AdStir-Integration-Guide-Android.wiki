@@ -30,7 +30,7 @@ AdMobの管理画面では以下のように設定します。
 #### ネイティブ広告の注意点
 
 adstirのネイティブ広告レスポンスは`UnifiedNativeAd`でのみ返されます。
-AdLoaderのインスタンスを生成する際に、`onUnifiedNativeAdLoaded`の設定をお願いします。
+AdLoaderのインスタンスを生成する際に、forUnifiedNativeAd()を呼び出してください。
 
 
 ### インタースティシャル広告
