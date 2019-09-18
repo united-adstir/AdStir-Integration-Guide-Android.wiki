@@ -3,7 +3,7 @@
 Android 4.4 以上
 
 * VideoController.VideoLifecycleCallbacks クラスを使って、動画アセットのライフサイクルでイベントが発生したときに通知を受け取ることができない仕様となっております。 https://developers.google.com/ad-manager/mobile-ads-sdk/android/native/advanced?hl=ja#videocontroller
-* google mobile ads 15.0.0 以上で利用してください（15.0.0未満のバージョンでは、ビルドはできますが、実行することができなくなっております）
+* google mobile ads 15.0.0 以上で利用してください（15.0.0未満のバージョンでは、ビルドはできますが、実行することができない仕様となっております）
 
 ## 対応提携ネットワークについて
 
