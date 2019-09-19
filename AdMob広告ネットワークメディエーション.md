@@ -24,7 +24,7 @@ AdMobの管理画面では以下のように設定します。
 ### ネイティブ広告
 
 * Label : adstir_native(例)
-* Class Name : com.ad_stir.nativead.AdstirNativeAd
+* Class Name : com.ad_stir.nativead.AdstirNativeMediationAdapter
 * Parameter : adstirメディアID,adstir枠No （例: MEDIA-XXXXX,1）
 
 #### ネイティブ広告の注意点
