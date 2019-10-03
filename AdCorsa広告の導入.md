@@ -36,6 +36,8 @@ apply plugin: 'com.android.application'
 
 ### 2. 手動でSDKを追加した場合
 
+**adstir SDK 2.14.3のzipパッケージにAdCorsaのSDKが含まれておりませんでした。2.14.3r2のzipパッケージをご利用ください**
+
 1. File -> New -> New Module -> Import .JAR/.AAR Package より`glossom-ads-android.jar`,`androidwebviewmediation-adapter-adcorsa.aar`を追加します。
 2. File -> Project Structure -> app -> Dependencies より`glossom-ads-android`,`androidwebviewmediation-adapter-adcorsa`を追加します。
 
