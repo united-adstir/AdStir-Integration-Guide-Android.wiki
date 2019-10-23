@@ -19,27 +19,34 @@ adstir SDK 2.12.0未満をお使いの場合はAndroid 4.1以上の端末に配�
 ```gradle
 apply plugin: 'com.android.application'
     ...
-
-    repositories {
-        jcenter()
-        maven { url 'http://cdnp.ad-stir.com/m2' }
+android {
+        
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
-    dependencies {
-        implementation 'com.google.android.gms:play-services-ads:x.x.x'
+}
 
-        // 利用するadstirのSDKバージョンを設定します
-        def adstir_version = "x.x.x"
-        implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
-        implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
+repositories {
+    jcenter()
+    maven { url 'http://cdnp.ad-stir.com/m2' }
+}
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:x.x.x'
 
-        // ご利用されているSupport Libraryのバージョンを記述してください
-        def support_library_version = "27.x.x"
-        configurations.all {
-            resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
-            resolutionStrategy.force "com.android.support:support-v4:${support_library_version}"
-            resolutionStrategy.force "com.android.support:support-annotations:${support_library_version}"
-        }
+    // 利用するadstirのSDKバージョンを設定します
+    def adstir_version = "x.x.x"
+    implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
+    implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
+
+    // ご利用されているSupport Libraryのバージョンを記述してください
+    def support_library_version = "27.x.x"
+    configurations.all {
+        resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
+        resolutionStrategy.force "com.android.support:support-v4:${support_library_version}"
+        resolutionStrategy.force "com.android.support:support-annotations:${support_library_version}"
     }
+}
 ```
 
 ### 2. 手動でSDKを追加した場合
@@ -52,6 +59,14 @@ apply plugin: 'com.android.application'
 手動でSDKを追加した場合、app/build.gradleに以下の行を追加します。
 
 ```gradle
+android {
+        
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
 repositories {
   ...
   jcenter()
