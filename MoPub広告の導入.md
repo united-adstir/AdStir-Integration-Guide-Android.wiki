@@ -82,7 +82,8 @@ dependencies {
   // implementation 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk 2.10.3未満
   // implementation 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
   // implementation 'com.google.android.exoplayer:exoplayer:2.8.2' // adstir sdk 2.13.0以降
-  implementation 'com.google.android.exoplayer:exoplayer:2.8.3' // adstir sdk 2.13.4以降
+  // implementation 'com.google.android.exoplayer:exoplayer:2.8.3' // adstir sdk 2.13.4以降
+  implementation 'com.google.android.exoplayer:exoplayer:2.9.5' // adstir sdk 2.14.1以降
 
   implementation 'com.android.support:recyclerview-v7:27.x.x' // adstir sdk 2.13.0以降
 }
