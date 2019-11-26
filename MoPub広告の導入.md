@@ -77,7 +77,8 @@ dependencies {
 
   // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
   // implementation 'com.mopub.volley:mopub-volley:1.1.0' // adstir sdk 2.11.4未満
-  implementation 'com.mopub.volley:mopub-volley:2.0.0'
+  // implementation 'com.mopub.volley:mopub-volley:2.0.0' // adstir sdk 2.11.4 以降
+  implementation 'com.mopub.volley:mopub-volley:2.1.0' // adstir sdk 2.14.1 以降
   implementation 'com.android.support:recyclerview-v7:x.x.x'
   // implementation 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk 2.10.3未満
   // implementation 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
