@@ -1,3 +1,10 @@
+こちらの[[変更履歴|変更履歴]]をご覧になってから導入を開始してください。
+
+**adstir SDK 2.14.6以上をご利用する場合はAndroidXへの移行が必要です。[こちら](https://developer.android.com/jetpack/androidx/migrate?hl=ja#migrate)を参考にAndroidXへ移行をお願いいたします。**
+
+**SDKを更新する際はパッケージに含まれる全てのSDKを更新してください。
+バージョンの異なるSDKをご利用の場合、正常に動作しない可能性があります。**
+
 ## 対応OS 
 
 Android 4.4 以上

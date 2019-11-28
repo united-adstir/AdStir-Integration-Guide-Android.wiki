@@ -35,11 +35,11 @@ apply plugin: 'com.android.application'
         implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-nend:${adstir_version}"
 
         // ご利用されているSupport Libraryのバージョンを記述してください
-        def support_library_version = "x.x.x"
+        def legacy_support_v4_version = "x.x.x"
         def constraint_layout_version = "x.x.x"
         configurations.all {
-            resolutionStrategy.force "com.android.support:cardview-v7:${support_library_version}"
-            resolutionStrategy.force "com.android.support.constraint:constraint-layout:${constraint_layout_version}"
+            resolutionStrategy.force "androidx.legacy:legacy-support-v4:${legacy_support_v4_version}"
+            resolutionStrategy.force "androidx.constraintlayout:constraintlayout:${constraint_layout_version}"
         }
     }
 ```
@@ -61,8 +61,10 @@ repositories {
 
 dependencies {
   ...
-  implementation 'com.android.support:cardview-v7:x.x.x'
-  implementation 'com.android.support.constraint:constraint-layout:x.x.x'
+  // implementation 'com.android.support:cardview-v7:x.x.x' // adstir sdk 2.14.6未満
+  // implementation 'com.android.support.constraint:constraint-layout:x.x.x' // adstir sdk 2.14.6未満
+  implementation 'androidx.legacy:legacy-support-v4:1.0.0' // adstir sdk 2.14.6以上、androidx.appcompatが定義済みの場合は不要
+  implementation 'androidx.constraintlayout:constraintlayout:1.1.3' // adstir sdk 2.14.6以上
 }
 ```
 

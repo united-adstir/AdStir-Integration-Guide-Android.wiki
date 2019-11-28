@@ -79,16 +79,13 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:+'
     implementation 'com.google.android.gms:play-services-base:+'
 
-    // ご利用されているSupport Libraryのバージョンを記述してください
-    // MoPubをご利用される場合は27.x.xにする必要がございます。
-    def support_library_version = "x.x.x"
-    def constraint_layout_version = "x.x.x"
+    // ご利用されているライブラリが競合した際は下記のバージョンをご利用されているライブラリのバージョンへ書き換えてください。
     configurations.all {
-        resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
-        resolutionStrategy.force "com.android.support:cardview-v7:${support_library_version}"
-        resolutionStrategy.force "com.android.support:support-v4:${support_library_version}"
-        resolutionStrategy.force "com.android.support:support-annotations:${support_library_version}"
-        resolutionStrategy.force "com.android.support.constraint:constraint-layout:${constraint_layout_version}"
+        resolutionStrategy.force "androidx.legacy:legacy-support-v4:x.x.x"
+        resolutionStrategy.force "androidx.annotation:annotation:x.x.x"
+        resolutionStrategy.force "androidx.recyclerview:recyclerview:x.x.x"
+        resolutionStrategy.force "androidx.appcompat:appcompat:x.x.x"
+        resolutionStrategy.force "androidx.constraintlayout:constraintlayout:x.x.x"
     }
 }
 ```

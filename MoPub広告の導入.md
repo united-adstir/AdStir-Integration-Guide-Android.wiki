@@ -39,12 +39,12 @@ dependencies {
     implementation "com.ad-stir.webviewsdk:adstir-webviewsdk:${adstir_version}"
     implementation "com.ad-stir.mediationadapter:adstir-mediationadapter-mopub:${adstir_version}"
 
-    // ご利用されているSupport Libraryのバージョンを記述してください
-    def support_library_version = "27.x.x"
+    // ご利用されているライブラリが競合した際は下記のバージョンをご利用されているライブラリのバージョンへ書き換えてください。
     configurations.all {
-        resolutionStrategy.force "com.android.support:recyclerview-v7:${support_library_version}"
-        resolutionStrategy.force "com.android.support:support-v4:${support_library_version}"
-        resolutionStrategy.force "com.android.support:support-annotations:${support_library_version}"
+        resolutionStrategy.force "androidx.legacy:legacy-support-v4:x.x.x"
+        resolutionStrategy.force "androidx.annotation:annotation:x.x.x"
+        resolutionStrategy.force "androidx.recyclerview:recyclerview:x.x.x"
+        resolutionStrategy.force "androidx.appcompat:appcompat:x.x.x"
     }
 }
 ```
@@ -76,17 +76,19 @@ dependencies {
   ...
 
   // com.android.support配下のライブラリのバージョンはプロジェクト内で同一バージョンを指定する必要があります
-  // implementation 'com.mopub.volley:mopub-volley:1.1.0' // adstir sdk 2.11.4未満
   // implementation 'com.mopub.volley:mopub-volley:2.0.0' // adstir sdk 2.11.4 以降
   implementation 'com.mopub.volley:mopub-volley:2.1.0' // adstir sdk 2.14.1 以降
-  implementation 'com.android.support:recyclerview-v7:x.x.x'
-  // implementation 'com.google.android.exoplayer:exoplayer:r1.5.6' // adstir sdk 2.10.3未満
-  // implementation 'com.google.android.exoplayer:exoplayer:r2.4.4' // adstir sdk 2.10.3以降
+  
   // implementation 'com.google.android.exoplayer:exoplayer:2.8.2' // adstir sdk 2.13.0以降
   // implementation 'com.google.android.exoplayer:exoplayer:2.8.3' // adstir sdk 2.13.4以降
   implementation 'com.google.android.exoplayer:exoplayer:2.9.5' // adstir sdk 2.14.1以降
 
-  implementation 'com.android.support:recyclerview-v7:27.x.x' // adstir sdk 2.13.0以降
+  // implementation 'com.android.support:recyclerview-v7:27.x.x' // adstir sdk 2.13.0以降
+  implementation "androidx.legacy:legacy-support-v4:1.0.0" // adstir SDK 2.14.6以上
+  implementation "androidx.annotation:annotation:1.1.0" // adstir SDK 2.14.6以上
+  implementation "androidx.recyclerview:recyclerview:1.1.0" // adstir SDK 2.14.6以上
+  implementation "androidx.appcompat:appcompat:1.1.0" // adstir SDK 2.14.6以上
+
 }
 ```
 

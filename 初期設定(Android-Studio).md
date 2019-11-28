@@ -32,6 +32,8 @@ apply plugin: 'com.android.application'
 
 ## プロジェクトへSDKの導入
 
+**adstir SDK 2.14.6以上をご利用する場合はAndroidXへの移行が必要です。[こちら](https://developer.android.com/jetpack/androidx/migrate?hl=ja#migrate)を参考にAndroidXへ移行をお願いいたします。**
+
 [[build.gradleへ記述してSDKを追加|初期設定(Android Studio)#buildgradleへ記述してsdkを追加]]もしくは[[手動でSDKを追加|初期設定(Android Studio)#手動でsdkを追加]]からプロジェクトへSDKを追加してください。
 
 ### build.gradleへ記述してSDKを追加

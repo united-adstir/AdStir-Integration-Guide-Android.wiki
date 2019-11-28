@@ -1,5 +1,7 @@
 ## 対応OS
 
+**adstir SDK 2.14.6以上をご利用する場合はAndroidXへの移行が必要です。[こちら](https://developer.android.com/jetpack/androidx/migrate?hl=ja#migrate)を参考にAndroidXへ移行をお願いいたします。**
+
 Android 4.4 以降
 **adstir SDK 2.12.0よりadstirの広告はAndroid 4.4以上の端末にのみ配信されます。**
 
