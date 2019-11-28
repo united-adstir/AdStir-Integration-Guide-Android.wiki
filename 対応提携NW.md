@@ -64,8 +64,8 @@ app/build.gradle に以下のように記述することで動画リワード/�
 
 ```gradle
 repositories {
-  maven { url 'http://cdnp.ad-stir.com/m2' }
-  jcenter()
+    maven { url 'http://cdnp.ad-stir.com/m2' }
+    jcenter()
 }
 
 dependencies {

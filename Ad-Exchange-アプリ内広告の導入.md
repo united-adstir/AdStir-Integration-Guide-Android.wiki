@@ -79,7 +79,7 @@ __対応提携ネットワークを導入する場合は[[こちら|対応提携
 package com.ad_stir.dfpimpltest;
 
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.ads.doubleclick.PublisherAdRequest;
 import com.google.android.gms.ads.doubleclick.PublisherAdView;
