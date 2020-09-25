@@ -40,9 +40,11 @@ html,body { margin:0; padding:0 } /* marginとpaddingを0に */
 <script type="text/javascript">
 var adstir_vars = {
   ver: "4.0",
+  platform: "webview",
   type: "native",
   app_id: "MEDIA-XXXXX",
   ad_spot: 1,
+  origin: "com.foo.bar.baz",
   // 以下の三行を適切に設定してください
   lmt: false, // ユーザーがオプトアウトしている場合は、trueを設定してください
   id: "google", // 広告識別子の種類(Google - GAID)
